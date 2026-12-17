@@ -23,15 +23,15 @@ import jakarta.validation.Valid;
 public class MediBridgeController {
     private final MediBridgeService service;
     private final PublicEnquiryEmailService enquiryEmailService;
-    private final PublicEnquiryWhatsAppService enquiryWhatsAppService;
+    // private final PublicEnquiryWhatsAppService enquiryWhatsAppService;
 
     public MediBridgeController(
             MediBridgeService service,
-            PublicEnquiryEmailService enquiryEmailService,
-            PublicEnquiryWhatsAppService enquiryWhatsAppService) {
+            PublicEnquiryEmailService enquiryEmailService) {
+            // PublicEnquiryWhatsAppService enquiryWhatsAppService) {
         this.service = service;
         this.enquiryEmailService = enquiryEmailService;
-        this.enquiryWhatsAppService = enquiryWhatsAppService;
+        // this.enquiryWhatsAppService = enquiryWhatsAppService;
     }
 
     @GetMapping("/workspace")
@@ -60,8 +60,8 @@ public class MediBridgeController {
         Map<String, Object> result = service.submitPublicEnquiry(request);
         boolean emailNotificationsSent = enquiryEmailService.sendNotifications(
                 request, (String) result.get("referenceNumber"), (String) result.get("treatmentName"));
-        boolean whatsappNotificationsSent = enquiryWhatsAppService.sendNotifications(
-                request, (String) result.get("referenceNumber"));
+        boolean whatsappNotificationsSent = false; // enquiryWhatsAppService.sendNotifications(
+                // request, (String) result.get("referenceNumber"));
         return ResponseEntity.status(201).body(Map.of(
                 "referenceNumber", result.get("referenceNumber"),
                 "status", result.get("status"),
