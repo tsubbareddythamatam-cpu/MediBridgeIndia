@@ -57,17 +57,17 @@ public class MediBridgeService {
     public void seedIfEmpty() {
         Integer hospitals = jdbc.queryForObject("SELECT COUNT(*) FROM hospitals", Integer.class);
         if (hospitals != null && hospitals > 0) return;
-        jdbc.update("INSERT INTO hospitals(id,name,city,country,verification_status,specialties) VALUES(?,?,?,?,?,?)",
+        jdbc.update("INSERT IGNORE INTO hospitals(id,name,city,country,verification_status,specialties) VALUES(?,?,?,?,?,?)",
                 "hospital-mbi-hyderabad", "Unverified Sample Partner Hospital — Hyderabad", "Hyderabad", "India", "SAMPLE_ONLY",
                 "[\"Cardiology\",\"Orthopaedics\",\"Oncology\"]");
-        jdbc.update("INSERT INTO hospitals(id,name,city,country,verification_status,specialties) VALUES(?,?,?,?,?,?)",
+        jdbc.update("INSERT IGNORE INTO hospitals(id,name,city,country,verification_status,specialties) VALUES(?,?,?,?,?,?)",
                 "hospital-mbi-chennai", "Unverified Sample Partner Hospital — Chennai", "Chennai", "India", "SAMPLE_ONLY",
                 "[\"Cardiology\",\"Neurology\",\"Orthopaedics\"]");
-        jdbc.update("INSERT INTO treatments(id,name,category) VALUES(?,?,?)",
+        jdbc.update("INSERT IGNORE INTO treatments(id,name,category) VALUES(?,?,?)",
                 "treatment-mbi-cardiology", "Cardiology consultation", "Cardiology");
-        jdbc.update("INSERT INTO treatments(id,name,category) VALUES(?,?,?)",
+        jdbc.update("INSERT IGNORE INTO treatments(id,name,category) VALUES(?,?,?)",
                 "treatment-mbi-orthopaedics", "Orthopaedic consultation", "Orthopaedics");
-        jdbc.update("INSERT INTO treatments(id,name,category) VALUES(?,?,?)",
+        jdbc.update("INSERT IGNORE INTO treatments(id,name,category) VALUES(?,?,?)",
                 "treatment-mbi-oncology", "Oncology second opinion", "Oncology");
     }
 
