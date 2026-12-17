@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: medibridgeindia
+    runtime: docker
+    plan: free
+    envVars:
+      - key: MEDIBRIDGE_JWT_SECRET
+        generateValue: true
+      - key: MEDIBRIDGE_DATABASE_URL
+        sync: false
+      - key: MEDIBRIDGE_DATABASE_USERNAME
+        sync: false
+      - key: MEDIBRIDGE_DATABASE_PASSWORD
+        sync: false
+      - key: MEDIBRIDGE_COOKIE_SECURE
+        value: "true"
