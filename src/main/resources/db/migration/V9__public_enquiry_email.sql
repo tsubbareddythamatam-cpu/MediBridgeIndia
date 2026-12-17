@@ -1,0 +1,2 @@
+ALTER TABLE public_enquiries
+    ADD COLUMN email VARCHAR(254) NOT NULL DEFAULT '';

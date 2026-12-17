@@ -1,0 +1,655 @@
+const landingTranslations = {
+  en: {
+    loginGoogle: "Login with Google", signIn: "Sign in", navJourney: "How it works", navTreatments: "Treatments", navDestinations: "Destinations",
+    navHospitals: "Hospitals", navContact: "Contact", heroEyebrow: "INTERNATIONAL PATIENT COORDINATION",
+    destinationCaption: "Whatever the treatment, your destination is India.",
+    heroTitle: "Treatment in India,", heroEmphasis: "with a clearer way forward.",
+    heroDescription: "For patients and families around the world. Get help coordinating hospital information, travel planning and next steps for treatment in India.",
+    startEnquiry: "Make an enquiry", heroNote: "No obligation. Hospital estimates and clinical decisions come directly from hospitals.",
+    heroCard: "One coordinated journey from enquiry to arrival", journeyEyebrow: "A SIMPLE, SUPPORTED PROCESS",
+    journeyTitle: "How it works", stepEnquiry: "Enquiry", stepEnquiryCopy: "Tell us what kind of care you are exploring.",
+    stepEstimate: "Hospital estimate", stepEstimateCopy: "We coordinate a response from a suitable hospital.",
+    stepTravel: "Visa & travel", stepTravelCopy: "Plan practical next steps if you choose to proceed.",
+    stepTreatment: "Treatment", stepTreatmentCopy: "The hospital provides care and clinical guidance.",
+    treatmentsEyebrow: "AREAS OF CARE", treatmentsTitle: "Explore treatment options",
+    treatmentsCopy: "Choose an area in your enquiry. A hospital makes all recommendations after its own review.",
+    heart: "Heart", cancer: "Cancer", orthopedic: "Orthopedic", ivf: "IVF", kidney: "Kidney", eye: "Eye",
+    destinationsEyebrow: "YOUR INDIA JOURNEY", destinationsTitle: "Explore care destinations",
+    destinationsCopy: "Choose a preferred city to add it to your enquiry. Hospital options depend on your needs and availability.",
+    destinationNorth: "North India", destinationWest: "West India", destinationSouth: "South India",
+    chooseDestination: "Choose city →", cityLabel: "Preferred city in India",
+    cityFlexible: "I’m flexible / not sure yet", selectCity: "Select a city or choose flexible",
+    destinationSelected: "Selected {city} as your preferred city.",
+    countryEyebrow: "FOR INTERNATIONAL PATIENTS", countryTitle: "Start from where you are",
+    countryCopy: "Choose your country to prefill the enquiry. Check current visa and travel guidance with official sources before making plans.",
+    countrySearchLabel: "Choose any country",
+    countryAction: "Plan your enquiry →",
+    countryTravelNote: "Visa decisions are made by the relevant authorities. Airfare and travel requirements vary by route and date; confirm details directly with official sources and your carrier.",
+    countrySelected: "Selected {country} as your country.",
+    servicesEyebrow: "SUPPORT ALONG THE WAY", servicesTitle: "Coordination for your journey",
+    servicesCopy: "Ask our team about the practical support you may need. Availability is confirmed individually; services are not guaranteed or medical care.",
+    serviceOpinion: "Hospital information", serviceOpinionCopy: "Help connecting your enquiry with a suitable hospital for its own review.",
+    serviceVisa: "Visa guidance", serviceVisaCopy: "General guidance on where to check medical travel visa requirements.",
+    serviceTravel: "Travel planning", serviceTravelCopy: "Discuss arrival, local transport and accommodation coordination.",
+    serviceLanguage: "Language support", serviceLanguageCopy: "Tell us if language assistance would help with your coordination.",
+    hospitalsEyebrow: "HOSPITAL NETWORK", hospitalsTitle: "Hospital partners",
+    hospitalsNote: "We share partner details only after verification. Availability depends on your enquiry and the hospital’s review.",
+    hospitalsLoading: "Loading verified partner information…",
+    hospitalsEmpty: "Verified hospital partners will be listed here as they join the network. Ask us about current options.",
+    hospitalSearchLabel: "Search verified hospitals by name or city", hospitalSearchPlaceholder: "e.g. Chennai",
+    hospitalNoMatches: "No verified partner matches that search.",
+    hospitalsError: "Partner information is temporarily unavailable. Please try again later.",
+    verified: "Verified partner", closeEnquiry: "Close enquiry form", formEyebrow: "START A CONVERSATION", formTitle: "Tell us how we can help",
+    formDescription: "Share a few details and our coordination team can follow up. Please do not include medical records or urgent health information.",
+    formAssurance: "Your enquiry is shared only with MediBridgeIndia staff unless you separately authorize hospital sharing.",
+    nameLabel: "Your name", namePlaceholder: "Full name", emailLabel: "Email address", emailPlaceholder: "you@example.com",
+    emailHelp: "We’ll send your enquiry confirmation to this address.", countryLabel: "Country", selectCountry: "Select your country",
+    phoneLabel: "Phone / WhatsApp number", phonePlaceholder: "Select your country first",
+    phoneHelp: "We’ll add your country calling code automatically. Enter the rest of your number.", treatmentLabel: "Treatment area",
+    selectTreatment: "Select an area of care", messageLabel: "How can we help?",
+    messagePlaceholder: "Briefly describe the coordination help you need. Do not include personal medical details.",
+    consentText: "I agree that MediBridgeIndia may use these details to respond to my enquiry by email and WhatsApp, as explained in the",
+    privacyNoticeLink: "Privacy Notice",
+    formLegal: "This form is for non-urgent coordination enquiries only. By submitting, you are not requesting a diagnosis or treatment recommendation.",
+    submitEnquiry: "Submit enquiry", submitting: "Sending…", enquirySuccess: "Thank you. Your enquiry was received. Reference: ",
+    enquiryError: "We couldn’t submit your enquiry. Please check the details and try again.",
+    enquiryNotificationWarning: " Your enquiry is saved, but one or more email or WhatsApp notifications could not be sent. Please keep this reference.",
+    enquiryOffline: "The enquiry service is temporarily unavailable. Please try again later.",
+    emergencyTitle: "Need urgent medical help?", emergencyCopy: "Contact your local emergency services or go to the nearest emergency department. MediBridgeIndia is not an emergency service.",
+    privacyEyebrow: "YOUR INFORMATION", privacyTitle: "Privacy notice",
+    privacyCopy: "We use your name, email address, country, phone number, selected treatment area, preferred city and message only to respond to your enquiry and coordinate requested next steps. Your enquiry is stored in the MediBridgeIndia application and visible to authorized coordination staff. It is not sent to hospitals unless you provide separate, explicit permission. Do not submit medical records or sensitive clinical details through this form. You may ask our team to correct or delete your enquiry by submitting a request through the enquiry form. This demonstration notice is not a substitute for a locally reviewed privacy policy.",
+    termsEyebrow: "IMPORTANT INFORMATION", termsTitle: "Service terms",
+    termsCopy: "MediBridgeIndia helps coordinate communication and travel planning. We do not provide medical advice, diagnosis, treatment, visa decisions or guarantees of hospital admission, costs or outcomes. Any clinical assessment and estimate must come from the hospital. You choose whether to proceed, and should verify hospital credentials and travel requirements independently. This service is not for emergencies.",
+    faqEyebrow: "GOOD TO KNOW", faqTitle: "Frequently asked questions",
+    faqCopy: "Clear answers about using MediBridgeIndia to plan care in India.",
+    faqOneQuestion: "What does MediBridgeIndia do?",
+    faqOneAnswer: "We help coordinate enquiries and communication with hospitals in India. We do not diagnose, recommend treatment or provide clinical care.",
+    faqTwoQuestion: "Will I receive a hospital estimate?",
+    faqTwoAnswer: "If a hospital is able to review your enquiry, it may provide its own estimate. The hospital sets the price and explains what is included; costs and availability are not guaranteed.",
+    faqThreeQuestion: "Do you book my visa, flights or accommodation?",
+    faqThreeAnswer: "The team can discuss coordination options where available. You remain responsible for confirming visa requirements and making travel or accommodation arrangements unless a specific service is agreed in writing.",
+    faqFourQuestion: "Will you send my information to a hospital?",
+    faqFourAnswer: "No. Your public enquiry is visible to authorized coordination staff only. Hospital sharing requires separate, explicit permission before information is routed to a hospital.",
+    faqFiveQuestion: "Can I use this service for urgent medical help?",
+    faqFiveAnswer: "No. Contact your local emergency services or nearest emergency department for urgent medical needs. This website is not monitored for emergencies.",
+    footerContact: "Need help? Send us an enquiry and our team will follow up.", whatsappCta: "Chat on WhatsApp", privacyLink: "Privacy", termsLink: "Terms",
+    contactLink: "Contact", footerDisclaimer: "Coordination only. Not medical advice."
+  },
+  sw: {
+    loginGoogle: "Ingia kwa Google", signIn: "Ingia", navJourney: "Jinsi inavyofanya kazi",
+    navTreatments: "Matibabu", navDestinations: "Miji", navHospitals: "Hospitali", navContact: "Mawasiliano",
+    heroEyebrow: "URATIBU WA HUDUMA KWA WAGONJWA WA KIMATAIFA",
+    destinationCaption: "Matibabu yoyote, India ndiyo unakoelekea.",
+    heroTitle: "Matibabu nchini India,", heroEmphasis: "kwa mpango ulio wazi zaidi.",
+    heroDescription: "Kwa wagonjwa na familia duniani kote. Pata usaidizi wa kuratibu taarifa za hospitali, mipango ya safari na hatua zinazofuata za matibabu nchini India.",
+    startEnquiry: "Tuma ombi", heroNote: "Hakuna sharti la kuendelea. Makadirio na maamuzi ya matibabu hutolewa na hospitali.",
+    heroCard: "Safari iliyoratibiwa kutoka ombi hadi kuwasili", journeyEyebrow: "MCHAKATO RAHISI WENYE MSAADA",
+    journeyTitle: "Jinsi inavyofanya kazi", stepEnquiry: "Ombi", stepEnquiryCopy: "Tuambie huduma ya matibabu unayochunguza.",
+    stepEstimate: "Makadirio ya hospitali", stepEstimateCopy: "Tunarahisisha kupata jibu kutoka hospitali inayofaa.",
+    stepTravel: "Visa na safari", stepTravelCopy: "Panga hatua zinazofuata ukiamua kuendelea.",
+    stepTreatment: "Matibabu", stepTreatmentCopy: "Hospitali hutoa huduma na mwongozo wa kitabibu.",
+    treatmentsEyebrow: "MAENEO YA HUDUMA", treatmentsTitle: "Chunguza aina za matibabu",
+    treatmentsCopy: "Chagua eneo kwenye ombi lako. Hospitali itatoa mapendekezo baada ya tathmini yake.",
+    heart: "Moyo", cancer: "Saratani", orthopedic: "Mifupa", ivf: "IVF", kidney: "Figo", eye: "Macho",
+    destinationsEyebrow: "SAFARI YAKO NCHINI INDIA", destinationsTitle: "Chunguza miji ya huduma",
+    destinationsCopy: "Chagua jiji unalopendelea ili liongezwe kwenye ombi lako. Hospitali hutegemea mahitaji na upatikanaji.",
+    destinationNorth: "Kaskazini mwa India", destinationWest: "Magharibi mwa India", destinationSouth: "Kusini mwa India",
+    chooseDestination: "Chagua jiji →", cityLabel: "Jiji unalopendelea nchini India",
+    cityFlexible: "Ninaweza kubadilika / sina uhakika", selectCity: "Chagua jiji au uchague kubadilika",
+    destinationSelected: "Umechagua {city} kama jiji unalopendelea.",
+    countryEyebrow: "KWA WAGONJWA WA KIMATAIFA", countryTitle: "Anza kutoka ulipo",
+    countryCopy: "Chagua nchi yako ili kujaza nchi kwenye ombi. Thibitisha taarifa za sasa za visa na safari kutoka vyanzo rasmi kabla ya kupanga.",
+    countrySearchLabel: "Chagua nchi yoyote",
+    countryAction: "Panga ombi lako →",
+    countryTravelNote: "Maamuzi ya visa hufanywa na mamlaka husika. Nauli na masharti ya safari hutegemea njia na tarehe; thibitisha moja kwa moja kutoka vyanzo rasmi na shirika lako la ndege.",
+    countrySelected: "Umechagua {country} kama nchi yako.",
+    servicesEyebrow: "MSAADA KATIKA SAFARI", servicesTitle: "Uratibu wa safari yako",
+    servicesCopy: "Uliza timu yetu kuhusu msaada wa vitendo unaoweza kuhitaji. Upatikanaji huthibitishwa kwa kila mtu; huduma hazijahakikishwa wala si huduma ya matibabu.",
+    serviceOpinion: "Taarifa za hospitali", serviceOpinionCopy: "Msaada wa kuwasilisha ombi lako kwa hospitali inayofaa kwa tathmini yake.",
+    serviceVisa: "Mwongozo wa visa", serviceVisaCopy: "Mwongozo wa jumla kuhusu mahali pa kuthibitisha masharti ya visa ya matibabu.",
+    serviceTravel: "Mipango ya safari", serviceTravelCopy: "Jadili uratibu wa kuwasili, usafiri wa eneo na malazi.",
+    serviceLanguage: "Msaada wa lugha", serviceLanguageCopy: "Tuambie ikiwa msaada wa lugha utakusaidia katika uratibu.",
+    hospitalsEyebrow: "MTANDAO WA HOSPITALI", hospitalsTitle: "Hospitali washirika",
+    hospitalsNote: "Tunashiriki maelezo ya washirika baada ya uthibitishaji. Upatikanaji hutegemea ombi lako na tathmini ya hospitali.",
+    hospitalsLoading: "Inapakia taarifa za hospitali zilizothibitishwa…",
+    hospitalsEmpty: "Hospitali washirika zilizothibitishwa zitaorodheshwa hapa. Tuulize kuhusu chaguo zinazopatikana sasa.",
+    hospitalSearchLabel: "Tafuta hospitali zilizothibitishwa kwa jina au jiji", hospitalSearchPlaceholder: "mf. Chennai",
+    hospitalNoMatches: "Hakuna mshirika aliyethibitishwa anayelingana na utafutaji huo.",
+    hospitalsError: "Taarifa za hospitali hazipatikani kwa sasa. Tafadhali jaribu tena baadaye.",
+    verified: "Mshirika aliyethibitishwa", closeEnquiry: "Funga fomu ya ombi", formEyebrow: "ANZA MAZUNGUMZO", formTitle: "Tuambie jinsi tunavyoweza kusaidia",
+    formDescription: "Toa maelezo machache ili timu yetu ya uratibu iweze kuwasiliana nawe. Usitume rekodi za matibabu au taarifa za dharura.",
+    formAssurance: "Ombi lako huonekana kwa timu ya MediBridgeIndia pekee isipokuwa utoe ruhusa tofauti ya kulishiriki na hospitali.",
+    nameLabel: "Jina lako", namePlaceholder: "Majina kamili", emailLabel: "Anwani ya barua pepe",
+    emailPlaceholder: "wewe@example.com", emailHelp: "Tutakutumia uthibitisho wa ombi lako kwenye anwani hii.",
+    countryLabel: "Nchi", selectCountry: "Chagua nchi yako",
+    phoneLabel: "Nambari ya simu / WhatsApp", phonePlaceholder: "Chagua nchi kwanza",
+    phoneHelp: "Tutaongeza msimbo wa simu wa nchi yako kiotomatiki. Weka nambari iliyobaki.", treatmentLabel: "Eneo la matibabu",
+    selectTreatment: "Chagua eneo la huduma", messageLabel: "Tunawezaje kusaidia?",
+    messagePlaceholder: "Eleza kwa ufupi usaidizi wa uratibu unaohitaji. Usijumuishe maelezo binafsi ya matibabu.",
+    consentText: "Ninakubali MediBridgeIndia itumie maelezo haya kujibu ombi langu kupitia barua pepe na WhatsApp, kama ilivyoelezwa kwenye",
+    privacyNoticeLink: "Ilani ya Faragha",
+    formLegal: "Fomu hii ni ya maombi ya uratibu yasiyo ya dharura pekee. Hii si ombi la utambuzi au pendekezo la matibabu.",
+    submitEnquiry: "Tuma ombi", submitting: "Inatuma…", enquirySuccess: "Asante. Tumepokea ombi lako. Nambari ya kumbukumbu: ",
+    enquiryError: "Ombi halikutumwa. Hakiki maelezo kisha ujaribu tena.",
+    enquiryNotificationWarning: " Ombi lako limehifadhiwa, lakini arifa moja au zaidi za barua pepe au WhatsApp hazikutumwa. Tafadhali hifadhi nambari hii ya kumbukumbu.",
+    enquiryOffline: "Huduma ya maombi haipatikani kwa sasa. Tafadhali jaribu tena baadaye.",
+    emergencyTitle: "Unahitaji msaada wa dharura wa matibabu?", emergencyCopy: "Wasiliana na huduma za dharura za eneo lako au nenda kwenye idara ya dharura iliyo karibu. MediBridgeIndia si huduma ya dharura.",
+    privacyEyebrow: "TAARIFA ZAKO", privacyTitle: "Ilani ya faragha",
+    privacyCopy: "Tunatumia jina lako, anwani ya barua pepe, nchi, nambari ya simu, eneo la matibabu ulilochagua, jiji unalopendelea na ujumbe kujibu ombi lako na kuratibu hatua ulizoomba pekee. Ombi lako huhifadhiwa kwenye programu ya MediBridgeIndia na huonekana kwa wafanyakazi wa uratibu walioidhinishwa. Halitumwi hospitalini bila ruhusa yako tofauti na ya wazi. Usitume rekodi za matibabu au maelezo nyeti ya afya kupitia fomu hii. Unaweza kuomba timu yetu isahihishe au ifute ombi lako kwa kutuma ombi kupitia fomu hii. Ilani hii ya maonyesho si mbadala wa sera ya faragha iliyopitiwa kisheria katika eneo lako.",
+    termsEyebrow: "TAARIFA MUHIMU", termsTitle: "Masharti ya huduma",
+    termsCopy: "MediBridgeIndia husaidia kuratibu mawasiliano na mipango ya safari. Hatupei ushauri, utambuzi au matibabu ya kitabibu, maamuzi ya visa, wala dhamana ya kulazwa hospitalini, gharama au matokeo. Tathmini ya kitabibu na makadirio hutolewa na hospitali. Unaamua ikiwa utaendelea na unapaswa kuthibitisha sifa za hospitali na masharti ya safari mwenyewe. Huduma hii si ya dharura.",
+    faqEyebrow: "TAARIFA MUHIMU", faqTitle: "Maswali yanayoulizwa mara nyingi",
+    faqCopy: "Majibu kuhusu kutumia MediBridgeIndia kupanga huduma nchini India.",
+    faqOneQuestion: "MediBridgeIndia hufanya nini?",
+    faqOneAnswer: "Tunasaidia kuratibu maombi na mawasiliano na hospitali nchini India. Hatutambui magonjwa, kupendekeza matibabu au kutoa huduma ya kitabibu.",
+    faqTwoQuestion: "Je, nitapata makadirio ya gharama kutoka hospitali?",
+    faqTwoAnswer: "Ikiwa hospitali inaweza kutathmini ombi lako, inaweza kutoa makadirio yake. Hospitali huweka bei na kueleza kinachojumuishwa; gharama na upatikanaji havijahakikishwa.",
+    faqThreeQuestion: "Je, mnanipangia visa, ndege au malazi?",
+    faqThreeAnswer: "Timu inaweza kujadili chaguo za uratibu pale zinapopatikana. Wewe unawajibika kuthibitisha masharti ya visa na kupanga safari au malazi isipokuwa huduma maalum ikubaliwe kwa maandishi.",
+    faqFourQuestion: "Je, mtatuma taarifa zangu hospitalini?",
+    faqFourAnswer: "Hapana. Ombi lako la umma huonekana kwa wafanyakazi wa uratibu walioidhinishwa pekee. Kushiriki na hospitali kunahitaji ruhusa tofauti na ya wazi kabla ya taarifa kutumwa.",
+    faqFiveQuestion: "Naweza kutumia huduma hii kwa dharura ya matibabu?",
+    faqFiveAnswer: "Hapana. Wasiliana na huduma za dharura za eneo lako au idara ya dharura iliyo karibu. Tovuti hii haifuatiliwi kwa dharura.",
+    footerContact: "Unahitaji msaada? Tuma ombi nasi tutawasiliana nawe.", whatsappCta: "Wasiliana nasi WhatsApp", privacyLink: "Faragha", termsLink: "Masharti",
+    contactLink: "Wasiliana", footerDisclaimer: "Uratibu pekee. Si ushauri wa kitabibu."
+  }
+};
+
+const landingLanguageOverrides = {
+  es: {
+    navJourney: "Cómo funciona", navTreatments: "Tratamientos", navDestinations: "Destinos", navHospitals: "Hospitales", navContact: "Contacto",
+    signIn: "Iniciar sesión", heroEyebrow: "COORDINACIÓN INTERNACIONAL DE PACIENTES",
+    heroTitle: "Tratamiento en India,", heroEmphasis: "con un camino más claro.",
+    heroDescription: "Para pacientes y familias de todo el mundo. Reciba ayuda para coordinar información hospitalaria, viajes y próximos pasos para tratarse en India.",
+    startEnquiry: "Enviar consulta", countryLabel: "País", selectCountry: "Seleccione su país",
+    nameLabel: "Su nombre", namePlaceholder: "Nombre completo", submitEnquiry: "Enviar consulta"
+  },
+  fr: {
+    navJourney: "Comment ça marche", navTreatments: "Traitements", navDestinations: "Destinations", navHospitals: "Hôpitaux", navContact: "Contact",
+    signIn: "Se connecter", heroEyebrow: "COORDINATION INTERNATIONALE DES PATIENTS",
+    heroTitle: "Soins en Inde,", heroEmphasis: "avec une voie plus claire.",
+    heroDescription: "Pour les patients et leurs familles partout dans le monde. Obtenez de l’aide pour coordonner les informations hospitalières, le voyage et les prochaines étapes en Inde.",
+    startEnquiry: "Faire une demande", countryLabel: "Pays", selectCountry: "Sélectionnez votre pays",
+    nameLabel: "Votre nom", namePlaceholder: "Nom complet", submitEnquiry: "Envoyer la demande"
+  },
+  de: {
+    navJourney: "So funktioniert es", navTreatments: "Behandlungen", navDestinations: "Reiseziele", navHospitals: "Krankenhäuser", navContact: "Kontakt",
+    signIn: "Anmelden", heroEyebrow: "INTERNATIONALE PATIENTENKOORDINATION",
+    heroTitle: "Behandlung in Indien,", heroEmphasis: "mit einem klareren Weg.",
+    heroDescription: "Für Patientinnen, Patienten und Familien weltweit. Lassen Sie sich bei Krankenhausinformationen, Reiseplanung und nächsten Schritten für eine Behandlung in Indien unterstützen.",
+    startEnquiry: "Anfrage stellen", countryLabel: "Land", selectCountry: "Land auswählen",
+    nameLabel: "Ihr Name", namePlaceholder: "Vollständiger Name", submitEnquiry: "Anfrage senden"
+  },
+  pt: {
+    navJourney: "Como funciona", navTreatments: "Tratamentos", navDestinations: "Destinos", navHospitals: "Hospitais", navContact: "Contato",
+    signIn: "Entrar", heroEyebrow: "COORDENAÇÃO INTERNACIONAL DE PACIENTES",
+    heroTitle: "Tratamento na Índia,", heroEmphasis: "com um caminho mais claro.",
+    heroDescription: "Para pacientes e famílias em todo o mundo. Receba ajuda para coordenar informações hospitalares, viagens e próximos passos para tratamento na Índia.",
+    startEnquiry: "Enviar consulta", countryLabel: "País", selectCountry: "Selecione seu país",
+    nameLabel: "Seu nome", namePlaceholder: "Nome completo", submitEnquiry: "Enviar consulta"
+  },
+  hi: {
+    navJourney: "यह कैसे काम करता है", navTreatments: "उपचार", navDestinations: "गंतव्य", navHospitals: "अस्पताल", navContact: "संपर्क",
+    signIn: "साइन इन", heroEyebrow: "अंतरराष्ट्रीय रोगी समन्वय",
+    heroTitle: "भारत में उपचार,", heroEmphasis: "एक स्पष्ट दिशा के साथ।",
+    heroDescription: "दुनिया भर के रोगियों और परिवारों के लिए। भारत में उपचार के लिए अस्पताल की जानकारी, यात्रा योजना और अगले चरणों में सहायता प्राप्त करें।",
+    startEnquiry: "पूछताछ करें", countryLabel: "देश", selectCountry: "अपना देश चुनें",
+    nameLabel: "आपका नाम", namePlaceholder: "पूरा नाम", submitEnquiry: "पूछताछ भेजें"
+  },
+  ar: {
+    navJourney: "كيف تعمل", navTreatments: "العلاجات", navDestinations: "الوجهات", navHospitals: "المستشفيات", navContact: "التواصل",
+    signIn: "تسجيل الدخول", heroEyebrow: "تنسيق للمرضى الدوليين",
+    heroTitle: "العلاج في الهند،", heroEmphasis: "بطريق أوضح للمضي قدمًا.",
+    heroDescription: "للمرضى وعائلاتهم حول العالم. احصل على المساعدة لتنسيق معلومات المستشفى وخطط السفر والخطوات التالية للعلاج في الهند.",
+    startEnquiry: "إرسال استفسار", countryLabel: "البلد", selectCountry: "اختر بلدك",
+    nameLabel: "اسمك", namePlaceholder: "الاسم الكامل", submitEnquiry: "إرسال الاستفسار"
+  },
+  ru: {
+    navJourney: "Как это работает", navTreatments: "Лечение", navDestinations: "Направления", navHospitals: "Больницы", navContact: "Контакты",
+    signIn: "Войти", heroEyebrow: "КООРДИНАЦИЯ ДЛЯ ИНОСТРАННЫХ ПАЦИЕНТОВ",
+    heroTitle: "Лечение в Индии,", heroEmphasis: "более понятный путь вперед.",
+    heroDescription: "Для пациентов и семей по всему миру. Получите помощь с информацией о больницах, планирование поездки и следующие шаги для лечения в Индии.",
+    startEnquiry: "Отправить запрос", countryLabel: "Страна", selectCountry: "Выберите страну",
+    nameLabel: "Ваше имя", namePlaceholder: "Полное имя", submitEnquiry: "Отправить запрос"
+  },
+  zh: {
+    navJourney: "流程说明", navTreatments: "治疗项目", navDestinations: "目的地", navHospitals: "医院", navContact: "联系我们",
+    signIn: "登录", heroEyebrow: "国际患者就医协调",
+    heroTitle: "在印度接受治疗，", heroEmphasis: "让每一步更清晰。",
+    heroDescription: "面向世界各地的患者及其家属。获取医院信息、旅行安排及在印度治疗后续步骤的协调帮助。",
+    startEnquiry: "提交咨询", countryLabel: "国家", selectCountry: "请选择国家",
+    nameLabel: "您的姓名", namePlaceholder: "完整姓名", submitEnquiry: "提交咨询"
+  }
+};
+
+const landing$ = selector => document.querySelector(selector);
+const supportedLandingLanguages = new Set(["en", "es", "fr", "de", "pt", "hi", "ar", "ru", "zh", "sw"]);
+const storedLandingLanguage = localStorage.getItem("mb-language");
+let landingLanguage = supportedLandingLanguages.has(storedLandingLanguage) ? storedLandingLanguage : "en";
+let treatmentOptions = [];
+let supportedCountries = [];
+let verifiedPartnerHospitals = [];
+const getLandingTranslations = () => ({
+  ...landingTranslations.en,
+  ...landingTranslations[landingLanguage],
+  ...landingLanguageOverrides[landingLanguage]
+});
+function translateLanding() {
+  const dictionary = getLandingTranslations();
+  document.documentElement.lang = landingLanguage;
+  document.documentElement.dir = landingLanguage === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const translation = dictionary[element.dataset.i18n];
+    if (translation) element.textContent = translation;
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+    const translation = dictionary[element.dataset.i18nPlaceholder];
+    if (translation) element.placeholder = translation;
+  });
+  document.querySelectorAll("[data-i18n-aria-label]").forEach(element => {
+    const translation = dictionary[element.dataset.i18nAriaLabel];
+    if (translation) element.setAttribute("aria-label", translation);
+  });
+  const languageToggle = landing$("#languageToggle");
+  if (languageToggle) languageToggle.value = landingLanguage;
+  renderPublicTreatments();
+  renderCountryOptions();
+}
+
+function renderPublicTreatments() {
+  const select = landing$("#publicTreatmentSelect");
+  if (!select) return;
+  const bottomSelect = landing$("#bottomTreatmentSelect");
+  const previous = select.value;
+  const translations = getLandingTranslations();
+  const translatedCategory = { Cardiology: translations.heart, Oncology: translations.cancer, Orthopaedics: translations.orthopedic, IVF: translations.ivf, Nephrology: translations.kidney, Ophthalmology: translations.eye };
+  const categoryIcons = {
+    Cardiology: "❤️", Oncology: "🎗️", Orthopaedics: "🦴", IVF: "🧬",
+    Nephrology: "🫘", Ophthalmology: "👁️", Neurology: "🧠",
+    Gastroenterology: "🧪", Urology: "💧", Pulmonology: "🫁",
+    Dental: "🦷", Dermatology: "🧴", ENT: "👂", Transplant: "🫀",
+    "General Surgery": "🩺", Pediatrics: "🧒", Hepatology: "🫀",
+    "Bariatric Surgery": "⚖️"
+  };
+  const uniqueTreatments = [...new Map(treatmentOptions.map(item => [item.category, item])).values()];
+  select.replaceChildren(new Option(translations.selectTreatment, ""));
+  if (bottomSelect) bottomSelect.replaceChildren(new Option(translations.selectTreatment, ""));
+  const cards = landing$("#publicTreatmentCards");
+  cards.replaceChildren();
+  for (const treatment of uniqueTreatments) {
+    const label = translatedCategory[treatment.category] || treatment.category;
+    select.add(new Option(label, treatment.id));
+    if (bottomSelect) bottomSelect.add(new Option(label, treatment.id));
+
+    const card = document.createElement("a");
+    card.className = "treatment-card";
+    card.href = "#enquiryFormSection";
+    card.dataset.treatmentId = treatment.id;
+    const symbol = document.createElement("span");
+    symbol.className = "treatment-symbol";
+    symbol.setAttribute("aria-hidden", "true");
+    symbol.textContent = categoryIcons[treatment.category] || "✦";
+    const name = document.createElement("span");
+    name.textContent = label;
+    const arrow = document.createElement("span");
+    arrow.className = "treatment-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "↗";
+    card.append(symbol, name, arrow);
+    cards.append(card);
+  }
+  if ([...select.options].some(option => option.value === previous)) select.value = previous;
+}
+
+function renderCountryOptions() {
+  const select = landing$("#publicEnquiryForm [name='country']");
+  const quickSelect = landing$("#publicCountryQuickSelect");
+  if (!select || !supportedCountries.length) return;
+  const bottomSelect = landing$("#bottomCountrySelect");
+  const previous = select.value;
+  const bottomPrevious = bottomSelect?.value || "";
+  const quickPrevious = quickSelect?.value || "";
+  const translations = getLandingTranslations();
+  const placeholder = new Option(translations.selectCountry, "");
+  select.replaceChildren(placeholder);
+  if (bottomSelect) bottomSelect.replaceChildren(new Option(translations.selectCountry, ""));
+  if (quickSelect) {
+    quickSelect.replaceChildren(new Option(translations.selectCountry, ""));
+  }
+  let displayNames = null;
+  try {
+    displayNames = new Intl.DisplayNames([landingLanguage], { type: "region" });
+  } catch (_) {}
+  for (const country of supportedCountries) {
+    let localizedName = country.name;
+    if (displayNames) {
+      try { localizedName = displayNames.of(country.code) || country.name; } catch (_) {}
+    }
+    select.add(new Option(localizedName, country.code));
+    if (bottomSelect) bottomSelect.add(new Option(localizedName, country.code));
+    if (quickSelect) quickSelect.add(new Option(localizedName, country.code));
+  }
+  if (supportedCountries.some(country => country.code === previous)) select.value = previous;
+  if (bottomSelect && supportedCountries.some(country => country.code === bottomPrevious)) bottomSelect.value = bottomPrevious;
+  if (quickSelect && supportedCountries.some(country => country.code === quickPrevious)) quickSelect.value = quickPrevious;
+}
+
+function updatePhonePrefix(form) {
+  const countryCode = form.elements.country.value;
+  const phone = form.elements.phone;
+  const country = supportedCountries.find(item => item.code === countryCode);
+  const prefix = country?.callingCode || "";
+  const previousPrefix = phone.dataset.countryPrefix || "";
+  const currentNumber = phone.value.trim();
+  if (!prefix) {
+    if (previousPrefix && currentNumber.startsWith(previousPrefix)) {
+      phone.value = currentNumber.slice(previousPrefix.length).trim();
+    }
+    phone.dataset.countryPrefix = "";
+    return;
+  }
+  const nationalNumber = previousPrefix && currentNumber.startsWith(previousPrefix)
+    ? currentNumber.slice(previousPrefix.length).trim()
+    : currentNumber.replace(/^\+\d+\s*/, "");
+  phone.value = `${prefix}${nationalNumber ? ` ${nationalNumber}` : " "}`;
+  phone.dataset.countryPrefix = prefix;
+}
+
+document.querySelectorAll(".public-enquiry-form [name='country']").forEach(select => {
+  select.addEventListener("change", () => updatePhonePrefix(select.form));
+});
+
+function initializeScrollEffects() {
+  if (!("IntersectionObserver" in window)) return;
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const targets = document.querySelectorAll(
+      "#landingPage .landing-section, #landingPage .journey-steps li, #landingPage .treatment-card, #landingPage .emergency-note, #landingPage .landing-footer"
+    );
+    const revealObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    }, { threshold: 0.12 });
+    targets.forEach((element, index) => {
+      element.classList.add("reveal-on-scroll");
+      element.style.setProperty("--reveal-delay", `${Math.min(index % 4, 3) * 70}ms`);
+      revealObserver.observe(element);
+    });
+  }
+  const sections = document.querySelectorAll("#landingPage section[id]");
+  const navLinks = document.querySelectorAll("#landingNav a[href^='#']");
+  const sectionObserver = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting)
+      .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
+    if (!visible) return;
+    navLinks.forEach(link => {
+      const active = link.hash === `#${visible.target.id}`;
+      link.classList.toggle("is-active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }, { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.2, 0.5] });
+  sections.forEach(section => sectionObserver.observe(section));
+}
+
+let scrollUpdatePending = false;
+function updateScrollProgress() {
+  if (scrollUpdatePending) return;
+  scrollUpdatePending = true;
+  requestAnimationFrame(() => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
+    landing$("#scrollProgressBar").style.transform = `scaleX(${progress})`;
+    document.querySelector(".site-header").classList.toggle("has-scrolled", window.scrollY > 24);
+    scrollUpdatePending = false;
+  });
+}
+
+async function loadLandingDirectory() {
+  const [treatmentsResponse, countriesResponse] = await Promise.all([
+    fetch("/api/v1/treatments", { credentials: "same-origin" }),
+    fetch("/api/v1/countries", { credentials: "same-origin" })
+  ]);
+  if (!treatmentsResponse.ok || !countriesResponse.ok) throw new Error("Public directory information could not be loaded.");
+  const [treatmentData, countryData] = await Promise.all([treatmentsResponse.json(), countriesResponse.json()]);
+  treatmentOptions = treatmentData.treatments || [];
+  supportedCountries = countryData.countries || [];
+  renderPublicTreatments();
+  renderCountryOptions();
+}
+
+async function loadPartnerHospitals() {
+  const container = landing$("#partnerHospitals");
+  try {
+    const response = await fetch("/api/v1/hospitals", { credentials: "same-origin" });
+    if (!response.ok) throw new Error("Hospital directory request failed.");
+    const result = await response.json();
+    verifiedPartnerHospitals = (result.hospitals || []).filter(hospital => hospital.verificationStatus === "VERIFIED");
+    renderPartnerHospitals();
+  } catch {
+    const error = document.createElement("p");
+    error.className = "partner-empty";
+    error.textContent = getLandingTranslations().hospitalsError;
+    container.replaceChildren(error);
+  }
+}
+
+function renderPartnerHospitals() {
+  const container = landing$("#partnerHospitals");
+  container.replaceChildren();
+  if (!verifiedPartnerHospitals.length) {
+    const empty = document.createElement("p");
+    empty.className = "partner-empty";
+    empty.textContent = getLandingTranslations().hospitalsEmpty;
+    container.append(empty);
+    return;
+  }
+  const query = landing$("#hospitalSearch").value.trim().toLocaleLowerCase();
+  const hospitals = verifiedPartnerHospitals.filter(hospital =>
+    `${hospital.name} ${hospital.city} ${hospital.country}`.toLocaleLowerCase().includes(query)
+  );
+  if (!hospitals.length) {
+    const empty = document.createElement("p");
+    empty.className = "partner-empty";
+    empty.textContent = getLandingTranslations().hospitalNoMatches;
+    container.append(empty);
+    return;
+  }
+  for (const hospital of hospitals) {
+    const card = document.createElement("article");
+    card.className = "partner-card";
+    const name = document.createElement("strong");
+    name.textContent = hospital.name;
+    const location = document.createElement("span");
+    location.textContent = `${hospital.city}, ${hospital.country}`;
+    const status = document.createElement("span");
+    status.textContent = getLandingTranslations().verified;
+    card.append(name, location, status);
+    container.append(card);
+  }
+}
+
+landing$("#hospitalSearch").addEventListener("input", renderPartnerHospitals);
+function openEnquiryDialog() {
+  const dialog = landing$("#enquiryFormSection");
+  if (!dialog.open) dialog.showModal();
+}
+window.setTimeout(() => {
+  if (!document.hidden) openEnquiryDialog();
+}, 5000);
+
+document.addEventListener("click", event => {
+  const enquiryLink = event.target.closest("a[href='#enquiryFormSection']");
+  if (!enquiryLink) return;
+  event.preventDefault();
+  const treatmentId = enquiryLink.dataset.treatmentId;
+  if (treatmentId) {
+    const select = landing$("#publicTreatmentSelect");
+    select.value = treatmentId;
+    landing$("#publicTreatmentCards").querySelectorAll(".treatment-card").forEach(card => {
+      const selected = card === enquiryLink;
+      card.classList.toggle("is-selected", selected);
+      if (selected) card.setAttribute("aria-current", "true");
+      else card.removeAttribute("aria-current");
+    });
+  }
+  openEnquiryDialog();
+});
+
+landing$("#enquiryFormSection").addEventListener("click", event => {
+  if (event.target === event.currentTarget) event.currentTarget.close();
+});
+landing$("#enquiryFormSection .enquiry-dialog-close").addEventListener("click", () => {
+  landing$("#enquiryFormSection").close();
+});
+
+landing$("#publicTreatmentCards").addEventListener("click", event => {
+  const card = event.target.closest("a[data-treatment-id]");
+  if (!card) return;
+  event.preventDefault();
+  const select = landing$("#publicTreatmentSelect");
+  select.value = card.dataset.treatmentId;
+  if (select.value !== card.dataset.treatmentId) return;
+  landing$("#publicTreatmentCards").querySelectorAll(".treatment-card").forEach(option => {
+    const selected = option === card;
+    option.classList.toggle("is-selected", selected);
+    if (selected) option.setAttribute("aria-current", "true");
+    else option.removeAttribute("aria-current");
+  });
+  openEnquiryDialog();
+});
+landing$("#publicCountryQuickSelect").addEventListener("change", event => {
+  const countrySelect = landing$("#publicEnquiryForm").elements.country;
+  if (!event.currentTarget.value) return;
+  countrySelect.value = event.currentTarget.value;
+  countrySelect.dispatchEvent(new Event("change", { bubbles: true }));
+  const status = landing$("#destinationNotice");
+  const countryName = countrySelect.selectedOptions[0]?.textContent || event.currentTarget.value;
+  status.textContent = getLandingTranslations().countrySelected.replace("{country}", countryName);
+  status.hidden = false;
+  openEnquiryDialog();
+});
+landing$("#copyrightYear").textContent = String(new Date().getFullYear());
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+window.addEventListener("resize", updateScrollProgress);
+updateScrollProgress();
+landing$("#languageToggle").addEventListener("change", event => {
+  landingLanguage = supportedLandingLanguages.has(event.currentTarget.value) ? event.currentTarget.value : "en";
+  localStorage.setItem("mb-language", landingLanguage);
+  translateLanding();
+  renderCountryOptions();
+  loadPartnerHospitals();
+});
+landing$("#mobileNavToggle").addEventListener("click", event => {
+  const isOpen = event.currentTarget.getAttribute("aria-expanded") === "true";
+  event.currentTarget.setAttribute("aria-expanded", String(!isOpen));
+  event.currentTarget.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+  landing$("#landingNav").classList.toggle("is-open", !isOpen);
+});
+landing$("#landingNav").addEventListener("click", event => {
+  if (!event.target.closest("a")) return;
+  landing$("#landingNav").classList.remove("is-open");
+  landing$("#mobileNavToggle").setAttribute("aria-expanded", "false");
+  landing$("#mobileNavToggle").setAttribute("aria-label", "Open navigation");
+});
+document.querySelectorAll(".destination-card").forEach(card => {
+  card.addEventListener("click", () => {
+    landing$("#publicCitySelect").value = card.dataset.city;
+    const notice = landing$("#destinationNotice");
+    notice.textContent = getLandingTranslations().destinationSelected.replace("{city}", card.dataset.city);
+    notice.hidden = false;
+    document.querySelectorAll(".destination-card").forEach(option => {
+      const selected = option === card;
+      option.classList.toggle("is-selected", selected);
+      option.setAttribute("aria-pressed", String(selected));
+    });
+    openEnquiryDialog();
+  });
+});
+document.querySelectorAll(".country-card").forEach(card => {
+  card.addEventListener("click", () => {
+    const countrySelect = landing$("#publicEnquiryForm").elements.country;
+    countrySelect.value = card.dataset.country;
+    countrySelect.dispatchEvent(new Event("change", { bubbles: true }));
+    const status = landing$("#destinationNotice");
+    const countryName = countrySelect.selectedOptions[0]?.textContent || card.dataset.country;
+    status.textContent = getLandingTranslations().countrySelected.replace("{country}", countryName);
+    status.hidden = false;
+    openEnquiryDialog();
+    countrySelect.focus({ preventScroll: true });
+  });
+});
+translateLanding();
+initializeScrollEffects();
+loadLandingDirectory().catch(error => {
+  console.error(error);
+  const status = landing$("#publicEnquiryStatus");
+  status.textContent = getLandingTranslations().enquiryOffline;
+  status.classList.add("error");
+  status.hidden = false;
+});
+loadPartnerHospitals();
+
+async function submitPublicEnquiry(event, form, status) {
+  event.preventDefault();
+  const submit = form.querySelector(".form-submit");
+  status.hidden = true;
+  status.classList.remove("error", "email-warning");
+  submit.disabled = true;
+  submit.querySelector("span").textContent = getLandingTranslations().submitting;
+  try {
+    const csrfResponse = await fetch("/api/v1/auth/csrf", { credentials: "same-origin" });
+    if (!csrfResponse.ok) throw new Error("csrf");
+    const csrf = await csrfResponse.json();
+    const formData = new FormData(form);
+    const payload = {
+      name: formData.get("name"),
+      country: formData.get("country"),
+      phone: formData.get("phone"),
+      email: formData.get("email"),
+      treatmentId: formData.get("treatmentId"),
+      preferredCity: formData.get("preferredCity"),
+      message: formData.get("message"),
+      consentToProcess: formData.get("consentToProcess") === "on"
+    };
+    const response = await fetch("/api/v1/public-enquiries", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "content-type": "application/json", "X-XSRF-TOKEN": csrf.token },
+      body: JSON.stringify(payload)
+    });
+    const result = response.headers.get("content-type")?.includes("application/json") ? await response.json() : null;
+    if (!response.ok) throw new Error(result?.error?.message || "submit");
+    status.textContent = `${getLandingTranslations().enquirySuccess}${result.referenceNumber}`
+      + (result.emailNotificationsSent === false || result.whatsappNotificationsSent === false
+        ? getLandingTranslations().enquiryNotificationWarning : "");
+    status.hidden = false;
+    status.classList.toggle(
+      "email-warning",
+      result.emailNotificationsSent === false || result.whatsappNotificationsSent === false);
+    form.reset();
+    const formCountry = form.elements.country;
+    if (formCountry) formCountry.value = "";
+    landing$("#destinationNotice").hidden = true;
+    document.querySelectorAll(".destination-card").forEach(card => {
+      card.classList.remove("is-selected");
+      card.setAttribute("aria-pressed", "false");
+    });
+  } catch (error) {
+    status.textContent = error.message && !["csrf", "submit"].includes(error.message)
+      ? error.message
+      : getLandingTranslations().enquiryError;
+    status.classList.add("error");
+    status.hidden = false;
+  } finally {
+    submit.disabled = false;
+    submit.querySelector("span").textContent = getLandingTranslations().submitEnquiry;
+  }
+}
+
+landing$("#publicEnquiryForm").addEventListener("submit", event =>
+  submitPublicEnquiry(event, event.currentTarget, landing$("#publicEnquiryStatus")));
+landing$("#bottomEnquiryForm").addEventListener("submit", event =>
+  submitPublicEnquiry(event, event.currentTarget, landing$("#bottomEnquiryStatus")));

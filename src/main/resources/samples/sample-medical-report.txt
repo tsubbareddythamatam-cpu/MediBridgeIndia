@@ -1,0 +1,24 @@
+MEDIBRIDGEINDIA — SAMPLE DOCUMENT
+SYNTHETIC TEST DATA — NOT A REAL PERSON — NOT FOR CLINICAL USE
+
+Document ID: MBI-REPORT-001
+Patient: Example Patient (fictional)
+Date: 2026-01-15
+Document type: Sample consultation summary
+Referring location: Sample City
+
+Reason for referral:
+The fictional patient is requesting information about a specialist consultation
+and would like a hospital to review the attached background information.
+
+Background supplied for workflow testing:
+This document intentionally contains no real clinical findings, measurements,
+diagnosis, prescription, or treatment recommendation. It exists only to test
+document upload, consent, routing, and audit events in MediBridgeIndia.
+
+Requested next step:
+An authorized partner hospital would review a real patient's records only after
+the patient's explicit, valid authorization and the platform's production-grade
+security and privacy controls are in place.
+
+END OF SYNTHETIC SAMPLE — DO NOT USE FOR CARE OR DECISION-MAKING

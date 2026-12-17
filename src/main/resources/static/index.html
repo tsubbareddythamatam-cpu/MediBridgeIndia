@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f5">
+    <meta name="description" content="Explore treatment coordination in India for international patients.">
+    <title>MediBridgeIndia — Treatment coordination in India</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/landing.css">
+    <script src="/app.js" defer></script>
+    <script src="/landing.js" defer></script>
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+    <div class="notice-banner">
+      <span class="banner-mark" aria-hidden="true">!</span>
+      <span><strong>DEMONSTRATION</strong> — MediBridgeIndia coordinates enquiries; hospitals make all clinical decisions. Do not send medical records or emergency requests.</span>
+    </div>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="MediBridgeIndia home">
+        <span class="brand-symbol" aria-hidden="true">M</span>
+        <span><strong>MediBridgeIndia</strong><small>CARE COORDINATION</small></span>
+      </a>
+      <nav id="landingNav" class="landing-nav" aria-label="Main navigation">
+        <a href="#howItWorks" data-i18n="navJourney">How it works</a>
+        <a href="#treatments" data-i18n="navTreatments">Treatments</a>
+        <a href="#destinations" data-i18n="navDestinations">Destinations</a>
+        <a href="#hospitals" data-i18n="navHospitals">Hospitals</a>
+        <a href="#enquiryFormSection" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="header-right">
+        <div id="publicHeaderActions" class="public-header-actions">
+          <select id="languageToggle" class="language-toggle" aria-label="Change language">
+            <option value="en">EN</option>
+            <option value="es">ES</option>
+            <option value="fr">FR</option>
+            <option value="de">DE</option>
+            <option value="pt">PT</option>
+            <option value="hi">HI</option>
+            <option value="ar">AR</option>
+            <option value="ru">RU</option>
+            <option value="zh">ZH</option>
+            <option value="sw">SW</option>
+          </select>
+          <a id="googleHeaderLogin" class="button button-quiet header-google" href="/oauth2/authorization/google" data-i18n="loginGoogle">Login with Google</a>
+          <button id="openLoginButton" class="header-signin" type="button" data-i18n="signIn">Sign in</button>
+        </div>
+        <button id="mobileNavToggle" class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+        <span id="accountLabel" class="env-pill" hidden></span>
+        <button id="logoutButton" class="button button-quiet" type="button" hidden>Sign out</button>
+        <button id="refreshButton" class="icon-button" type="button" aria-label="Refresh dashboard" title="Refresh dashboard" hidden>↻</button>
+      </div>
+    </header>
+
+    <div id="landingPage">
+      <main class="landing-main">
+        <section class="landing-hero">
+          <div class="hero-copy">
+            <p class="landing-eyebrow" data-i18n="heroEyebrow">INTERNATIONAL PATIENT COORDINATION</p>
+            <h1><span data-i18n="heroTitle">Treatment in India,</span><br><em data-i18n="heroEmphasis">with a clearer way forward.</em></h1>
+            <p class="hero-destination"><span aria-hidden="true">⌖</span><span data-i18n="destinationCaption">Whatever the treatment, your destination is India.</span></p>
+            <p class="hero-description" data-i18n="heroDescription">For patients and families around the world. Get help coordinating hospital information, travel planning and next steps for treatment in India.</p>
+            <a class="button button-primary hero-cta" href="#enquiryFormSection"><span data-i18n="startEnquiry">Make an enquiry</span><span aria-hidden="true">→</span></a>
+            <p class="hero-note" data-i18n="heroNote">No obligation. Hospital estimates and clinical decisions come directly from hospitals.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+            <div class="hero-card"><div class="hero-card-top"><span class="hero-cross">+</span><span>MEDIBRIDGE INDIA</span><span class="hero-live"></span></div>
+              <div class="hero-route"><span class="route-node">World</span><span class="route-line"></span><span class="route-center">MediBridge</span><span class="route-line"></span><span class="route-node route-india">India</span></div>
+              <p data-i18n="heroCard">One coordinated journey<br>from enquiry to arrival</p>
+            </div>
+            <span class="hero-stamp stamp-one">CARE<br>COORDINATION</span><span class="hero-stamp stamp-two">INDIA</span>
+          </div>
+        </section>
+
+        <section class="journey-section landing-section" id="howItWorks">
+          <div class="landing-section-heading"><p class="landing-eyebrow" data-i18n="journeyEyebrow">A SIMPLE, SUPPORTED PROCESS</p><h2 data-i18n="journeyTitle">How it works</h2></div>
+          <ol class="journey-steps">
+            <li><span class="journey-number">01</span><span class="journey-icon">↗</span><h3 data-i18n="stepEnquiry">Enquiry</h3><p data-i18n="stepEnquiryCopy">Tell us what kind of care you are exploring.</p></li>
+            <li><span class="journey-number">02</span><span class="journey-icon">⌕</span><h3 data-i18n="stepEstimate">Hospital estimate</h3><p data-i18n="stepEstimateCopy">We coordinate a response from a suitable hospital.</p></li>
+            <li><span class="journey-number">03</span><span class="journey-icon">✈</span><h3 data-i18n="stepTravel">Visa &amp; travel</h3><p data-i18n="stepTravelCopy">Plan practical next steps if you choose to proceed.</p></li>
+            <li><span class="journey-number">04</span><span class="journey-icon">＋</span><h3 data-i18n="stepTreatment">Treatment</h3><p data-i18n="stepTreatmentCopy">The hospital provides care and clinical guidance.</p></li>
+          </ol>
+        </section>
+
+        <section class="treatments-section landing-section" id="treatments">
+          <div class="landing-section-heading"><p class="landing-eyebrow" data-i18n="treatmentsEyebrow">AREAS OF CARE</p><h2 data-i18n="treatmentsTitle">Explore treatment options</h2><p data-i18n="treatmentsCopy">Choose an area in your enquiry. A hospital makes all recommendations after its own review.</p></div>
+          <div id="publicTreatmentCards" class="treatment-grid"></div>
+        </section>
+
+        <section class="destinations-section landing-section" id="destinations">
+          <div class="landing-section-heading"><p class="landing-eyebrow" data-i18n="destinationsEyebrow">YOUR INDIA JOURNEY</p><h2 data-i18n="destinationsTitle">Explore care destinations</h2><p data-i18n="destinationsCopy">Choose a preferred city to add it to your enquiry. Hospital options depend on your needs and availability.</p></div>
+          <div class="destination-grid">
+            <button type="button" class="destination-card" data-city="New Delhi"><span class="destination-map">01</span><strong>New Delhi</strong><small data-i18n="destinationNorth">North India</small><span class="destination-select" data-i18n="chooseDestination">Choose city →</span></button>
+            <button type="button" class="destination-card" data-city="Mumbai"><span class="destination-map">02</span><strong>Mumbai</strong><small data-i18n="destinationWest">West India</small><span class="destination-select" data-i18n="chooseDestination">Choose city →</span></button>
+            <button type="button" class="destination-card" data-city="Chennai"><span class="destination-map">03</span><strong>Chennai</strong><small data-i18n="destinationSouth">South India</small><span class="destination-select" data-i18n="chooseDestination">Choose city →</span></button>
+            <button type="button" class="destination-card" data-city="Hyderabad"><span class="destination-map">04</span><strong>Hyderabad</strong><small data-i18n="destinationSouth">South India</small><span class="destination-select" data-i18n="chooseDestination">Choose city →</span></button>
+            <button type="button" class="destination-card" data-city="Bengaluru"><span class="destination-map">05</span><strong>Bengaluru</strong><small data-i18n="destinationSouth">South India</small><span class="destination-select" data-i18n="chooseDestination">Choose city →</span></button>
+          </div>
+          <p id="destinationNotice" class="destination-notice" role="status" aria-live="polite" hidden></p>
+        </section>
+
+        <section class="country-section landing-section" id="patientCountries">
+          <div class="landing-section-heading"><p class="landing-eyebrow" data-i18n="countryEyebrow">FOR INTERNATIONAL PATIENTS</p><h2 data-i18n="countryTitle">Start from where you are</h2><p data-i18n="countryCopy">Choose your country to prefill the enquiry. Check current visa and travel guidance with official sources before making plans.</p></div>
+          <label class="country-all-search" for="publicCountryQuickSelect">
+            <span data-i18n="countrySearchLabel">Choose any country</span>
+            <select id="publicCountryQuickSelect" aria-label="Choose country"></select>
+          </label>
+          <div class="country-grid">
+            <button type="button" class="country-card" data-country="GB"><span aria-hidden="true">UK</span><strong>United Kingdom</strong><small data-i18n="countryAction">Plan your enquiry →</small></button>
+            <button type="button" class="country-card" data-country="US"><span aria-hidden="true">US</span><strong>United States</strong><small data-i18n="countryAction">Plan your enquiry →</small></button>
+            <button type="button" class="country-card" data-country="KE"><span aria-hidden="true">KE</span><strong>Kenya</strong><small data-i18n="countryAction">Plan your enquiry →</small></button>
+            <button type="button" class="country-card" data-country="UG"><span aria-hidden="true">UG</span><strong>Uganda</strong><small data-i18n="countryAction">Plan your enquiry →</small></button>
+            <button type="button" class="country-card" data-country="NG"><span aria-hidden="true">NG</span><strong>Nigeria</strong><small data-i18n="countryAction">Plan your enquiry →</small></button>
+          </div>
+          <p class="country-travel-note" data-i18n="countryTravelNote">Visa decisions are made by the relevant authorities. Airfare and travel requirements vary by route and date; confirm details directly with official sources and your carrier.</p>
+        </section>
+
+        <section class="services-section landing-section" id="services">
+          <div class="services-heading"><div class="landing-section-heading"><p class="landing-eyebrow" data-i18n="servicesEyebrow">SUPPORT ALONG THE WAY</p><h2 data-i18n="servicesTitle">Coordination for your journey</h2></div><p data-i18n="servicesCopy">Ask our team about the practical support you may need. Availability is confirmed individually; services are not guaranteed or medical care.</p></div>
+          <div class="services-grid">
+            <article class="service-card"><span>✦</span><h3 data-i18n="serviceOpinion">Hospital information</h3><p data-i18n="serviceOpinionCopy">Help connecting your enquiry with a suitable hospital for its own review.</p></article>
+            <article class="service-card"><span>⌂</span><h3 data-i18n="serviceVisa">Visa guidance</h3><p data-i18n="serviceVisaCopy">General guidance on where to check medical travel visa requirements.</p></article>
+            <article class="service-card"><span>⇄</span><h3 data-i18n="serviceTravel">Travel planning</h3><p data-i18n="serviceTravelCopy">Discuss arrival, local transport and accommodation coordination.</p></article>
+            <article class="service-card"><span>文</span><h3 data-i18n="serviceLanguage">Language support</h3><p data-i18n="serviceLanguageCopy">Tell us if language assistance would help with your coordination.</p></article>
+          </div>
+        </section>
+
+        <section class="hospital-section landing-section" id="hospitals">
+          <div class="hospital-heading"><div class="landing-section-heading"><p class="landing-eyebrow" data-i18n="hospitalsEyebrow">HOSPITAL NETWORK</p><h2 data-i18n="hospitalsTitle">Hospital partners</h2></div><p data-i18n="hospitalsNote">We share partner details only after verification. Availability depends on your enquiry and the hospital’s review.</p></div>
+          <label class="hospital-search"><span data-i18n="hospitalSearchLabel">Search verified hospitals by name or city</span><input id="hospitalSearch" type="search" autocomplete="off" data-i18n-placeholder="hospitalSearchPlaceholder" placeholder="e.g. Chennai"></label>
+          <div id="partnerHospitals" class="partner-hospitals" aria-live="polite"><p class="partner-empty" data-i18n="hospitalsLoading">Loading verified partner information…</p></div>
+        </section>
+
+        <section class="bottom-enquiry-section landing-section" id="bottomEnquiry">
+          <div class="bottom-enquiry-heading">
+            <p class="landing-eyebrow">START A CONVERSATION</p>
+            <h2>Tell us how we can help</h2>
+            <p>Share a few details and our coordination team can follow up.</p>
+          </div>
+          <form id="bottomEnquiryForm" class="public-enquiry-form bottom-enquiry-form">
+            <label><span data-i18n="nameLabel">Your name</span><input name="name" required maxlength="120" autocomplete="name" placeholder="Full name"></label>
+            <label><span data-i18n="emailLabel">Email address</span><input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" data-i18n-placeholder="emailPlaceholder"><small data-i18n="emailHelp">We’ll send your enquiry confirmation to this address.</small></label>
+            <label><span data-i18n="countryLabel">Country</span><select name="country" id="bottomCountrySelect" required><option value="">Select your country</option></select></label>
+            <label><span data-i18n="phoneLabel">Phone / WhatsApp number</span><input name="phone" type="tel" required maxlength="25" autocomplete="tel" inputmode="tel" pattern="\+?[0-9][0-9 ()-]{6,24}" placeholder="Select your country first" data-i18n-placeholder="phonePlaceholder"><small data-i18n="phoneHelp">We’ll add your country calling code automatically. Enter the rest of your number.</small></label>
+            <label><span data-i18n="treatmentLabel">Treatment area</span><select name="treatmentId" id="bottomTreatmentSelect" required><option value="">Select an area of care</option></select></label>
+            <label><span data-i18n="cityLabel">Preferred city in India</span><select name="preferredCity" required><option value="" data-i18n="selectCity">Select a city or choose flexible</option><option value="Flexible / not sure yet" data-i18n="cityFlexible">I’m flexible / not sure yet</option><option>New Delhi</option><option>Mumbai</option><option>Chennai</option><option>Hyderabad</option><option>Bengaluru</option></select></label>
+            <label class="form-message"><span data-i18n="messageLabel">How can we help?</span><textarea name="message" rows="4" required maxlength="1000" placeholder="Briefly describe the coordination help you need. Do not include personal medical details."></textarea></label>
+            <label class="public-consent"><input name="consentToProcess" type="checkbox" required><span>I agree that MediBridgeIndia may use these details to respond to my enquiry by email and WhatsApp.</span></label>
+            <p class="form-legal">This form is for non-urgent coordination enquiries only.</p>
+            <button class="button button-primary form-submit" type="submit"><span data-i18n="submitEnquiry">Submit enquiry</span><span aria-hidden="true">→</span></button>
+            <p id="bottomEnquiryStatus" class="public-enquiry-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </section>
+
+        <section class="emergency-note" aria-label="Emergency disclaimer"><span class="emergency-mark">!</span><p><strong data-i18n="emergencyTitle">Need urgent medical help?</strong> <span data-i18n="emergencyCopy">Contact your local emergency services or go to the nearest emergency department. MediBridgeIndia is not an emergency service.</span></p></section>
+
+        <div class="legal-grid">
+          <section class="legal-section landing-section" id="privacy"><p class="landing-eyebrow" data-i18n="privacyEyebrow">YOUR INFORMATION</p><h2 data-i18n="privacyTitle">Privacy notice</h2><p data-i18n="privacyCopy">We use your name, country, phone number, selected treatment area, preferred city and message only to respond to your enquiry and coordinate requested next steps. Your enquiry is stored in the MediBridgeIndia application and visible to authorized coordination staff. It is not sent to hospitals unless you provide separate, explicit permission. Do not submit medical records or sensitive clinical details through this form. You may ask our team to correct or delete your enquiry by submitting a request through the enquiry form. This demonstration notice is not a substitute for a locally reviewed privacy policy.</p></section>
+          <section class="legal-section landing-section" id="terms"><p class="landing-eyebrow" data-i18n="termsEyebrow">IMPORTANT INFORMATION</p><h2 data-i18n="termsTitle">Service terms</h2><p data-i18n="termsCopy">MediBridgeIndia helps coordinate communication and travel planning. We do not provide medical advice, diagnosis, treatment, visa decisions or guarantees of hospital admission, costs or outcomes. Any clinical assessment and estimate must come from the hospital. You choose whether to proceed, and should verify hospital credentials and travel requirements independently. This service is not for emergencies.</p></section>
+        </div>
+        <section class="faq-section landing-section" id="faqs">
+          <div class="landing-section-heading"><p class="landing-eyebrow" data-i18n="faqEyebrow">GOOD TO KNOW</p><h2 data-i18n="faqTitle">Frequently asked questions</h2><p data-i18n="faqCopy">Clear answers about using MediBridgeIndia to plan care in India.</p></div>
+          <div class="faq-list">
+            <details class="faq-item"><summary data-i18n="faqOneQuestion">What does MediBridgeIndia do?</summary><p data-i18n="faqOneAnswer">We help coordinate enquiries and communication with hospitals in India. We do not diagnose, recommend treatment or provide clinical care.</p></details>
+            <details class="faq-item"><summary data-i18n="faqTwoQuestion">Will I receive a hospital estimate?</summary><p data-i18n="faqTwoAnswer">If a hospital is able to review your enquiry, it may provide its own estimate. The hospital sets the price and explains what is included; costs and availability are not guaranteed.</p></details>
+            <details class="faq-item"><summary data-i18n="faqThreeQuestion">Do you book my visa, flights or accommodation?</summary><p data-i18n="faqThreeAnswer">The team can discuss coordination options where available. You remain responsible for confirming visa requirements and making travel or accommodation arrangements unless a specific service is agreed in writing.</p></details>
+            <details class="faq-item"><summary data-i18n="faqFourQuestion">Will you send my information to a hospital?</summary><p data-i18n="faqFourAnswer">No. Your public enquiry is visible to authorized coordination staff only. Hospital sharing requires separate, explicit permission before information is routed to a hospital.</p></details>
+            <details class="faq-item"><summary data-i18n="faqFiveQuestion">Can I use this service for urgent medical help?</summary><p data-i18n="faqFiveAnswer">No. Contact your local emergency services or nearest emergency department for urgent medical needs. This website is not monitored for emergencies.</p></details>
+          </div>
+        </section>
+      </main>
+      <footer class="landing-footer">
+        <a class="brand footer-brand" href="/" aria-label="MediBridgeIndia home"><span class="brand-symbol">M</span><span><strong>MediBridgeIndia</strong><small>CARE COORDINATION</small></span></a>
+        <p data-i18n="footerContact">Need help? Send us an enquiry and our team will follow up.</p>
+        <nav aria-label="Legal links"><a href="#privacy" data-i18n="privacyLink">Privacy</a><a href="#terms" data-i18n="termsLink">Terms</a><a href="#enquiryFormSection" data-i18n="contactLink">Contact</a></nav>
+        <small>© <span id="copyrightYear"></span> MediBridgeIndia · <span data-i18n="footerDisclaimer">Coordination only. Not medical advice.</span></small>
+      </footer>
+      <a class="floating-whatsapp" href="https://wa.me/919948079661?text=Hello%2C%20I%20would%20like%20information%20about%20coordinating%20treatment%20in%20India." target="_blank" rel="noopener noreferrer" aria-label="Chat with MediBridgeIndia on WhatsApp">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.1-4.4a8.2 8.2 0 1 1 15.6-3.9Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M8.2 7.2c-.3 0-.7.2-.9.5-.4.4-1 1.2-1 2.3 0 1.4 1 2.9 1.2 3.1.2.2 2.1 3.3 5.1 4.5 2.5 1 3.1.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.6.2-1.2.1-1.4-.1-.2-.3-.3-.6-.4l-2-.9c-.3-.1-.5-.2-.7.2-.2.3-.7 1-1 1.2-.2.2-.4.2-.7 0-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.7l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2c-.2-.5-.4-.5-.7-.5h-.6Z" fill="currentColor"/></svg>
+        <span data-i18n="whatsappCta">Chat on WhatsApp</span>
+      </a>
+    </div>
+
+    <dialog class="enquiry-dialog" id="enquiryFormSection" aria-labelledby="enquiryDialogTitle">
+      <button class="enquiry-dialog-close" type="button" aria-label="Close enquiry form" data-i18n-aria-label="closeEnquiry">×</button>
+      <div class="enquiry-intro"><div class="enquiry-dialog-heading"><div><p class="landing-eyebrow" data-i18n="formEyebrow">START A CONVERSATION</p><h2 id="enquiryDialogTitle" data-i18n="formTitle">Tell us how we can help</h2></div></div><p data-i18n="formDescription">Share a few details and our coordination team can follow up. Please do not include medical records or urgent health information.</p><div class="enquiry-assurance"><span>✓</span><span data-i18n="formAssurance">Your enquiry is shared only with MediBridgeIndia staff unless you separately authorize hospital sharing.</span></div></div>
+      <form id="publicEnquiryForm" class="public-enquiry-form">
+        <label><span data-i18n="nameLabel">Your name</span><input name="name" required maxlength="120" autocomplete="name" placeholder="Full name" data-i18n-placeholder="namePlaceholder"></label>
+        <label><span data-i18n="emailLabel">Email address</span><input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" data-i18n-placeholder="emailPlaceholder"><small data-i18n="emailHelp">We’ll send your enquiry confirmation to this address.</small></label>
+        <label><span data-i18n="countryLabel">Country</span><select name="country" required><option value="" data-i18n="selectCountry">Select your country</option></select></label>
+        <label><span data-i18n="phoneLabel">Phone / WhatsApp number</span><input name="phone" type="tel" required maxlength="25" autocomplete="tel" inputmode="tel" pattern="\+?[0-9][0-9 ()-]{6,24}" placeholder="Select your country first" data-i18n-placeholder="phonePlaceholder"><small data-i18n="phoneHelp">We’ll add your country calling code automatically. Enter the rest of your number.</small></label>
+        <label><span data-i18n="treatmentLabel">Treatment area</span><select name="treatmentId" id="publicTreatmentSelect" required><option value="" data-i18n="selectTreatment">Select an area of care</option></select></label>
+        <label><span data-i18n="cityLabel">Preferred city in India</span><select name="preferredCity" id="publicCitySelect" required><option value="" data-i18n="selectCity">Select a city or choose flexible</option><option value="Flexible / not sure yet" data-i18n="cityFlexible">I’m flexible / not sure yet</option><option>New Delhi</option><option>Mumbai</option><option>Chennai</option><option>Hyderabad</option><option>Bengaluru</option></select></label>
+        <label class="form-message"><span data-i18n="messageLabel">How can we help?</span><textarea name="message" rows="4" required maxlength="1000" placeholder="Briefly describe the coordination help you need. Do not include personal medical details." data-i18n-placeholder="messagePlaceholder"></textarea></label>
+        <label class="public-consent"><input name="consentToProcess" type="checkbox" required><span><span data-i18n="consentText">I agree that MediBridgeIndia may use these details to respond to my enquiry, as explained in the</span> <a href="#privacy" data-i18n="privacyNoticeLink">Privacy Notice</a>.</span></label>
+        <p class="form-legal" data-i18n="formLegal">This form is for non-urgent coordination enquiries only. By submitting, you are not requesting a diagnosis or treatment recommendation.</p>
+        <button class="button button-primary form-submit" type="submit"><span data-i18n="submitEnquiry">Submit enquiry</span><span aria-hidden="true">→</span></button>
+        <p id="publicEnquiryStatus" class="public-enquiry-status" role="status" aria-live="polite" hidden></p>
+      </form>
+    </dialog>
+
+    <section id="authPanel" class="auth-panel" hidden>
+      <div class="auth-layout">
+        <div class="auth-welcome">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR CARE JOURNEY</div>
+          <h1>Care coordination,<br><em>made clearer.</em></h1>
+          <p>Sign in to manage your enquiries and coordinate next steps with the MediBridgeIndia team.</p>
+          <div class="auth-benefits">
+            <div><span>01</span><p><strong>Your own workspace</strong><small>See updates for your enquiries in one place.</small></p></div>
+            <div><span>02</span><p><strong>You stay in control</strong><small>Choose what information you share and when.</small></p></div>
+            <div><span>03</span><p><strong>Coordination, not clinical advice</strong><small>Hospitals make all clinical decisions.</small></p></div>
+          </div>
+          <p class="auth-prototype-note">Local prototype: use fictional details only. Do not enter real patient information.</p>
+        </div>
+
+        <div class="auth-card">
+          <div class="eyebrow">SECURE ACCOUNT ACCESS</div>
+          <h2 id="authTitle">Welcome back</h2>
+          <p id="authSubtitle" class="auth-subtitle">Sign in to continue to your workspace.</p>
+          <a id="googleLogin" class="button button-google" href="/oauth2/authorization/google">
+            <span class="google-g" aria-hidden="true">G</span> Continue with Google
+          </a>
+          <p id="googleConfigNotice" class="auth-config-notice" role="status" hidden>Google sign-in isn’t configured yet. Contact your administrator.</p>
+          <div class="auth-divider"><span>or continue with email</span></div>
+          <div id="authModeTabs" class="auth-tabs" role="tablist" aria-label="Email account option">
+            <button id="signInTab" class="auth-tab active" type="button" role="tab" aria-selected="true">Sign in</button>
+            <button id="registerTab" class="auth-tab" type="button" role="tab" aria-selected="false">Create account</button>
+          </div>
+          <p id="emailOtpConfigNotice" class="auth-config-notice" role="status" hidden>Email verification isn’t available yet. An administrator must configure email delivery.</p>
+          <form id="otpRequestForm" class="auth-form">
+            <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+            <button class="button button-primary auth-submit" type="submit">Email me a sign-in code</button>
+          </form>
+          <form id="otpVerifyForm" class="auth-form" hidden>
+            <label>Verification code<input name="code" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" required maxlength="6" placeholder="6-digit code"></label>
+            <button class="button button-primary auth-submit" type="submit">Verify and sign in</button>
+          </form>
+          <form id="passwordLoginForm" class="auth-form">
+            <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label>
+            <button class="button button-primary auth-submit" type="submit">Sign in with password</button>
+            <button id="forgotPasswordButton" class="auth-link-button" type="button">Forgot password?</button>
+          </form>
+          <form id="registerOtpRequestForm" class="auth-form" hidden>
+            <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+            <button class="button button-primary auth-submit" type="submit">Send registration code</button>
+            <small class="auth-hint">We’ll email you a one-time code to verify your address.</small>
+          </form>
+          <form id="registerOtpVerifyForm" class="auth-form" hidden>
+            <label>Verification code<input name="code" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" required maxlength="6" placeholder="6-digit code"></label>
+            <label>Create password<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="At least 8 characters"></label>
+            <button class="button button-primary auth-submit" type="submit">Verify and create account</button>
+          </form>
+          <form id="passwordResetRequestForm" class="auth-form" hidden>
+            <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+            <button class="button button-primary auth-submit" type="submit">Email reset code</button>
+          </form>
+          <form id="passwordResetVerifyForm" class="auth-form" hidden>
+            <label>Reset code<input name="code" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" required maxlength="6" placeholder="6-digit code"></label>
+            <label>New password<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="At least 8 characters"></label>
+            <button class="button button-primary auth-submit" type="submit">Reset password</button>
+          </form>
+          <form id="staffMfaForm" class="auth-form" hidden>
+            <p>Enter the verification code sent to your staff email to finish signing in.</p>
+            <label>Verification code<input name="code" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" required maxlength="6" placeholder="6-digit code"></label>
+            <button class="button button-primary auth-submit" type="submit">Verify staff sign-in</button>
+          </form>
+          <div id="authNotice" class="auth-feedback" role="status" aria-live="polite" hidden></div>
+          <p class="auth-help">Need help signing in? Contact your MediBridgeIndia administrator.</p>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <div id="appContent" hidden>
+      <section id="staffProvision" class="staff-provision" hidden>
+        <div><div class="eyebrow">ADMINISTRATION</div><h2>Provision staff access</h2><p>Staff sign in with their verified Google account and must complete email MFA.</p></div>
+        <form id="staffAccountForm">
+          <label>Staff email<input name="email" type="email" required maxlength="254"></label>
+          <label>Role<select name="role"><option value="HOSPITAL">Hospital</option><option value="COORDINATOR">Coordinator</option><option value="ADMIN">Admin</option></select></label>
+          <label id="staffHospitalField">Hospital<select name="hospitalId" id="staffHospitalSelect" required></select></label>
+          <button class="button button-primary" type="submit">Provision account</button>
+        </form>
+      </section>
+      <section id="publicLeadInbox" class="lead-inbox" hidden>
+        <div class="section-heading"><div><div class="eyebrow">PUBLIC ENQUIRIES</div><h2>New coordination requests</h2></div></div>
+        <div id="publicLeadList" class="lead-list"></div>
+        <p id="publicLeadEmpty" class="lead-empty" hidden>No public enquiries have been received.</p>
+      </section>
+      <section class="intro">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> INTERNATIONAL PATIENT COORDINATION</div>
+          <h1>A clearer path to<br><em>care in India.</em></h1>
+          <p class="intro-copy">Explore verified partner information and coordinate your next steps with one dedicated team.</p>
+        </div>
+        <div class="intro-note">
+          <span class="note-icon" aria-hidden="true">✳</span>
+          <div><strong>Coordination, not clinical advice</strong><p>Hospitals make all clinical decisions. We help organize the conversation and logistics.</p></div>
+        </div>
+      </section>
+
+      <section class="metrics" aria-label="Workspace summary">
+        <div class="metric"><span class="metric-label">ACTIVE ENQUIRIES</span><strong id="activeCount">0</strong><span>in this workspace</span></div>
+        <div class="metric"><span class="metric-label">PARTNER DIRECTORY</span><strong id="hospitalCount">0</strong><span>sample listings · unverified</span></div>
+        <div class="metric"><span class="metric-label">WORKFLOW</span><strong>13</strong><span>audited journey steps</span></div>
+        <div class="metric metric-status"><span class="status-dot"></span><span>Local data · saved on this computer</span></div>
+      </section>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+      <section class="workspace">
+        <div class="workspace-main">
+          <div class="section-heading">
+            <div><div class="eyebrow">YOUR WORKSPACE</div><h2>Case overview</h2></div>
+            <button id="newEnquiryButton" class="button button-primary" type="button"><span>＋</span> New enquiry</button>
+          </div>
+          <div id="enquiryList" class="enquiry-list"></div>
+          <div id="emptyState" class="empty-state" hidden>
+            <div class="empty-art" aria-hidden="true"><span>+</span><i></i><b></b></div>
+            <h3>Start with a conversation</h3>
+            <p>Create a fictional enquiry to explore the complete patient-to-coordination journey.</p>
+            <button id="emptyNewButton" class="button button-primary" type="button">Create an enquiry</button>
+          </div>
+        </div>
+        <aside class="sidebar">
+          <div class="side-card next-card">
+            <div class="side-title"><span class="side-icon">↗</span><span>How the journey works</span></div>
+            <ol class="journey-list">
+              <li><span>01</span><div><strong>Enquire &amp; consent</strong><small>Share only what you choose</small></div></li>
+              <li><span>02</span><div><strong>Review &amp; route</strong><small>Admin verifies consent first</small></div></li>
+              <li><span>03</span><div><strong>Hospital responds</strong><small>Hospital authors its response</small></div></li>
+              <li><span>04</span><div><strong>Coordinate next steps</strong><small>Appointment &amp; travel requests</small></div></li>
+            </ol>
+          </div>
+          <div class="side-card sample-card">
+            <div class="side-title"><span class="sample-icon">▤</span><span>Try a sample document</span></div>
+            <p>A fictional, non-clinical text file lets you test consent-gated document intake.</p>
+            <a class="text-link" href="/api/v1/sample-document">Download synthetic sample <span>↗</span></a>
+          </div>
+          <div class="side-foot"><span class="lock-icon">⌑</span><span>Files stay on this computer.<br><strong>Not suitable for real records.</strong></span></div>
+        </aside>
+      </section>
+
+      <footer>
+        <span>MEDIBRIDGE INDIA <span class="footer-dot">·</span> LOCAL PROTOTYPE</span>
+        <span>Fictional records are stored locally.</span>
+      </footer>
+      </div>
+    </main>
+
+    <dialog id="enquiryDialog" class="dialog">
+      <form id="enquiryForm" method="dialog">
+        <div class="dialog-header"><div><div class="eyebrow">PATIENT ENQUIRY</div><h2>Tell us what you need</h2></div><button class="close-button" type="button" data-close aria-label="Close">×</button></div>
+        <p class="form-intro">Local prototype only. Please use a fictional name, email and description.</p>
+        <div class="form-grid">
+          <label>Full name<input name="patientName" required maxlength="120" placeholder="Example Patient"></label>
+          <label>Email address<input name="email" type="email" required placeholder="example@medibridgeindia.test"></label>
+          <label>Country<select name="country" required></select></label>
+          <label>Preferred language<select name="language" required><option>English</option><option>Swahili</option><option>French</option><option>Arabic</option></select></label>
+          <label class="form-wide">Area of interest<select name="treatmentId" id="treatmentSelect" required></select></label>
+          <label class="form-wide">Preferred city in India <span class="optional">(optional)</span><input name="preferredCity" maxlength="100" placeholder="e.g. Hyderabad"></label>
+          <label class="form-wide">What would you like help coordinating?<textarea name="message" rows="3" required maxlength="2000" placeholder="Use fictional details only. Do not include real health information."></textarea></label>
+        </div>
+        <label class="consent-row"><input name="consentToProcess" type="checkbox" required><span>I consent to processing this prototype enquiry as described in the <a href="#privacyNote" class="privacy-link">prototype privacy notice</a>. I understand this is not a clinical service.</span></label>
+        <p id="privacyNote" class="privacy-note">Prototype notice: only fictional details should be entered. Before real use, the operator must provide legally reviewed privacy information and valid, purpose-specific consent.</p>
+        <div class="dialog-actions"><button type="button" class="button button-quiet" data-close>Cancel</button><button type="submit" class="button button-primary">Submit enquiry <span>→</span></button></div>
+      </form>
+    </dialog>
+
+    <dialog id="caseDialog" class="dialog case-dialog">
+      <div id="caseContent"></div>
+    </dialog>
+
+    <div id="confirmDialog" class="confirm-overlay" hidden>
+      <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <span class="confirm-symbol">!</span><h2 id="confirmTitle">Confirm action</h2><p id="confirmText"></p>
+        <div class="dialog-actions"><button id="confirmCancel" class="button button-quiet" type="button">Cancel</button><button id="confirmAccept" class="button button-primary" type="button">Confirm</button></div>
+      </div>
+    </div>
+  </body>
+</html>
