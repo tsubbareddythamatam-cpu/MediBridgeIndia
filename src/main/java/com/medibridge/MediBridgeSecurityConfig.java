@@ -42,7 +42,7 @@ public class MediBridgeSecurityConfig {
                             return authorization != null && authorization.startsWith("Bearer ");
                         }))
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/", "/index.html", "/styles.css", "/app.js", "/landing.css", "/landing.js", "/favicon.ico",
+                        .requestMatchers("/", "/index.html", "/styles.css", "/app.js", "/landing.css", "/landing.js", "/favicon.ico", "/logo.png",
                                 "/oauth2/**", "/login/**", "/api/v1/auth/csrf", "/api/v1/auth/otp/request",
                                 "/api/v1/auth/otp/verify", "/api/v1/auth/otp/mfa/verify",
                                 "/api/v1/auth/register/otp/request", "/api/v1/auth/register/otp/verify",
