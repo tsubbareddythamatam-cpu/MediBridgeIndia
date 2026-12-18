@@ -229,6 +229,45 @@ let landingLanguage = supportedLandingLanguages.has(storedLandingLanguage) ? sto
 let treatmentOptions = [];
 let supportedCountries = [];
 let verifiedPartnerHospitals = [];
+// Static (Cloudflare Pages) fallback directory: the Spring Boot directory APIs
+// do not exist on the static site, so the enquiry selects use these lists.
+const fallbackTreatments = [
+  ["treatment-mbi-heart", "Cardiology"], ["treatment-mbi-cancer", "Oncology"],
+  ["treatment-mbi-orthopaedics", "Orthopaedics"], ["treatment-mbi-ivf", "IVF"],
+  ["treatment-mbi-kidney", "Nephrology"], ["treatment-mbi-eye", "Ophthalmology"],
+  ["treatment-mbi-neurology", "Neurology"], ["treatment-mbi-gastroenterology", "Gastroenterology"],
+  ["treatment-mbi-urology", "Urology"], ["treatment-mbi-pulmonology", "Pulmonology"],
+  ["treatment-mbi-dental", "Dental"], ["treatment-mbi-dermatology", "Dermatology"],
+  ["treatment-mbi-ent", "ENT"], ["treatment-mbi-transplant", "Transplant"],
+  ["treatment-mbi-general-surgery", "General Surgery"], ["treatment-mbi-pediatrics", "Pediatrics"],
+  ["treatment-mbi-liver", "Hepatology"], ["treatment-mbi-weight-loss", "Bariatric Surgery"]
+].map(([id, category]) => ({ id, category }));
+const fallbackCountryCallingCodes = {
+  GB: "+44", US: "+1", KE: "+254", UG: "+256", NG: "+234", GH: "+233",
+  TZ: "+255", ZA: "+27", ET: "+251", RW: "+250", ZM: "+260", ZW: "+263",
+  MZ: "+258", AO: "+244", CM: "+237", CI: "+225", SN: "+221", ML: "+223",
+  BD: "+880", NP: "+977", LK: "+94", PK: "+92", AF: "+93", MV: "+960",
+  AE: "+971", SA: "+966", QA: "+974", OM: "+968", KW: "+965", BH: "+973",
+  IQ: "+964", IR: "+98", YE: "+967", JO: "+962", LB: "+961", EG: "+20",
+  MA: "+212", DZ: "+213", TN: "+216", LY: "+218", SD: "+249", SO: "+252",
+  AU: "+61", NZ: "+64", CA: "+1", IE: "+353", DE: "+49", FR: "+33",
+  ES: "+34", IT: "+39", NL: "+31", SE: "+46", NO: "+47", DK: "+45",
+  FI: "+358", PL: "+48", PT: "+351", GR: "+30", TR: "+90", RU: "+7",
+  UA: "+380", IN: "+91", SG: "+65", MY: "+60", ID: "+62", TH: "+66",
+  VN: "+84", PH: "+63", MM: "+95", KH: "+855", JP: "+81", KR: "+82",
+  CN: "+86", BR: "+55", MX: "+52", AR: "+54", CL: "+56", CO: "+57", PE: "+51"
+};
+function fallbackCountries() {
+  let displayNames = null;
+  try { displayNames = new Intl.DisplayNames(["en"], { type: "region" }); } catch (_) {}
+  return Object.entries(fallbackCountryCallingCodes)
+    .map(([code, callingCode]) => ({
+      code, callingCode,
+      name: (displayNames && displayNames.of(code)) || code
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
 const getLandingTranslations = () => ({
   ...landingTranslations.en,
   ...landingTranslations[landingLanguage],
@@ -408,14 +447,21 @@ function updateScrollProgress() {
 }
 
 async function loadLandingDirectory() {
-  const [treatmentsResponse, countriesResponse] = await Promise.all([
-    fetch("/api/v1/treatments", { credentials: "same-origin" }),
-    fetch("/api/v1/countries", { credentials: "same-origin" })
-  ]);
-  if (!treatmentsResponse.ok || !countriesResponse.ok) throw new Error("Public directory information could not be loaded.");
-  const [treatmentData, countryData] = await Promise.all([treatmentsResponse.json(), countriesResponse.json()]);
-  treatmentOptions = treatmentData.treatments || [];
-  supportedCountries = countryData.countries || [];
+  try {
+    const [treatmentsResponse, countriesResponse] = await Promise.all([
+      fetch("/api/v1/treatments", { credentials: "same-origin" }),
+      fetch("/api/v1/countries", { credentials: "same-origin" })
+    ]);
+    if (!treatmentsResponse.ok || !countriesResponse.ok) throw new Error("directory api unavailable");
+    const [treatmentData, countryData] = await Promise.all([treatmentsResponse.json(), countriesResponse.json()]);
+    treatmentOptions = treatmentData.treatments || [];
+    supportedCountries = countryData.countries || [];
+    if (!treatmentOptions.length || !supportedCountries.length) throw new Error("directory api empty");
+  } catch (_) {
+    // Static hosting: use the built-in lists so the enquiry form always works.
+    treatmentOptions = fallbackTreatments;
+    supportedCountries = fallbackCountries();
+  }
   renderPublicTreatments();
   renderCountryOptions();
 }
@@ -592,6 +638,8 @@ loadLandingDirectory().catch(error => {
 });
 loadPartnerHospitals();
 
+const enquiryFormStartedAt = Date.now();
+
 async function submitPublicEnquiry(event, form, status) {
   event.preventDefault();
   const submit = form.querySelector(".form-submit");
@@ -600,9 +648,6 @@ async function submitPublicEnquiry(event, form, status) {
   submit.disabled = true;
   submit.querySelector("span").textContent = getLandingTranslations().submitting;
   try {
-    const csrfResponse = await fetch("/api/v1/auth/csrf", { credentials: "same-origin" });
-    if (!csrfResponse.ok) throw new Error("csrf");
-    const csrf = await csrfResponse.json();
     const formData = new FormData(form);
     const payload = {
       name: formData.get("name"),
@@ -612,23 +657,25 @@ async function submitPublicEnquiry(event, form, status) {
       treatmentId: formData.get("treatmentId"),
       preferredCity: formData.get("preferredCity"),
       message: formData.get("message"),
-      consentToProcess: formData.get("consentToProcess") === "on"
+      consentToProcess: formData.get("consentToProcess") === "on",
+      website: formData.get("website") || "",
+      formStartedAt: enquiryFormStartedAt,
+      clientRequestId: crypto.randomUUID(),
     };
     const response = await fetch("/api/v1/public-enquiries", {
       method: "POST",
       credentials: "same-origin",
-      headers: { "content-type": "application/json", "X-XSRF-TOKEN": csrf.token },
-      body: JSON.stringify(payload)
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
     });
-    const result = response.headers.get("content-type")?.includes("application/json") ? await response.json() : null;
+    const result = response.headers.get("content-type")?.includes("application/json")
+      ? await response.json() : null;
     if (!response.ok) throw new Error(result?.error?.message || "submit");
     status.textContent = `${getLandingTranslations().enquirySuccess}${result.referenceNumber}`
-      + (result.emailNotificationsSent === false || result.whatsappNotificationsSent === false
+      + (result.emailNotificationsSent === false
         ? getLandingTranslations().enquiryNotificationWarning : "");
     status.hidden = false;
-    status.classList.toggle(
-      "email-warning",
-      result.emailNotificationsSent === false || result.whatsappNotificationsSent === false);
+    status.classList.toggle("email-warning", result.emailNotificationsSent === false);
     form.reset();
     const formCountry = form.elements.country;
     if (formCountry) formCountry.value = "";
@@ -638,7 +685,7 @@ async function submitPublicEnquiry(event, form, status) {
       card.setAttribute("aria-pressed", "false");
     });
   } catch (error) {
-    status.textContent = error.message && !["csrf", "submit"].includes(error.message)
+    status.textContent = error.message && error.message !== "submit"
       ? error.message
       : getLandingTranslations().enquiryError;
     status.classList.add("error");

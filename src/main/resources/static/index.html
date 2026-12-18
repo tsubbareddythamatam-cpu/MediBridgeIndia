@@ -153,6 +153,7 @@
             <label class="form-message"><span data-i18n="messageLabel">How can we help?</span><textarea name="message" rows="4" required maxlength="1000" placeholder="Briefly describe the coordination help you need. Do not include personal medical details."></textarea></label>
             <label class="public-consent"><input name="consentToProcess" type="checkbox" required><span>I agree that MediBridgeIndia may use these details to respond to my enquiry by email and WhatsApp.</span></label>
             <p class="form-legal">This form is for non-urgent coordination enquiries only.</p>
+            <label aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
             <button class="button button-primary form-submit" type="submit"><span data-i18n="submitEnquiry">Submit enquiry</span><span aria-hidden="true">→</span></button>
             <p id="bottomEnquiryStatus" class="public-enquiry-status" role="status" aria-live="polite" hidden></p>
           </form>
@@ -200,7 +201,8 @@
         <label class="form-message"><span data-i18n="messageLabel">How can we help?</span><textarea name="message" rows="4" required maxlength="1000" placeholder="Briefly describe the coordination help you need. Do not include personal medical details." data-i18n-placeholder="messagePlaceholder"></textarea></label>
         <label class="public-consent"><input name="consentToProcess" type="checkbox" required><span><span data-i18n="consentText">I agree that MediBridgeIndia may use these details to respond to my enquiry, as explained in the</span> <a href="#privacy" data-i18n="privacyNoticeLink">Privacy Notice</a>.</span></label>
         <p class="form-legal" data-i18n="formLegal">This form is for non-urgent coordination enquiries only. By submitting, you are not requesting a diagnosis or treatment recommendation.</p>
-        <button class="button button-primary form-submit" type="submit"><span data-i18n="submitEnquiry">Submit enquiry</span><span aria-hidden="true">→</span></button>
+        <label aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+            <button class="button button-primary form-submit" type="submit"><span data-i18n="submitEnquiry">Submit enquiry</span><span aria-hidden="true">→</span></button>
         <p id="publicEnquiryStatus" class="public-enquiry-status" role="status" aria-live="polite" hidden></p>
       </form>
     </dialog>
