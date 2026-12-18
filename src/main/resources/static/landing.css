@@ -693,3 +693,13 @@ input,select,textarea{border-radius:12px!important}
 .india-guide-card h3{border-bottom:none;padding-bottom:0}
 .public-enquiry-form{border:none!important;box-shadow:0 6px 22px rgba(30,58,138,.08)!important}
 .landing-footer .footer-col-contact a{border:none;background:transparent;padding:2px 0}
+
+/* Light colored box edges */
+.treatment-card{border:1px solid #c7daf2!important}
+.service-card{border:1px solid #bfe3ea!important}
+.destination-card{border:1px solid #f0dcbb!important}
+.country-card{border:1px solid #c4e7cf!important}
+.india-guide-card{border:1px solid #d9e6f5!important}
+.journey-steps li{border:1px solid #e2d9f7!important}
+.faq-item{border:1px solid #f3d3e0!important}
+.public-enquiry-form{border:1px solid #d9e6f5!important}
