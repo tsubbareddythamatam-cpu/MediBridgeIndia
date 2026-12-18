@@ -713,3 +713,8 @@ input,select,textarea{border-radius:12px!important}
 .india-guide-card{border:1.5px solid #b9d2ee!important;box-shadow:0 6px 20px rgba(30,58,138,.08)!important}
 .india-guide-card h3{border-bottom:1px solid #e3edf8;padding-bottom:10px}
 .india-guide-intro{font-size:16px;color:#334155}
+
+/* Golden box edges */
+.treatment-card,.service-card,.destination-card,.country-card,.india-guide-card,.journey-steps li,.legal-section,.public-enquiry-form{
+  border:1.5px solid #df900c!important}
+.india-guide-section{border-color:#df900c}
