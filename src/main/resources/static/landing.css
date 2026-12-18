@@ -738,3 +738,6 @@ input,select,textarea{border-radius:12px!important}
 .legal-section#terms{border:0.5px solid #f97316!important}
 .public-enquiry-form{border:0.5px solid #16a34a!important}
 .india-guide-section{border:0.5px solid #e6edf5;border:0.5px solid #8b00ff}
+
+/* Mobile treatment text fit fix */
+@media(max-width:650px){.treatment-card{font-size:13px!important;gap:7px;padding:10px 8px!important}.treatment-card>span:nth-child(2){min-width:0;overflow-wrap:anywhere;word-break:break-word;line-height:1.25}.treatment-symbol{width:30px;height:30px;font-size:17px}}
