@@ -643,3 +643,22 @@ html{scroll-padding-top:92px}
 .landing-footer .footer-col-links nav a{font-size:15.5px;padding:2px 0}
 .landing-footer .footer-brand strong{font-size:17px}
 @media(max-width:650px){.landing-footer .footer-col-contact a{width:100%;box-sizing:border-box}}
+
+/* All boxes UI refresh */
+.treatment-card,.service-card,.destination-card,.country-card,.india-guide-card,.partner-hospital-card,.hospital-card,.faq-item,.journey-steps li{
+  background:#ffffff!important;border:1.5px solid #dbe7f5!important;border-radius:16px!important;
+  box-shadow:0 8px 24px rgba(23,37,84,.08)!important;padding:20px!important;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.treatment-card:hover,.service-card:hover,.destination-card:hover,.country-card:hover,.india-guide-card:hover,.faq-item:hover{
+  transform:translateY(-3px);box-shadow:0 14px 32px rgba(23,37,84,.14)!important;border-color:#b9d2ee!important}
+.treatment-card{border-top:5px solid #1e3a8a!important}
+.service-card{border-top:5px solid #0e7490!important}
+.destination-card{border-top:5px solid #b45309!important}
+.country-card{border-top:5px solid #15803d!important}
+.journey-steps li{border-top:5px solid #7c3aed!important}
+.faq-item{border-top:5px solid #be185d!important;margin-bottom:14px}
+.treatment-card h3,.service-card h3,.destination-card h3,.country-card h3,.faq-item summary{color:#172554!important;font-size:17px!important;line-height:1.4}
+.treatment-card p,.service-card p,.destination-card p,.country-card p,.faq-item p{color:#42566b!important;font-size:15px!important;line-height:1.65}
+.landing-section-heading h2{color:#172554}
+.public-enquiry-form{border:1.5px solid #dbe7f5!important;border-radius:18px!important;box-shadow:0 12px 32px rgba(23,37,84,.10)!important}
+@media(max-width:600px){.treatment-card,.service-card,.destination-card,.country-card,.india-guide-card,.faq-item,.journey-steps li{padding:17px!important;border-radius:14px!important}}
