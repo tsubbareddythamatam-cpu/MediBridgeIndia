@@ -634,3 +634,12 @@ html{scroll-padding-top:92px}
 .india-guide-card li{font-size:15px}
 .india-guide-card li::marker{color:#1e3a8a;font-weight:700}
 .india-guide-card p{font-size:15px}
+
+/* Footer v3 — stacked contact lines */
+.landing-footer{align-items:start}
+.landing-footer .footer-col-contact{gap:12px}
+.landing-footer .footer-col-contact a{display:block;width:fit-content;max-width:100%;padding:10px 14px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.07);font-size:16.5px;line-height:1.45}
+.landing-footer .footer-col-contact a:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.landing-footer .footer-col-links nav a{font-size:15.5px;padding:2px 0}
+.landing-footer .footer-brand strong{font-size:17px}
+@media(max-width:650px){.landing-footer .footer-col-contact a{width:100%;box-sizing:border-box}}
