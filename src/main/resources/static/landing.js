@@ -304,7 +304,7 @@ function renderPublicTreatments() {
   const translatedCategory = { Cardiology: translations.heart, Oncology: translations.cancer, Orthopaedics: translations.orthopedic, IVF: translations.ivf, Nephrology: translations.kidney, Ophthalmology: translations.eye };
   const categoryIcons = {
     Cardiology: "❤️", Oncology: "🎗️", Orthopaedics: "🦴", IVF: "🧬",
-    Nephrology: "🫘", Ophthalmology: "👁️", Neurology: "🧠",
+    Nephrology: "KIDNEY2", Ophthalmology: "👁️", Neurology: "🧠",
     Gastroenterology: "🧪", Urology: "💧", Pulmonology: "🫁",
     Dental: "🦷", Dermatology: "🧴", ENT: "👂", Transplant: "🫀",
     "General Surgery": "🩺", Pediatrics: "🧒", Hepatology: "🫀",
@@ -327,7 +327,11 @@ function renderPublicTreatments() {
     const symbol = document.createElement("span");
     symbol.className = "treatment-symbol";
     symbol.setAttribute("aria-hidden", "true");
-    symbol.textContent = categoryIcons[treatment.category] || "✦";
+    if (treatment.category === "Nephrology") {
+      symbol.innerHTML = '<svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path d="M11 3c-4 0-7 4-7 9s3 9 7 9c2 0 3-1 3-3 0-3-2-3-2-6s2-3 2-6c0-2-1-3-3-3z" fill="#a33b4a"/><path d="M19 3c4 0 7 4 7 9s-3 9-7 9c-2 0-3-1-3-3 0-3 2-3 2-6s-2-3-2-6c0-2 1-3 3-3z" fill="#a33b4a"/></svg>';
+    } else {
+      symbol.textContent = categoryIcons[treatment.category] || "✦";
+    }
     const name = document.createElement("span");
     name.textContent = label;
     const arrow = document.createElement("span");
