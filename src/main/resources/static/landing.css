@@ -618,3 +618,19 @@ html{scroll-padding-top:92px}
 .india-guide-card p{margin:0}
 @media(max-width:900px){.india-guide-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.india-guide-grid{grid-template-columns:1fr}}
+
+/* Treatment in India guide v2 — boxed cards */
+.india-guide-section{background:linear-gradient(180deg,#f4f8ff,#ffffff);border-radius:20px}
+.india-guide-section .landing-section-heading{text-align:center}
+.india-guide-intro{margin-left:auto;margin-right:auto;text-align:center;font-size:16.5px}
+.india-guide-grid{gap:20px}
+.india-guide-card{border:1.5px solid #dbe7f5;border-top:5px solid #1e3a8a;border-radius:16px;padding:22px 22px 18px;box-shadow:0 8px 24px rgba(23,37,84,.10);background:#ffffff}
+.india-guide-card:nth-child(2){border-top-color:#0e7490}
+.india-guide-card:nth-child(3){border-top-color:#b45309}
+.india-guide-card:nth-child(4){border-top-color:#15803d}
+.india-guide-card:nth-child(5){border-top-color:#7c3aed}
+.india-guide-card:nth-child(6){border-top-color:#be185d}
+.india-guide-card h3{font-size:18.5px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #e8eef7}
+.india-guide-card li{font-size:15px}
+.india-guide-card li::marker{color:#1e3a8a;font-weight:700}
+.india-guide-card p{font-size:15px}
