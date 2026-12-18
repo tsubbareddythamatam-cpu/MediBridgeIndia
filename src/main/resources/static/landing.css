@@ -703,3 +703,13 @@ input,select,textarea{border-radius:12px!important}
 .journey-steps li{border:1px solid #e2d9f7!important}
 .faq-item{border:1px solid #f3d3e0!important}
 .public-enquiry-form{border:1px solid #d9e6f5!important}
+
+/* FAQ plain, legal + treatment clear edges */
+.faq-item{border:none!important;box-shadow:0 4px 18px rgba(30,58,138,.06)!important}
+.legal-section{background:#ffffff;border:1.5px solid #c7daf2;border-radius:16px;padding:26px!important;box-shadow:0 6px 22px rgba(30,58,138,.07)}
+.legal-section#terms{border-color:#f0dcbb}
+.legal-grid{gap:20px}
+.india-guide-section{background:#f5f8fd;border:1.5px solid #c7daf2;padding:34px 26px}
+.india-guide-card{border:1.5px solid #b9d2ee!important;box-shadow:0 6px 20px rgba(30,58,138,.08)!important}
+.india-guide-card h3{border-bottom:1px solid #e3edf8;padding-bottom:10px}
+.india-guide-intro{font-size:16px;color:#334155}
