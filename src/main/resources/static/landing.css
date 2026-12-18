@@ -607,3 +607,14 @@ html{scroll-padding-top:92px}
 .landing-footer .footer-col h3{font-size:13px}
 @media(max-width:650px){.landing-footer .footer-col-contact a{font-size:16px}}
 .landing-footer .footer-col p{color:#ffffff!important;font-size:16px;line-height:1.65}
+
+/* Treatment in India guide */
+.india-guide-intro{max-width:820px;color:#42566b;font-size:16px;line-height:1.7;margin:0 0 22px}
+.india-guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.india-guide-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;box-shadow:0 4px 16px rgba(23,37,84,.06)}
+.india-guide-card h3{margin:0 0 10px;color:#172554;font-size:17px}
+.india-guide-card p,.india-guide-card li{color:#42566b;font-size:14.5px;line-height:1.65}
+.india-guide-card ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.india-guide-card p{margin:0}
+@media(max-width:900px){.india-guide-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.india-guide-grid{grid-template-columns:1fr}}
