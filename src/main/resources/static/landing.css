@@ -682,3 +682,14 @@ body{background:#f7f9fc}
 .button{border-radius:999px!important}
 input,select,textarea{border-radius:12px!important}
 .landing-footer .footer-col-contact a{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.05);border-radius:12px}
+
+/* Remove box look — clean with soft shadow only */
+.treatment-card,.service-card,.destination-card,.country-card,.india-guide-card,.partner-hospital-card,.hospital-card,.faq-item,.journey-steps li{
+  border:none!important;border-top:none!important;border-radius:14px!important;background:#ffffff!important;
+  box-shadow:0 4px 18px rgba(30,58,138,.07)!important}
+.treatment-card:hover,.service-card:hover,.destination-card:hover,.country-card:hover,.india-guide-card:hover,.faq-item:hover{
+  transform:none;box-shadow:0 8px 24px rgba(30,58,138,.10)!important}
+.india-guide-section{background:transparent}
+.india-guide-card h3{border-bottom:none;padding-bottom:0}
+.public-enquiry-form{border:none!important;box-shadow:0 6px 22px rgba(30,58,138,.08)!important}
+.landing-footer .footer-col-contact a{border:none;background:transparent;padding:2px 0}
