@@ -114,6 +114,20 @@ function parseMailFrom(value) {
   return { name: "MediBridge India", address: String(value || "").trim() };
 }
 
+async function sendAppsScriptMail(env, { to, subject, text, html }) {
+  const response = await fetch(env.APPS_SCRIPT_URL, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ secret: env.APPS_SCRIPT_SECRET, to, subject, text, html }),
+    redirect: "follow",
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || result.ok !== true) {
+    throw new Error(`Apps Script mail ${response.status}: ${String(result.error || "unknown").slice(0, 200)}`);
+  }
+  return "apps-script";
+}
+
 async function sendCloudflareMail(env, { to, replyTo, subject, text, html }) {
   const from = parseMailFrom(env.MAIL_FROM);
   const response = await fetch(
@@ -276,7 +290,8 @@ export async function onRequestPost(context) {
 
   const canCloudflareMail = Boolean(env.CF_EMAIL_TOKEN && env.CF_ACCOUNT_ID && env.MAIL_FROM);
   const canResendMail = Boolean(env.RESEND_API_KEY && env.MAIL_FROM);
-  if (canCloudflareMail || canResendMail) {
+  const canAppsScriptMail = Boolean(env.APPS_SCRIPT_URL && env.APPS_SCRIPT_SECRET);
+  if (canCloudflareMail || canResendMail || canAppsScriptMail) {
     const rows = [
       ["Reference", referenceNumber],
       ["Name", data.name],
@@ -334,17 +349,19 @@ export async function onRequestPost(context) {
       + "<p>— MediBridge India<br>https://medibridgeindia.dpdns.org</p>";
 
     try {
-      if (!canResendMail) throw new Error("Patient confirmation mail not configured yet.");
-      await sendResendMail(env, {
+      if (!canAppsScriptMail && !canResendMail) throw new Error("Patient confirmation mail not configured yet.");
+      const patientMail = {
         to: data.email,
         replyTo: teamEmail,
         subject: `We received your enquiry — ${referenceNumber} | MediBridge India`,
         text: patientText,
         html: patientHtml,
-      });
+      };
+      if (canAppsScriptMail) await sendAppsScriptMail(env, patientMail);
+      else await sendResendMail(env, patientMail);
       patientStatus = "SENT";
     } catch (error) {
-      patientStatus = canResendMail ? "FAILED" : "NOT_CONFIGURED";
+      patientStatus = (canAppsScriptMail || canResendMail) ? "FAILED" : "NOT_CONFIGURED";
       mailError = (mailError + " | " + String(error?.message || error)).slice(0, 500);
     }
   }
