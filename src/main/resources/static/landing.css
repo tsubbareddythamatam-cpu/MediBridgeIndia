@@ -718,3 +718,23 @@ input,select,textarea{border-radius:12px!important}
 .treatment-card,.service-card,.destination-card,.country-card,.india-guide-card,.journey-steps li,.legal-section,.public-enquiry-form{
   border:1.5px solid #df900c!important}
 .india-guide-section{border-color:#df900c}
+
+/* Golden bottom edge only */
+.treatment-card,.service-card,.destination-card,.country-card,.india-guide-card,.journey-steps li,.legal-section,.public-enquiry-form{
+  border:1px solid #e6edf5!important;border-bottom:3px solid #df900c!important}
+.india-guide-section{border:1px solid #e6edf5;border-bottom:3px solid #df900c}
+
+/* VIBGYOR bottom edges only */
+.treatment-card,.service-card,.destination-card,.country-card,.india-guide-card,.journey-steps li,.legal-section,.public-enquiry-form{
+  border:1px solid #e6edf5!important}
+.treatment-grid .treatment-card:nth-child(7n+1),.services-grid .service-card:nth-child(7n+1),.destination-grid .destination-card:nth-child(7n+1),.country-grid .country-card:nth-child(7n+1),.india-guide-grid .india-guide-card:nth-child(7n+1),.journey-steps li:nth-child(7n+1){border-bottom:3px solid #8b00ff!important}
+.treatment-grid .treatment-card:nth-child(7n+2),.services-grid .service-card:nth-child(7n+2),.destination-grid .destination-card:nth-child(7n+2),.country-grid .country-card:nth-child(7n+2),.india-guide-grid .india-guide-card:nth-child(7n+2),.journey-steps li:nth-child(7n+2){border-bottom:3px solid #4b0082!important}
+.treatment-grid .treatment-card:nth-child(7n+3),.services-grid .service-card:nth-child(7n+3),.destination-grid .destination-card:nth-child(7n+3),.country-grid .country-card:nth-child(7n+3),.india-guide-grid .india-guide-card:nth-child(7n+3),.journey-steps li:nth-child(7n+3){border-bottom:3px solid #2563eb!important}
+.treatment-grid .treatment-card:nth-child(7n+4),.services-grid .service-card:nth-child(7n+4),.destination-grid .destination-card:nth-child(7n+4),.country-grid .country-card:nth-child(7n+4),.india-guide-grid .india-guide-card:nth-child(7n+4),.journey-steps li:nth-child(7n+4){border-bottom:3px solid #16a34a!important}
+.treatment-grid .treatment-card:nth-child(7n+5),.services-grid .service-card:nth-child(7n+5),.destination-grid .destination-card:nth-child(7n+5),.country-grid .country-card:nth-child(7n+5),.india-guide-grid .india-guide-card:nth-child(7n+5),.journey-steps li:nth-child(7n+5){border-bottom:3px solid #eab308!important}
+.treatment-grid .treatment-card:nth-child(7n+6),.services-grid .service-card:nth-child(7n+6),.destination-grid .destination-card:nth-child(7n+6),.country-grid .country-card:nth-child(7n+6),.india-guide-grid .india-guide-card:nth-child(7n+6),.journey-steps li:nth-child(7n+6){border-bottom:3px solid #f97316!important}
+.treatment-grid .treatment-card:nth-child(7n),.services-grid .service-card:nth-child(7n),.destination-grid .destination-card:nth-child(7n),.country-grid .country-card:nth-child(7n),.india-guide-grid .india-guide-card:nth-child(7n),.journey-steps li:nth-child(7n){border-bottom:3px solid #dc2626!important}
+.legal-section{border-bottom:3px solid #2563eb!important}
+.legal-section#terms{border-bottom:3px solid #f97316!important}
+.public-enquiry-form{border-bottom:3px solid #16a34a!important}
+.india-guide-section{border:1px solid #e6edf5;border-bottom:3px solid #8b00ff}
