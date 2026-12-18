@@ -600,3 +600,9 @@ html{scroll-padding-top:92px}
 .landing-footer>small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.16);padding-top:14px;color:#9fb0c0;font-size:12px}
 @media(max-width:850px){.landing-footer{grid-template-columns:1fr 1fr}.landing-footer .footer-col-brand{grid-column:1/-1}}
 @media(max-width:650px){.landing-footer{grid-template-columns:1fr;gap:20px}.landing-footer .footer-col-brand{grid-column:auto}}
+
+/* Footer contact text bigger + white */
+.landing-footer .footer-col-contact a{color:#ffffff!important;font-size:17px;font-weight:700;line-height:1.6}
+.landing-footer .footer-col-contact a span{color:#ffffff!important}
+.landing-footer .footer-col h3{font-size:13px}
+@media(max-width:650px){.landing-footer .footer-col-contact a{font-size:16px}}
