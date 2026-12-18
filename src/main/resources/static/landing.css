@@ -662,3 +662,6 @@ html{scroll-padding-top:92px}
 .landing-section-heading h2{color:#172554}
 .public-enquiry-form{border:1.5px solid #dbe7f5!important;border-radius:18px!important;box-shadow:0 12px 32px rgba(23,37,84,.10)!important}
 @media(max-width:600px){.treatment-card,.service-card,.destination-card,.country-card,.india-guide-card,.faq-item,.journey-steps li{padding:17px!important;border-radius:14px!important}}
+.landing-footer .footer-col-contact a{font-size:15px!important;padding:8px 12px}
+.landing-footer .footer-col h3{font-size:12px}
+.landing-footer .footer-col-links nav a{font-size:14.5px}
