@@ -606,3 +606,4 @@ html{scroll-padding-top:92px}
 .landing-footer .footer-col-contact a span{color:#ffffff!important}
 .landing-footer .footer-col h3{font-size:13px}
 @media(max-width:650px){.landing-footer .footer-col-contact a{font-size:16px}}
+.landing-footer .footer-col p{color:#ffffff!important;font-size:16px;line-height:1.65}
