@@ -529,8 +529,13 @@ function openEnquiryDialog() {
   if (!dialog.open) dialog.showModal();
 }
 window.setTimeout(() => {
-  if (!document.hidden) openEnquiryDialog();
-}, 5000);
+  try {
+    if (!document.hidden && !sessionStorage.getItem("mbEnquiryShown")) {
+      sessionStorage.setItem("mbEnquiryShown", "1");
+      openEnquiryDialog();
+    }
+  } catch (e) { /* enquiry dialog stays manual */ }
+}, 45000);
 
 document.addEventListener("click", event => {
   const enquiryLink = event.target.closest("a[href='#enquiryFormSection']");
@@ -588,11 +593,29 @@ window.addEventListener("scroll", updateScrollProgress, { passive: true });
 window.addEventListener("resize", updateScrollProgress);
 updateScrollProgress();
 landing$("#languageToggle").addEventListener("change", event => {
-  landingLanguage = supportedLandingLanguages.has(event.currentTarget.value) ? event.currentTarget.value : "en";
-  localStorage.setItem("mb-language", landingLanguage);
+  const lang = event.currentTarget.value;
+  localStorage.setItem("mb-language", lang);
+  landingLanguage = supportedLandingLanguages.has(lang) ? lang : "en";
   translateLanding();
   renderCountryOptions();
   loadPartnerHospitals();
+  // Full-page translation for every language via Google Translate
+  const applyGoogleTranslate = (tries) => {
+    const combo = document.querySelector(".goog-te-combo");
+    if (combo) {
+      combo.value = lang === "zh" ? "zh-CN" : lang;
+      combo.dispatchEvent(new Event("change"));
+    } else if (tries > 0) {
+      setTimeout(() => applyGoogleTranslate(tries - 1), 500);
+    }
+  };
+  if (lang === "en") {
+    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" + location.hostname;
+    location.reload();
+  } else {
+    applyGoogleTranslate(10);
+  }
 });
 landing$("#mobileNavToggle").addEventListener("click", event => {
   const isOpen = event.currentTarget.getAttribute("aria-expanded") === "true";
