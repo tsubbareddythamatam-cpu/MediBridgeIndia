@@ -329,6 +329,8 @@ function renderPublicTreatments() {
     symbol.setAttribute("aria-hidden", "true");
     if (treatment.category === "Nephrology") {
       symbol.innerHTML = '<svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path d="M11 3c-4 0-7 4-7 9s3 9 7 9c2 0 3-1 3-3 0-3-2-3-2-6s2-3 2-6c0-2-1-3-3-3z" fill="#a33b4a"/><path d="M19 3c4 0 7 4 7 9s-3 9-7 9c-2 0-3-1-3-3 0-3 2-3 2-6s-2-3-2-6c0-2 1-3 3-3z" fill="#a33b4a"/></svg>';
+    } else if (treatment.category === "Hepatology") {
+      symbol.innerHTML = '<svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path d="M3 8c0-2 2-3 5-3 6 0 12 1 16 3 2 1 3 2 3 4 0 4-5 7-12 7-4 0-8-1-10-3-1-1-2-3-2-5V8z" fill="#8a3b2e"/><path d="M15 6c1 4 0 8-2 12" stroke="#6e2b20" stroke-width="1.6" fill="none"/><ellipse cx="19" cy="16" rx="3" ry="2.2" fill="#4c7a3f"/></svg>';
     } else {
       symbol.textContent = categoryIcons[treatment.category] || "✦";
     }
