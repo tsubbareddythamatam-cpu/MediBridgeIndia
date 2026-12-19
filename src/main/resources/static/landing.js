@@ -73,7 +73,7 @@ const landingTranslations = {
     faqFiveQuestion: "Can I use this service for urgent medical help?",
     faqFiveAnswer: "No. Contact your local emergency services or nearest emergency department for urgent medical needs. This website is not monitored for emergencies.",
     footerContact: "Need help? Send us an enquiry and our team will follow up.", whatsappCta: "Chat on WhatsApp", privacyLink: "Privacy", termsLink: "Terms",
-    contactLink: "Contact", footerDisclaimer: "Coordination only. Not medical advice."
+    contactLink: "Contact", footerDisclaimer: "MediBridge India is a coordination facilitator only. We do not provide medical advice, diagnosis or treatment. All clinical decisions, estimates and care are provided solely by the hospital."
   },
   sw: {
     loginGoogle: "Ingia kwa Google", signIn: "Ingia", navJourney: "Jinsi inavyofanya kazi",
