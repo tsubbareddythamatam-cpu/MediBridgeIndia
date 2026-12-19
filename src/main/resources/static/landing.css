@@ -741,3 +741,7 @@ input,select,textarea{border-radius:12px!important}
 
 /* Mobile treatment text fit fix */
 @media(max-width:650px){.treatment-card{font-size:13px!important;gap:7px;padding:10px 8px!important}.treatment-card>span:nth-child(2){min-width:0;overflow-wrap:anywhere;word-break:break-word;line-height:1.25}.treatment-symbol{width:30px;height:30px;font-size:17px}}
+
+/* Enquiry fields same size (message box unchanged) */
+.public-enquiry-form>label:not(.public-consent){align-content:start}
+.public-enquiry-form input:not([type=checkbox]),.public-enquiry-form select{height:48px!important;min-height:48px!important;box-sizing:border-box;padding:0 12px!important;font-size:14px!important}
