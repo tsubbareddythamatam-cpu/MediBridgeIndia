@@ -622,7 +622,7 @@ async function translateWholePage(lang) {
       const res = await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=" + lang + "&dt=t&q=" + encodeURIComponent(q));
       const data = await res.json();
       const joined = (data[0] || []).map(part => part[0]).join("");
-      const out = joined.split("|||").map(s => s.trim());
+      const out = joined.split(/\|\|+/).map(s => s.trim()).filter(Boolean);
       chunk.forEach((t, i) => { if (out[i]) cache[t] = out[i]; });
     } catch (_) {}
   }
@@ -684,6 +684,7 @@ document.querySelectorAll(".country-card").forEach(card => {
   });
 });
 translateLanding();
+{ const saved = localStorage.getItem("mb-language"); if (saved && saved !== "en") setTimeout(() => translateWholePage(saved), 800); }
 initializeScrollEffects();
 loadLandingDirectory().catch(error => {
   console.error(error);
