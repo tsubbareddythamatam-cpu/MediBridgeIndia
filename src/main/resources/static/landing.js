@@ -592,30 +592,57 @@ landing$("#copyrightYear").textContent = String(new Date().getFullYear());
 window.addEventListener("scroll", updateScrollProgress, { passive: true });
 window.addEventListener("resize", updateScrollProgress);
 updateScrollProgress();
+async function translateWholePage(lang) {
+  if (lang === "en") return;
+  const cacheKey = "mb-tr-" + lang;
+  let cache = {};
+  try { cache = JSON.parse(localStorage.getItem(cacheKey) || "{}"); } catch (_) {}
+  const nodes = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => {
+      const t = n.nodeValue.trim();
+      if (!t || t.length < 2 || !/[A-Za-z]/.test(t)) return NodeFilter.FILTER_REJECT;
+      const p = n.parentElement;
+      if (!p || ["SCRIPT","STYLE","SELECT","OPTION"].includes(p.tagName)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  const texts = [...new Set(nodes.map(n => n.nodeValue.trim()))].filter(t => !cache[t]);
+  // batch into <=450 char chunks separated by |||
+  let chunks = [], cur = [];
+  for (const t of texts) {
+    if (cur.join(" ||| ").length + t.length > 450 && cur.length) { chunks.push(cur); cur = []; }
+    cur.push(t);
+  }
+  if (cur.length) chunks.push(cur);
+  for (const chunk of chunks) {
+    try {
+      const q = chunk.join(" ||| ");
+      const res = await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=" + lang + "&dt=t&q=" + encodeURIComponent(q));
+      const data = await res.json();
+      const joined = (data[0] || []).map(part => part[0]).join("");
+      const out = joined.split("|||").map(s => s.trim());
+      chunk.forEach((t, i) => { if (out[i]) cache[t] = out[i]; });
+    } catch (_) {}
+  }
+  try { localStorage.setItem(cacheKey, JSON.stringify(cache)); } catch (_) {}
+  nodes.forEach(n => {
+    const t = n.nodeValue.trim();
+    if (cache[t]) n.nodeValue = n.nodeValue.replace(t, cache[t]);
+  });
+  document.documentElement.lang = lang;
+  document.documentElement.dir = ["ar","ur","fa","ps"].includes(lang) ? "rtl" : "ltr";
+}
 landing$("#languageToggle").addEventListener("change", event => {
   const lang = event.currentTarget.value;
   localStorage.setItem("mb-language", lang);
+  if (lang === "en") { location.reload(); return; }
   landingLanguage = supportedLandingLanguages.has(lang) ? lang : "en";
   translateLanding();
   renderCountryOptions();
   loadPartnerHospitals();
-  // Full-page translation for every language via Google Translate
-  const applyGoogleTranslate = (tries) => {
-    const combo = document.querySelector(".goog-te-combo");
-    if (combo) {
-      combo.value = lang === "zh" ? "zh-CN" : lang;
-      combo.dispatchEvent(new Event("change"));
-    } else if (tries > 0) {
-      setTimeout(() => applyGoogleTranslate(tries - 1), 500);
-    }
-  };
-  if (lang === "en") {
-    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" + location.hostname;
-    location.reload();
-  } else {
-    applyGoogleTranslate(10);
-  }
+  translateWholePage(lang);
 });
 landing$("#mobileNavToggle").addEventListener("click", event => {
   const isOpen = event.currentTarget.getAttribute("aria-expanded") === "true";
