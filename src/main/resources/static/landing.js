@@ -290,7 +290,7 @@ function translateLanding() {
     if (translation) element.setAttribute("aria-label", translation);
   });
   const languageToggle = landing$("#languageToggle");
-  if (languageToggle) languageToggle.value = landingLanguage;
+  if (languageToggle) { const savedLang = localStorage.getItem("mb-language"); languageToggle.value = savedLang || landingLanguage; }
   renderPublicTreatments();
   renderCountryOptions();
 }
