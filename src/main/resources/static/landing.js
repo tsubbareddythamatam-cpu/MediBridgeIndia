@@ -594,7 +594,7 @@ window.addEventListener("resize", updateScrollProgress);
 updateScrollProgress();
 async function translateWholePage(lang) {
   if (lang === "en") return;
-  const cacheKey = "mb-tr-" + lang;
+  const cacheKey = "mb-tr2-" + lang;
   let cache = {};
   try { cache = JSON.parse(localStorage.getItem(cacheKey) || "{}"); } catch (_) {}
   const nodes = [];
