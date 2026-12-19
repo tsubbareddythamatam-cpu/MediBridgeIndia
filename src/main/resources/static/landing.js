@@ -156,6 +156,17 @@ const landingTranslations = {
 };
 
 const landingLanguageOverrides = {
+  te: {
+    navJourney: "ఇది ఎలా పనిచేస్తుంది", navTreatments: "చికిత్సలు", navDestinations: "గమ్యస్థానాలు", navHospitals: "హాస్పిటల్స్", navContact: "సంప్రదించండి",
+    signIn: "సైన్ ఇన్", heroEyebrow: "అంతర్జాతీయ రోగుల సమన్వయం",
+    heroTitle: "భారతదేశంలో చికిత్స,", heroEmphasis: "స్పష్టమైన మార్గంతో ముందుకు.",
+    heroDescription: "ప్రపంచవ్యాప్తంగా ఉన్న రోగులు మరియు కుటుంబాల కోసం. భారతదేశంలో చికిత్స కోసం హాస్పిటల్ సమాచారం, ప్రయాణ ప్రణాళిక మరియు తదుపరి దశల సమన్వయంలో సహాయం పొందండి.",
+    startEnquiry: "విచారణ చేయండి", countryLabel: "దేశం", selectCountry: "మీ దేశాన్ని ఎంచుకోండి",
+    nameLabel: "మీ పేరు", namePlaceholder: "పూర్తి పేరు", submitEnquiry: "విచారణ పంపండి",
+    journeyTitle: "ఇది ఎలా పనిచేస్తుంది", treatmentsTitle: "చికిత్సా ఎంపికలను చూడండి",
+    destinationsTitle: "చికిత్సా నగరాలను చూడండి", hospitalsTitle: "హాస్పిటల్ భాగస్వాములు",
+    formTitle: "మేము ఎలా సహాయం చేయగలమో చెప్పండి", whatsappCta: "WhatsApp లో చాట్ చేయండి"
+  },
   es: {
     navJourney: "Cómo funciona", navTreatments: "Tratamientos", navDestinations: "Destinos", navHospitals: "Hospitales", navContact: "Contacto",
     signIn: "Iniciar sesión", heroEyebrow: "COORDINACIÓN INTERNACIONAL DE PACIENTES",
@@ -223,7 +234,7 @@ const landingLanguageOverrides = {
 };
 
 const landing$ = selector => document.querySelector(selector);
-const supportedLandingLanguages = new Set(["en", "es", "fr", "de", "pt", "hi", "ar", "ru", "zh", "sw"]);
+const supportedLandingLanguages = new Set(["en", "te", "es", "fr", "de", "pt", "hi", "ar", "ru", "zh", "sw"]);
 const storedLandingLanguage = localStorage.getItem("mb-language");
 let landingLanguage = supportedLandingLanguages.has(storedLandingLanguage) ? storedLandingLanguage : "en";
 let treatmentOptions = [];
@@ -594,7 +605,7 @@ window.addEventListener("resize", updateScrollProgress);
 updateScrollProgress();
 async function translateWholePage(lang) {
   if (lang === "en") return;
-  const cacheKey = "mb-tr2-" + lang;
+  const cacheKey = "mb-tr3-" + lang;
   let cache = {};
   try { cache = JSON.parse(localStorage.getItem(cacheKey) || "{}"); } catch (_) {}
   const nodes = [];
@@ -622,7 +633,13 @@ async function translateWholePage(lang) {
       const res = await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=" + lang + "&dt=t&q=" + encodeURIComponent(q));
       const data = await res.json();
       const joined = (data[0] || []).map(part => part[0]).join("");
-      const out = joined.split(/\|\|+/).map(s => s.trim()).filter(Boolean);
+      let out = joined.split(/\|\|+/).map(s => s.trim()).filter(Boolean);
+      if (out.length !== chunk.length) {
+        const r2 = await fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(q) + "&langpair=en|" + lang);
+        const d2 = await r2.json();
+        const t2 = (d2.responseData && d2.responseData.translatedText) || "";
+        if (t2 && !t2.includes("MYMEMORY WARNING")) out = t2.split(/\|\|+/).map(s => s.trim()).filter(Boolean);
+      }
       chunk.forEach((t, i) => { if (out[i]) cache[t] = out[i]; });
     } catch (_) {}
   }
