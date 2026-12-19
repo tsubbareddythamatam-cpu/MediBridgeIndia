@@ -745,3 +745,14 @@ input,select,textarea{border-radius:12px!important}
 /* Enquiry fields same size (message box unchanged) */
 .public-enquiry-form>label:not(.public-consent){align-content:start}
 .public-enquiry-form input:not([type=checkbox]),.public-enquiry-form select{height:48px!important;min-height:48px!important;box-sizing:border-box;padding:0 12px!important;font-size:14px!important}
+
+/* Vaidam-style layout */
+.quick-search-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:#fff;border:1px solid #d7e8e6;border-radius:16px;padding:16px;margin:18px auto;max-width:1100px;box-shadow:0 8px 24px rgba(0,105,120,.08)}
+.quick-search-bar a{color:#007a87;font-weight:600;text-decoration:none;background:#eef7f7;padding:8px 14px;border-radius:999px}
+.quick-search-bar a.qs-cta{background:#f26522;color:#fff}
+.trust-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1100px;margin:0 auto 10px;padding:0 16px;text-align:center}
+.trust-stats div{background:#007a87;color:#fff;border-radius:14px;padding:18px 8px}
+.trust-stats strong{display:block;font-size:28px}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.why-grid article{background:#fff;border:1px solid #d7e8e6;border-top:4px solid #f26522;border-radius:14px;padding:20px}
+@media(max-width:640px){.trust-stats{grid-template-columns:repeat(2,1fr)}}
