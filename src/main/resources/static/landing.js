@@ -251,7 +251,17 @@ const fallbackTreatments = [
   ["treatment-mbi-dental", "Dental"], ["treatment-mbi-dermatology", "Dermatology"],
   ["treatment-mbi-ent", "ENT"], ["treatment-mbi-transplant", "Transplant"],
   ["treatment-mbi-general-surgery", "General Surgery"], ["treatment-mbi-pediatrics", "Pediatrics"],
-  ["treatment-mbi-liver", "Hepatology"], ["treatment-mbi-weight-loss", "Bariatric Surgery"]
+  ["treatment-mbi-liver", "Hepatology"], ["treatment-mbi-weight-loss", "Bariatric Surgery"],
+  ["treatment-mbi-general-physician", "General Physician"], ["treatment-mbi-ayurveda", "Ayurveda"],
+  ["treatment-mbi-homeopathy", "Homeopathy"], ["treatment-mbi-physiotherapy", "Physiotherapy"],
+  ["treatment-mbi-diabetology", "Diabetology"], ["treatment-mbi-psychiatry", "Psychiatry"],
+  ["treatment-mbi-cosmetic-surgery", "Cosmetic Surgery"], ["treatment-mbi-plastic-surgery", "Plastic Surgery"],
+  ["treatment-mbi-trichology", "Hair / Trichology"], ["treatment-mbi-neurosurgery", "Neurosurgery"],
+  ["treatment-mbi-endocrinology", "Endocrinology"], ["treatment-mbi-fertility", "Infertility / Fertility"],
+  ["treatment-mbi-eye-lasik", "Lasik Eye Surgery"], ["treatment-mbi-speech-therapy", "Speech Therapy"],
+  ["treatment-mbi-psychology", "Psychology"], ["treatment-mbi-nutrition", "Diet & Nutrition"],
+  ["treatment-mbi-gynaecology", "Gynaecology"], ["treatment-mbi-rheumatology", "Rheumatology"],
+  ["treatment-mbi-hematology", "Hematology"], ["treatment-mbi-vascular", "Vascular Surgery"]
 ].map(([id, category]) => ({ id, category }));
 const fallbackCountryCallingCodes = {
   GB: "+44", US: "+1", KE: "+254", UG: "+256", NG: "+234", GH: "+233",
