@@ -621,7 +621,7 @@ window.addEventListener("resize", updateScrollProgress);
 updateScrollProgress();
 async function translateWholePage(lang) {
   if (lang === "en") return;
-  const cacheKey = "mb-tr4-" + lang;
+  const cacheKey = "mb-tr5-" + lang;
   let cache = {};
   try { cache = JSON.parse(localStorage.getItem(cacheKey) || "{}"); } catch (_) {}
   const nodes = [];
@@ -629,6 +629,7 @@ async function translateWholePage(lang) {
     acceptNode: n => {
       const t = n.nodeValue.trim();
       if (!t || t.length < 2 || !/[A-Za-z]/.test(t)) return NodeFilter.FILTER_REJECT;
+      if (["Cancer","Heart","Kidney","IVF","Orthopedic","Neurology","Gastroenterology","Urology","Pulmonology","Dental","Dermatology","ENT","Transplant","General Surgery","Pediatrics","Hepatology","Bariatric Surgery"].includes(t)) return NodeFilter.FILTER_REJECT;
       const p = n.parentElement;
       if (!p || ["SCRIPT","STYLE","SELECT","OPTION"].includes(p.tagName)) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
@@ -713,7 +714,7 @@ document.querySelectorAll(".country-card").forEach(card => {
   });
 });
 translateLanding();
-{ const saved = localStorage.getItem("mb-language"); if (saved && saved !== "en") setTimeout(() => translateWholePage(saved), 800); }
+{ const saved = localStorage.getItem("mb-language"); if (saved && saved !== "en") setTimeout(() => translateWholePage(saved), 500); setTimeout(() => translateWholePage(saved), 6000); }
 initializeScrollEffects();
 loadLandingDirectory().catch(error => {
   console.error(error);
