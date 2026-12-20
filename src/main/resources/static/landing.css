@@ -773,3 +773,6 @@ input,select,textarea{border-radius:12px!important}
 .route-center{display:grid!important}
 .landing-hero{background:linear-gradient(rgba(255,255,255,.75),rgba(230,245,255,.85)),url('/hero-bg.png') center/cover!important}
 .footer-col-links nav:not([aria-label="Legal links"]){display:none!important}
+.landing-hero:before{background:linear-gradient(rgba(255,255,255,.75),rgba(230,245,255,.85)),url('/hero-bg.png') center/cover!important}
+.landing-hero:after{display:none!important}
+.landing-hero h1,.landing-hero p{color:#172554!important}
