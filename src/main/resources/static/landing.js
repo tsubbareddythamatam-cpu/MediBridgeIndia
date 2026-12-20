@@ -621,7 +621,7 @@ window.addEventListener("resize", updateScrollProgress);
 updateScrollProgress();
 async function translateWholePage(lang) {
   if (lang === "en") return;
-  const cacheKey = "mb-tr3-" + lang;
+  const cacheKey = "mb-tr4-" + lang;
   let cache = {};
   try { cache = JSON.parse(localStorage.getItem(cacheKey) || "{}"); } catch (_) {}
   const nodes = [];
@@ -643,7 +643,7 @@ async function translateWholePage(lang) {
     cur.push(t);
   }
   if (cur.length) chunks.push(cur);
-  for (const chunk of chunks) {
+  await Promise.all(chunks.map(async (chunk) => {
     try {
       const q = chunk.join(" ||| ");
       const res = await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=" + lang + "&dt=t&q=" + encodeURIComponent(q));
@@ -658,7 +658,7 @@ async function translateWholePage(lang) {
       }
       chunk.forEach((t, i) => { if (out[i]) cache[t] = out[i]; });
     } catch (_) {}
-  }
+  }));
   try { localStorage.setItem(cacheKey, JSON.stringify(cache)); } catch (_) {}
   nodes.forEach(n => {
     const t = n.nodeValue.trim();
