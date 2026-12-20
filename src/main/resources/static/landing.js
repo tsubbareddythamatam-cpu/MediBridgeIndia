@@ -261,7 +261,15 @@ const fallbackTreatments = [
   ["treatment-mbi-eye-lasik", "Lasik Eye Surgery"], ["treatment-mbi-speech-therapy", "Speech Therapy"],
   ["treatment-mbi-psychology", "Psychology"], ["treatment-mbi-nutrition", "Diet & Nutrition"],
   ["treatment-mbi-gynaecology", "Gynaecology"], ["treatment-mbi-rheumatology", "Rheumatology"],
-  ["treatment-mbi-hematology", "Hematology"], ["treatment-mbi-vascular", "Vascular Surgery"]
+  ["treatment-mbi-hematology", "Hematology"], ["treatment-mbi-vascular", "Vascular Surgery"],
+  ["treatment-mbi-piles", "Piles / Proctology"], ["treatment-mbi-sexology", "Sexology"],
+  ["treatment-mbi-unani", "Unani"], ["treatment-mbi-neonatology", "Neonatology"],
+  ["treatment-mbi-acupuncture", "Acupuncture"], ["treatment-mbi-andrology", "Andrology"],
+  ["treatment-mbi-audiology", "Audiology / Hearing"], ["treatment-mbi-chiropractic", "Chiropractic"],
+  ["treatment-mbi-spine", "Spine Surgery"], ["treatment-mbi-laparoscopic", "Laparoscopic Surgery"],
+  ["treatment-mbi-hair-transplant", "Hair Transplant"], ["treatment-mbi-naturopathy", "Naturopathy"],
+  ["treatment-mbi-podiatry", "Podiatry"], ["treatment-mbi-radiology", "Radiology"],
+  ["treatment-mbi-pathology", "Pathology"], ["treatment-mbi-stem-cell", "Stem Cell Therapy"]
 ].map(([id, category]) => ({ id, category }));
 const fallbackCountryCallingCodes = {
   GB: "+44", US: "+1", KE: "+254", UG: "+256", NG: "+234", GH: "+233",
@@ -335,7 +343,12 @@ function renderPublicTreatments() {
     Neurosurgery: "🧠", Endocrinology: "⚗️", "Infertility / Fertility": "👶",
     "Lasik Eye Surgery": "👁️", "Speech Therapy": "🗣️", Psychology: "💬",
     "Diet & Nutrition": "🥗", Gynaecology: "🌸", Rheumatology: "🦴",
-    Hematology: "🩸", "Vascular Surgery": "🫀"
+    Hematology: "🩸", "Vascular Surgery": "🫀", "Piles / Proctology": "🩺",
+    Sexology: "💬", Unani: "🌿", Neonatology: "👶", Acupuncture: "📌",
+    Andrology: "🩺", "Audiology / Hearing": "👂", Chiropractic: "🦴",
+    "Spine Surgery": "🦴", "Laparoscopic Surgery": "🔬", "Hair Transplant": "💇",
+    Naturopathy: "🌿", Podiatry: "🦶", Radiology: "🩻", Pathology: "🧪",
+    "Stem Cell Therapy": "🧬"
   };
   const uniqueTreatments = [...new Map(treatmentOptions.map(item => [item.category, item])).values()];
   select.replaceChildren(new Option(translations.selectTreatment, ""));
