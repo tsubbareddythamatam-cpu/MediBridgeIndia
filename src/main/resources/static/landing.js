@@ -790,3 +790,18 @@ landing$("#publicEnquiryForm").addEventListener("submit", event =>
   submitPublicEnquiry(event, event.currentTarget, landing$("#publicEnquiryStatus")));
 landing$("#bottomEnquiryForm").addEventListener("submit", event =>
   submitPublicEnquiry(event, event.currentTarget, landing$("#bottomEnquiryStatus")));
+
+// Collapsible long legal text: show first 500 characters, More... expands
+document.querySelectorAll(".legal-section p").forEach(p => {
+  const full = p.textContent.trim();
+  if (full.length <= 500) return;
+  const short = full.slice(0, 500) + "... ";
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.textContent = "More...";
+  btn.style.cssText = "background:none;border:none;color:#007a87;font-weight:700;cursor:pointer;padding:0";
+  p.textContent = short; p.append(btn);
+  btn.addEventListener("click", () => {
+    if (btn.textContent === "More...") { p.textContent = full + " "; btn.textContent = "Less"; p.append(btn); }
+    else { p.textContent = short; btn.textContent = "More..."; p.append(btn); }
+  });
+});
