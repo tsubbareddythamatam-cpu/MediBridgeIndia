@@ -329,7 +329,13 @@ function renderPublicTreatments() {
     Gastroenterology: "🧪", Urology: "💧", Pulmonology: "🫁",
     Dental: "🦷", Dermatology: "🧴", ENT: "👂", Transplant: "🫀",
     "General Surgery": "🩺", Pediatrics: "🧒", Hepatology: "🫀",
-    "Bariatric Surgery": "⚖️"
+    "Bariatric Surgery": "⚖️", "General Physician": "🩺", Ayurveda: "🌿",
+    Homeopathy: "💊", Physiotherapy: "🏃", Diabetology: "🩸", Psychiatry: "🧠",
+    "Cosmetic Surgery": "✨", "Plastic Surgery": "🩹", "Hair / Trichology": "💇",
+    Neurosurgery: "🧠", Endocrinology: "⚗️", "Infertility / Fertility": "👶",
+    "Lasik Eye Surgery": "👁️", "Speech Therapy": "🗣️", Psychology: "💬",
+    "Diet & Nutrition": "🥗", Gynaecology: "🌸", Rheumatology: "🦴",
+    Hematology: "🩸", "Vascular Surgery": "🫀"
   };
   const uniqueTreatments = [...new Map(treatmentOptions.map(item => [item.category, item])).values()];
   select.replaceChildren(new Option(translations.selectTreatment, ""));
