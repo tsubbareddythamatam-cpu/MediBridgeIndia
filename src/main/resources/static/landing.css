@@ -772,6 +772,4 @@ input,select,textarea{border-radius:12px!important}
 .hero-stamp,.route-center{display:none!important}
 .route-center{display:grid!important}
 .landing-hero{background:linear-gradient(rgba(255,255,255,.75),rgba(230,245,255,.85)),url('/hero-bg.png') center/cover!important}
-
-/* Light doctor background fix: replace dark/gold hero overlays, dark readable text */
-.landing-hero:before{background:linear-gradient(100deg,rgba(255,255,255,.90),rgba(240,249,255,.72) 55%,rgba(224,242,254,.38)),url('/hero-bg.png') center 15%/cover no-repeat!important}.landing-hero:after{display:none!important}.landing-hero h1{color:#12295e!important}.landing-hero h1 em{color:#9a6206!important}.landing-eyebrow{color:#075985!important}.hero-description,.hero-note{color:#1e3a4c!important}.hero-destination{color:#12295e!important;background:rgba(255,255,255,.78)!important;border-color:#b6d4ea!important}.hero-cta{background:#9a6206!important;border-color:#9a6206!important;color:#fff!important}.hero-orbit{border-color:rgba(18,41,94,.25)!important}
+.footer-col-links nav:not([aria-label="Legal links"]){display:none!important}
