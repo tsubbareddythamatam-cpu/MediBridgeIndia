@@ -269,7 +269,7 @@ const fallbackTreatments = [
   ["treatment-mbi-spine", "Spine Surgery"], ["treatment-mbi-laparoscopic", "Laparoscopic Surgery"],
   ["treatment-mbi-hair-transplant", "Hair Transplant"], ["treatment-mbi-naturopathy", "Naturopathy"],
   ["treatment-mbi-podiatry", "Podiatry"], ["treatment-mbi-radiology", "Radiology"],
-  ["treatment-mbi-pathology", "Pathology"], ["treatment-mbi-stem-cell", "Stem Cell Therapy"]
+  ["treatment-mbi-pathology", "Pathology"], ["treatment-mbi-stem-cell", "Stem Cell Therapy","US","KE","IQ","SO","OM","NG","BD","TM","CA","GB","UG","WhatsApp","MediBridge India","MediBridgeIndia","care@medibridgeindia.dpdns.org","medibridgeindia.dpdns.org"]
 ].map(([id, category]) => ({ id, category }));
 const fallbackCountryCallingCodes = {
   GB: "+44", US: "+1", KE: "+254", UG: "+256", NG: "+234", GH: "+233",
@@ -634,7 +634,7 @@ window.addEventListener("resize", updateScrollProgress);
 updateScrollProgress();
 async function translateWholePage(lang) {
   if (lang === "en") return;
-  const cacheKey = "mb-tr6-" + lang;
+  const cacheKey = "mb-tr7-" + lang;
   let cache = {};
   try { cache = JSON.parse(localStorage.getItem(cacheKey) || "{}"); } catch (_) {}
   const nodes = [];
@@ -642,7 +642,7 @@ async function translateWholePage(lang) {
     acceptNode: n => {
       const t = n.nodeValue.trim();
       if (!t || t.length < 2 || !/[A-Za-z]/.test(t)) return NodeFilter.FILTER_REJECT;
-      if (["Heart","Cancer","Orthopedic","IVF","Kidney","Eye","Neurology","Gastroenterology","Urology","Pulmonology","Dental","Dermatology","ENT","Transplant","General Surgery","Pediatrics","Hepatology","Bariatric Surgery","General Physician","Ayurveda","Homeopathy","Physiotherapy","Diabetology","Psychiatry","Cosmetic Surgery","Plastic Surgery","Hair / Trichology","Neurosurgery","Endocrinology","Infertility / Fertility","Lasik Eye Surgery","Speech Therapy","Psychology","Diet & Nutrition","Gynaecology","Rheumatology","Hematology","Vascular Surgery","Piles / Proctology","Sexology","Unani","Neonatology","Acupuncture","Andrology","Audiology / Hearing","Chiropractic","Spine Surgery","Laparoscopic Surgery","Hair Transplant","Naturopathy","Podiatry","Radiology","Pathology","Stem Cell Therapy"].includes(t)) return NodeFilter.FILTER_REJECT;
+      if (["Heart","Cancer","Orthopedic","IVF","Kidney","Eye","Neurology","Gastroenterology","Urology","Pulmonology","Dental","Dermatology","ENT","Transplant","General Surgery","Pediatrics","Hepatology","Bariatric Surgery","General Physician","Ayurveda","Homeopathy","Physiotherapy","Diabetology","Psychiatry","Cosmetic Surgery","Plastic Surgery","Hair / Trichology","Neurosurgery","Endocrinology","Infertility / Fertility","Lasik Eye Surgery","Speech Therapy","Psychology","Diet & Nutrition","Gynaecology","Rheumatology","Hematology","Vascular Surgery","Piles / Proctology","Sexology","Unani","Neonatology","Acupuncture","Andrology","Audiology / Hearing","Chiropractic","Spine Surgery","Laparoscopic Surgery","Hair Transplant","Naturopathy","Podiatry","Radiology","Pathology","Stem Cell Therapy","US","KE","IQ","SO","OM","NG","BD","TM","CA","GB","UG","WhatsApp","MediBridge India","MediBridgeIndia","care@medibridgeindia.dpdns.org","medibridgeindia.dpdns.org"].includes(t)) return NodeFilter.FILTER_REJECT;
       const p = n.parentElement;
       if (!p || ["SCRIPT","STYLE","SELECT","OPTION"].includes(p.tagName)) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
