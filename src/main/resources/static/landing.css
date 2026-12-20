@@ -767,3 +767,4 @@ input,select,textarea{border-radius:12px!important}
  *{max-width:100vw}
  body{overflow-x:hidden}
 }
+.landing-hero{background:linear-gradient(rgba(255,255,255,.92),rgba(240,249,246,.95)),url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1600') center/cover}
