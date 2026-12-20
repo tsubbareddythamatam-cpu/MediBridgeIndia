@@ -670,12 +670,8 @@ async function translateWholePage(lang) {
 landing$("#languageToggle").addEventListener("change", event => {
   const lang = event.currentTarget.value;
   localStorage.setItem("mb-language", lang);
-  if (lang === "en") { location.reload(); return; }
-  landingLanguage = supportedLandingLanguages.has(lang) ? lang : "en";
-  translateLanding();
-  renderCountryOptions();
-  loadPartnerHospitals();
-  translateWholePage(lang);
+  // Reload so translation always starts from original English
+  location.reload();
 });
 landing$("#mobileNavToggle").addEventListener("click", event => {
   const isOpen = event.currentTarget.getAttribute("aria-expanded") === "true";
