@@ -756,3 +756,5 @@ input,select,textarea{border-radius:12px!important}
 .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .why-grid article{background:#fff;border:1px solid #d7e8e6;border-top:4px solid #f26522;border-radius:14px;padding:20px}
 @media(max-width:640px){.trust-stats{grid-template-columns:repeat(2,1fr)}}
+/* Uniform 0.5px boxes */
+.treatment-card,.why-grid article,.journey-steps li,.destination-card,.country-card,.partner-card,.partner-empty,.public-enquiry-form,.bottom-enquiry-form,.legal-section,.faq-item,.service-card{border-width:.5px!important;border-top-width:.5px!important}
