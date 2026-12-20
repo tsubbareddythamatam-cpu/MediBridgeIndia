@@ -230,11 +230,59 @@ const landingLanguageOverrides = {
     heroDescription: "面向世界各地的患者及其家属。获取医院信息、旅行安排及在印度治疗后续步骤的协调帮助。",
     startEnquiry: "提交咨询", countryLabel: "国家", selectCountry: "请选择国家",
     nameLabel: "您的姓名", namePlaceholder: "完整姓名", submitEnquiry: "提交咨询"
+  },
+  bn: {
+    navJourney: "এটি কীভাবে কাজ করে", navTreatments: "চিকিৎসা", navDestinations: "গন্তব্য", navHospitals: "হাসপাতাল", navContact: "যোগাযোগ",
+    heroEyebrow: "আন্তর্জাতিক রোগী সমন্বয়",
+    heroTitle: "ভারতে চিকিৎসা,", heroEmphasis: "সামনে এগোনোর স্পষ্ট পথসহ।",
+    heroDescription: "বিশ্বজুড়ে রোগী ও পরিবারের জন্য। ভারতে চিকিৎসার জন্য হাসপাতালের তথ্য, ভ্রমণ পরিকল্পনা ও পরবর্তী ধাপের সমন্বয়ে সহায়তা পান।",
+    startEnquiry: "জিজ্ঞাসা পাঠান", countryLabel: "দেশ", selectCountry: "আপনার দেশ বেছে নিন",
+    nameLabel: "আপনার নাম", namePlaceholder: "পুরো নাম", submitEnquiry: "জিজ্ঞাসা জমা দিন", whatsappCta: "WhatsApp-এ চ্যাট করুন"
+  },
+  so: {
+    navJourney: "Sida ay u shaqeyso", navTreatments: "Daaweynta", navDestinations: "Goobaha", navHospitals: "Isbitaallada", navContact: "La xiriir",
+    heroEyebrow: "ISUDUWIDDA BUKAANKA CAALAMIGA AH",
+    heroTitle: "Daaweynta Hindiya,", heroEmphasis: "oo leh waddo cad oo hore loo socdo.",
+    heroDescription: "Bukaannada iyo qoysaska adduunka oo dhan. Hel caawimaad ku saabsan isuduwidda macluumaadka isbitaalka, qorshaha safarka iyo tallaabooyinka xiga ee daaweynta Hindiya.",
+    startEnquiry: "Dir weydiisasho", countryLabel: "Dalka", selectCountry: "Dooro dalkaaga",
+    nameLabel: "Magacaaga", namePlaceholder: "Magaca oo buuxa", submitEnquiry: "Gudbi weydiisashada", whatsappCta: "Ku sheekayso WhatsApp"
+  },
+  am: {
+    navJourney: "እንዴት እንደሚሠራ", navTreatments: "ሕክምናዎች", navDestinations: "መዳረሻዎች", navHospitals: "ሆስፒታሎች", navContact: "ያግኙን",
+    heroEyebrow: "ዓለም አቀፍ የታካሚዎች ቅንጅት",
+    heroTitle: "በህንድ ሕክምና፣", heroEmphasis: "በግልጽ የወደፊት መንገድ።",
+    heroDescription: "ለዓለም ዙሪያ ታካሚዎችና ቤተሰቦች። በህንድ ለሕክምና የሆስፒታል መረጃ፣ የጉዞ እቅድና ቀጣይ እርምጃዎችን ለማቀናጀት እርዳታ ያግኙ።",
+    startEnquiry: "ጥያቄ ላክ", countryLabel: "አገር", selectCountry: "አገርዎን ይምረጡ",
+    nameLabel: "ስምዎ", namePlaceholder: "ሙሉ ስም", submitEnquiry: "ጥያቄውን ላክ", whatsappCta: "በWhatsApp ይወያዩ"
+  },
+  fa: {
+    navJourney: "نحوه کار", navTreatments: "درمان‌ها", navDestinations: "مقصدها", navHospitals: "بیمارستان‌ها", navContact: "تماس",
+    heroEyebrow: "هماهنگی بیماران بین‌المللی",
+    heroTitle: "درمان در هند،", heroEmphasis: "با مسیری روشن‌تر برای ادامه راه.",
+    heroDescription: "برای بیماران و خانواده‌ها در سراسر جهان. برای هماهنگی اطلاعات بیمارستان، برنامه سفر و گام‌های بعدی درمان در هند کمک بگیرید.",
+    startEnquiry: "ارسال درخواست", countryLabel: "کشور", selectCountry: "کشور خود را انتخاب کنید",
+    nameLabel: "نام شما", namePlaceholder: "نام کامل", submitEnquiry: "ثبت درخواست", whatsappCta: "گفتگو در WhatsApp"
+  },
+  ps: {
+    navJourney: "څنګه کار کوي", navTreatments: "درملنې", navDestinations: "منزلونه", navHospitals: "روغتونونه", navContact: "اړیکه",
+    heroEyebrow: "د نړیوالو ناروغانو همغږي",
+    heroTitle: "په هند کې درملنه،", heroEmphasis: "په روښانه راتلونکې لار سره.",
+    heroDescription: "په ټوله نړۍ کې د ناروغانو او کورنیو لپاره. په هند کې د درملنې لپاره د روغتون معلوماتو، سفر پلان او راتلونکو ګامونو په همغږۍ کې مرسته ترلاسه کړئ.",
+    startEnquiry: "پوښتنه واستوئ", countryLabel: "هیواد", selectCountry: "خپل هیواد وټاکئ",
+    nameLabel: "ستاسو نوم", namePlaceholder: "بشپړ نوم", submitEnquiry: "پوښتنه ثبت کړئ", whatsappCta: "په WhatsApp کې خبرې وکړئ"
+  },
+  tr: {
+    navJourney: "Nasıl çalışır", navTreatments: "Tedaviler", navDestinations: "Şehirler", navHospitals: "Hastaneler", navContact: "İletişim",
+    heroEyebrow: "ULUSLARARASI HASTA KOORDİNASYONU",
+    heroTitle: "Hindistan'da tedavi,", heroEmphasis: "daha net bir ilerleme yoluyla.",
+    heroDescription: "Dünyanın her yerindeki hastalar ve aileler için. Hindistan'da tedavi için hastane bilgileri, seyahat planı ve sonraki adımların koordinasyonunda yardım alın.",
+    startEnquiry: "Talep gönder", countryLabel: "Ülke", selectCountry: "Ülkenizi seçin",
+    nameLabel: "Adınız", namePlaceholder: "Ad soyad", submitEnquiry: "Talebi gönder", whatsappCta: "WhatsApp'ta sohbet edin"
   }
 };
 
 const landing$ = selector => document.querySelector(selector);
-const supportedLandingLanguages = new Set(["en", "te", "es", "fr", "de", "pt", "hi", "ar", "ru", "zh", "sw"]);
+const supportedLandingLanguages = new Set(["en", "te", "es", "fr", "de", "pt", "hi", "ar", "ru", "zh", "sw", "bn", "so", "am", "fa", "ps", "tr"]);
 const storedLandingLanguage = localStorage.getItem("mb-language");
 let landingLanguage = supportedLandingLanguages.has(storedLandingLanguage) ? storedLandingLanguage : "en";
 let treatmentOptions = [];
@@ -305,7 +353,7 @@ const getLandingTranslations = () => ({
 function translateLanding() {
   const dictionary = getLandingTranslations();
   document.documentElement.lang = landingLanguage;
-  document.documentElement.dir = landingLanguage === "ar" ? "rtl" : "ltr";
+  document.documentElement.dir = ["ar","ur","fa","ps"].includes(landingLanguage) ? "rtl" : "ltr";
   document.querySelectorAll("[data-i18n]").forEach(element => {
     const translation = dictionary[element.dataset.i18n];
     if (translation) element.textContent = translation;
@@ -633,8 +681,8 @@ window.addEventListener("scroll", updateScrollProgress, { passive: true });
 window.addEventListener("resize", updateScrollProgress);
 updateScrollProgress();
 async function translateWholePage(lang) {
-  if (lang === "en") return;
-  const cacheKey = "mb-tr7-" + lang;
+  if (!lang || lang === "en") return;
+  const cacheKey = "mb-tr8-" + lang;
   let cache = {};
   try { cache = JSON.parse(localStorage.getItem(cacheKey) || "{}"); } catch (_) {}
   const nodes = [];
@@ -650,29 +698,34 @@ async function translateWholePage(lang) {
   });
   while (walker.nextNode()) nodes.push(walker.currentNode);
   const texts = [...new Set(nodes.map(n => n.nodeValue.trim()))].filter(t => !cache[t]);
-  // batch into <=450 char chunks separated by |||
+  // Small validated batches: if the separator count does not match exactly,
+  // fall back to one-by-one for that batch instead of caching wrong meanings.
+  const fetchTranslation = async (q) => {
+    const res = await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=" + lang + "&dt=t&q=" + encodeURIComponent(q));
+    const data = await res.json();
+    return (data[0] || []).map(part => part[0]).join("").trim();
+  };
   let chunks = [], cur = [];
   for (const t of texts) {
-    if (cur.join(" ||| ").length + t.length > 450 && cur.length) { chunks.push(cur); cur = []; }
+    if ((cur.join(" ||| ").length + t.length > 220 || cur.length >= 6) && cur.length) { chunks.push(cur); cur = []; }
     cur.push(t);
   }
   if (cur.length) chunks.push(cur);
-  await Promise.all(chunks.map(async (chunk) => {
-    try {
-      const q = chunk.join(" ||| ");
-      const res = await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=" + lang + "&dt=t&q=" + encodeURIComponent(q));
-      const data = await res.json();
-      const joined = (data[0] || []).map(part => part[0]).join("");
-      let out = joined.split(/\|\|+/).map(s => s.trim()).filter(Boolean);
-      if (out.length !== chunk.length) {
-        const r2 = await fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(q) + "&langpair=en|" + lang);
-        const d2 = await r2.json();
-        const t2 = (d2.responseData && d2.responseData.translatedText) || "";
-        if (t2 && !t2.includes("MYMEMORY WARNING")) out = t2.split(/\|\|+/).map(s => s.trim()).filter(Boolean);
-      }
-      chunk.forEach((t, i) => { if (out[i]) cache[t] = out[i]; });
-    } catch (_) {}
-  }));
+  for (let i = 0; i < chunks.length; i += 3) {
+    await Promise.all(chunks.slice(i, i + 3).map(async (chunk) => {
+      try {
+        const joined = await fetchTranslation(chunk.join(" ||| "));
+        const out = joined.split(/\|\|+/).map(x => x.trim()).filter(Boolean);
+        if (out.length === chunk.length) {
+          chunk.forEach((t, j) => { cache[t] = out[j]; });
+        } else {
+          for (const t of chunk) {
+            try { const one = await fetchTranslation(t); if (one) cache[t] = one; } catch (_) {}
+          }
+        }
+      } catch (_) {}
+    }));
+  }
   try { localStorage.setItem(cacheKey, JSON.stringify(cache)); } catch (_) {}
   nodes.forEach(n => {
     const t = n.nodeValue.trim();
@@ -727,7 +780,7 @@ document.querySelectorAll(".country-card").forEach(card => {
   });
 });
 translateLanding();
-{ const saved = localStorage.getItem("mb-language"); if (saved && saved !== "en") setTimeout(() => translateWholePage(saved), 500); setTimeout(() => translateWholePage(saved), 6000); }
+{ const saved = localStorage.getItem("mb-language"); if (saved && saved !== "en") { setTimeout(() => translateWholePage(saved), 500); setTimeout(() => translateWholePage(saved), 7000); } }
 initializeScrollEffects();
 loadLandingDirectory().catch(error => {
   console.error(error);
