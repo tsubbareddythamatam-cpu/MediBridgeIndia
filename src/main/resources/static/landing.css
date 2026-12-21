@@ -797,3 +797,4 @@ button{border:.5px solid #3b82f6;border-radius:999px;padding:8px 18px;background
 .treatment-grid{grid-auto-flow:dense}
 #publicTreatmentCards[hidden]{display:none!important}
 .treatment-grid{grid-auto-rows:auto!important}.treatment-grid article{min-height:120px!important}
+.treatment-grid article p{float:none;text-align:center}
