@@ -202,7 +202,14 @@
 
         <section class="treatments-section landing-section" id="treatments">
           <div class="landing-section-heading"><p class="landing-eyebrow" data-i18n="treatmentsEyebrow">AREAS OF CARE</p><h2 data-i18n="treatmentsTitle">Explore treatment options</h2><p data-i18n="treatmentsCopy">Choose an area in your enquiry. A hospital makes all recommendations after its own review.</p></div>
-          <div class="treatment-grid"><article><h3>Medical</h3><p>08 Treatments</p></article><article><h3>Surgical</h3><p>06 Treatments</p></article><article><h3>Therapy</h3><p>07 Treatments</p></article><article><h3>Diagnostic</h3><p>05 Treatments</p></article><article><h3>Medication</h3><p>09 Treatments</p></article><article><h3>Specialized</h3><p>07 Treatments</p></article></div><div id="publicTreatmentCards" class="treatment-grid" hidden></div><button onclick="let e=document.getElementById('publicTreatmentCards');e.hidden=!e.hidden;this.textContent=e.hidden?'More...':'Less'">More...</button>
+          <div class="treatment-grid">
+<article onclick="showCat('medical')"><h3>Medical</h3><p>08 Treatments</p><div id="cat-medical" hidden>Cardiology, Neurology, Nephrology, Gastroenterology, Pulmonology, Endocrinology, Diabetology, Hematology</div></article>
+<article onclick="showCat('surgical')"><h3>Surgical</h3><p>06 Treatments</p><div id="cat-surgical" hidden>General Surgery, Orthopaedics, Neurosurgery, Vascular Surgery, Spine Surgery, Laparoscopic Surgery, Lasik Eye Surgery</div></article>
+<article onclick="showCat('therapy')"><h3>Therapy</h3><p>07 Treatments</p><div id="cat-therapy" hidden>Physiotherapy, Speech Therapy, Psychology, Diet & Nutrition, Ayurveda, Homeopathy, Naturopathy</div></article>
+<article onclick="showCat('diagnostic')"><h3>Diagnostic</h3><p>05 Treatments</p><div id="cat-diagnostic" hidden>Radiology, Pathology, Audiology / Hearing, Ophthalmology, ENT</div></article>
+<article onclick="showCat('medication')"><h3>Medication</h3><p>09 Treatments</p><div id="cat-medication" hidden>General Physician, Dermatology, Psychiatry, Rheumatology, Hepatology, Urology, Pediatrics, Gynaecology, Sexology</div></article>
+<article onclick="showCat('specialized')"><h3>Specialized</h3><p>07 Treatments</p><div id="cat-specialized" hidden>IVF, Transplant, Dental, Bariatric Surgery, Cosmetic Surgery, Plastic Surgery, Hair Transplant</div></article>
+</div><script>function showCat(c){document.querySelectorAll('[id^=cat-]').forEach(e=>e.hidden=e.id!='cat-'+c||!e.hidden)}</script><div id="publicTreatmentCards" class="treatment-grid" hidden></div><button onclick="let e=document.getElementById('publicTreatmentCards');e.hidden=!e.hidden;this.textContent=e.hidden?'More...':'Less'">More...</button>
         </section>
 
         <section class="destinations-section landing-section" id="destinations">
