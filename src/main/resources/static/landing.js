@@ -320,7 +320,7 @@ const fallbackTreatments = [
   ["treatment-mbi-pathology", "Pathology"], ["treatment-mbi-stem-cell", "Stem Cell Therapy","US","KE","IQ","SO","OM","NG","BD","TM","CA","GB","UG","WhatsApp","MediBridge India","MediBridgeIndia","care@medibridgeindia.dpdns.org","medibridgeindia.dpdns.org"]
 ].map(([id, category]) => ({ id, category }));
 const fallbackCountryCallingCodes = {
-  GB: "+44", US: "+1", KE: "+254", UG: "+256", NG: "+234", GH: "+233",
+  GB: "+44", US: "+1", KE: "+254", UZ: "+998", TM: "+993", UG: "+256", NG: "+234", GH: "+233",
   TZ: "+255", ZA: "+27", ET: "+251", RW: "+250", ZM: "+260", ZW: "+263",
   MZ: "+258", AO: "+244", CM: "+237", CI: "+225", SN: "+221", ML: "+223",
   BD: "+880", NP: "+977", LK: "+94", PK: "+92", AF: "+93", MV: "+960",
@@ -858,7 +858,7 @@ landing$("#bottomEnquiryForm").addEventListener("submit", event =>
 document.querySelectorAll(".legal-section p").forEach(p => {
   const full = p.textContent.trim();
   if (full.length <= 500) return;
-  const short = full.slice(0, 500) + "... ";
+  const short = full.slice(0, full.lastIndexOf(" ", 500)) + "... ";
   const btn = document.createElement("button");
   btn.type = "button"; btn.textContent = "More...";
   btn.style.cssText = "background:none;border:none;color:#007a87;font-weight:700;cursor:pointer;padding:0";
