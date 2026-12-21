@@ -780,3 +780,4 @@ input,select,textarea{border-radius:12px!important}
 .landing-hero h1,.landing-hero p{color:#fff!important}
 .landing-hero:before{background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.8)),url('/hero-clean.webp') center/cover!important}
 .landing-hero h1,.landing-hero p{color:#172554!important}
+.treatment-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
