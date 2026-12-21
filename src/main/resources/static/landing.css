@@ -786,3 +786,4 @@ body{background:#f7fbff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .treatment-grid article:nth-child(1){border-color:#ef4444}.treatment-grid article:nth-child(2){border-color:#f97316}.treatment-grid article:nth-child(3){border-color:#eab308}.treatment-grid article:nth-child(4){border-color:#22c55e}.treatment-grid article:nth-child(5){border-color:#3b82f6}.treatment-grid article:nth-child(6){border-color:#8b5cf6}
 .treatment-grid article{height:auto!important;min-height:0!important;overflow:visible!important}
 .treatment-grid article div{position:relative;z-index:2;background:#fff}
+.treatment-grid{align-items:start}.treatment-grid article{position:relative}
