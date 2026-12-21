@@ -95,7 +95,7 @@
     <meta name="geo.region" content="IN-TG">
     <meta name="geo.placename" content="Hyderabad">
     <link rel="stylesheet" href="/styles.css">
-    <link rel="stylesheet" href="/landing.css?v=20261221g">
+    <link rel="stylesheet" href="/landing.css?v=20261221h">
     <script src="/app.js" defer></script>
     <script src="/landing.js?v=20261220f" defer></script>
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "370906614c2941be892ea8cd02773881"}'></script></head>
@@ -209,7 +209,7 @@
 <article onclick="showCat('diagnostic')"><h3>Diagnostic</h3><p>05 Treatments</p><div id="cat-diagnostic" hidden>🩻 Radiology<br>🔬 Pathology<br>👂 Audiology / Hearing<br>👁 Ophthalmology<br>👂 ENT</div></article>
 <article onclick="showCat('medication')"><h3>Medication</h3><p>09 Treatments</p><div id="cat-medication" hidden>🩺 General Physician<br>🧴 Dermatology<br>🧠 Psychiatry<br>🦴 Rheumatology<br>🫀 Hepatology<br>💧 Urology<br>👶 Pediatrics<br>🤰 Gynaecology<br>❤️ Sexology</div></article>
 <article onclick="showCat('specialized')"><h3>Specialized</h3><p>07 Treatments</p><div id="cat-specialized" hidden>👶 IVF<br>🫀 Transplant<br>🦷 Dental<br>⚖️ Bariatric Surgery<br>✨ Cosmetic Surgery<br>🩹 Plastic Surgery<br>💇 Hair Transplant</div></article>
-</div><script>function showCat(c){document.querySelectorAll('[id^=cat-]').forEach(e=>e.hidden=e.id!='cat-'+c||!e.hidden)}</script>
+</div><div id="publicTreatmentCards" class="treatment-grid" hidden></div><button onclick="let e=document.getElementById('publicTreatmentCards');e.hidden=!e.hidden;this.textContent=e.hidden?'More...':'Less'">More...</button><script>function showCat(c){document.querySelectorAll('[id^=cat-]').forEach(e=>e.hidden=e.id!='cat-'+c||!e.hidden)}</script>
         </section>
 
         <section class="destinations-section landing-section" id="destinations">

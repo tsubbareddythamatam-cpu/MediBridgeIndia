@@ -787,3 +787,4 @@ body{background:#f7fbff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .treatment-grid article{height:auto!important;min-height:0!important;overflow:visible!important}
 .treatment-grid article div{position:relative;z-index:2;background:#fff}
 .treatment-grid{align-items:start}.treatment-grid article{position:relative}
+button{border:.5px solid #3b82f6;border-radius:999px;padding:8px 18px;background:#eff6ff}
