@@ -795,3 +795,4 @@ button{border:.5px solid #3b82f6;border-radius:999px;padding:8px 18px;background
 .treatment-grid{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.treatment-grid article{margin:0}
 /* Treatment categories verified */
 .treatment-grid{grid-auto-flow:dense}
+#publicTreatmentCards[hidden]{display:none!important}
