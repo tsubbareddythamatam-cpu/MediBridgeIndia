@@ -784,3 +784,4 @@ input,select,textarea{border-radius:12px!important}
 body{background:#f7fbff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ctext x='10' y='30' font-size='20' opacity='.08'%3E🩺%3C/text%3E%3Ctext x='70' y='80' font-size='20' opacity='.08'%3E💊%3C/text%3E%3Ctext x='30' y='110' font-size='18' opacity='.08'%3E💉%3C/text%3E%3C/svg%3E")}
 .treatment-grid article{border:.5px solid #dbeafe;border-radius:16px;padding:16px;background:#fff;cursor:pointer}
 .treatment-grid article:nth-child(1){border-color:#ef4444}.treatment-grid article:nth-child(2){border-color:#f97316}.treatment-grid article:nth-child(3){border-color:#eab308}.treatment-grid article:nth-child(4){border-color:#22c55e}.treatment-grid article:nth-child(5){border-color:#3b82f6}.treatment-grid article:nth-child(6){border-color:#8b5cf6}
+.treatment-grid article{height:auto!important;min-height:0!important;overflow:visible!important}
