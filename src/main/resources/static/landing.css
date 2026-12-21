@@ -801,3 +801,4 @@ button{border:.5px solid #3b82f6;border-radius:999px;padding:8px 18px;background
 .treatment-grid article{position:relative}.treatment-grid article p{position:absolute;right:16px;top:50%;transform:translateY(-50%)}
 .treatment-grid article p{top:16px;transform:none}
 button{margin-top:16px}
+@media(max-width:700px){.treatment-grid article{font-size:15px;line-height:1.5;padding:12px}}
