@@ -805,3 +805,5 @@ button{margin-top:16px}
 .treatment-grid article p{position:static!important;text-align:left!important;margin-top:8px}
 @media(max-width:700px){.dialog-close,[aria-label="Close"]{display:grid!important;place-items:center!important}}
 @media(max-width:1500px){.landing-nav a{font-size:13px;padding:0 6px}}
+@media(max-width:1600px){.site-header{padding:0 20px}.site-header .landing-nav{gap:10px}.landing-nav a{font-size:12px;padding:10px 2px}}
+@media(max-width:1180px){.site-header{height:66px;padding:0 16px}.site-header .landing-nav{position:absolute;top:66px;right:0;left:0;display:none;align-items:stretch;gap:0;padding:8px 17px 14px;background:#172554}.site-header .landing-nav.is-open{display:flex;flex-direction:column}.landing-nav a{padding:12px 5px;font-size:13px}.mobile-nav-toggle{display:block}}
