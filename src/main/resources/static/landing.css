@@ -804,3 +804,4 @@ button{margin-top:16px}
 @media(max-width:700px){.treatment-grid article{font-size:15px;line-height:1.5;padding:12px}}
 .treatment-grid article p{position:static!important;text-align:left!important;margin-top:8px}
 @media(max-width:700px){.dialog-close,[aria-label="Close"]{display:grid!important;place-items:center!important}}
+@media(max-width:1500px){.landing-nav a{font-size:13px;padding:0 6px}}
