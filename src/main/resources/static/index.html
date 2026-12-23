@@ -176,10 +176,10 @@
           <a class="qs-cta" href="#enquiryFormSection">Get Free Quote</a>
         </section>
         <section class="trust-stats" aria-label="Why patients choose MediBridge India">
-          <a href="#services"><div><strong>42</strong><span>Languages supported</span></div></a>
+          <div><strong>42</strong><span>Languages supported</span></div>
           <a href="#treatments"><div><strong>6</strong><span>Treatment categories</span></div></a>
           <a href="#patientCountries"><div><strong>12</strong><span>Patient country guides</span></div></a>
-          <a href="#enquiry"><div><strong>Free</strong><span>Enquiry &amp; coordination</span></div></a>
+          <a href="#" onclick="document.getElementById('enquiryFormSection').showModal();return false"><div><strong>Free</strong><span>Enquiry &amp; coordination</span></div></a>
         </section>
         <section class="why-choose landing-section">
           <div class="landing-section-heading"><p class="landing-eyebrow">WHY MEDIBRIDGE INDIA</p><h2>Your trusted partner for treatment in India</h2></div>
@@ -368,7 +368,7 @@
     </div>
 
     <dialog class="enquiry-dialog" id="enquiryFormSection" aria-labelledby="enquiryDialogTitle">
-      <button class="enquiry-dialog-close" type="button" aria-label="Close enquiry form" data-i18n-aria-label="closeEnquiry">×</button>
+      <button class="enquiry-dialog-close" type="button" aria-label="Close enquiry form" data-i18n-aria-label="closeEnquiry"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="enquiry-intro"><div class="enquiry-dialog-heading"><div><p class="landing-eyebrow" data-i18n="formEyebrow">START A CONVERSATION</p><h2 id="enquiryDialogTitle" data-i18n="formTitle">Tell us how we can help</h2></div></div><p data-i18n="formDescription">Share a few details and our coordination team can follow up. Please do not include medical records or urgent health information.</p><div class="enquiry-assurance"><span>✓</span><span data-i18n="formAssurance">Your enquiry is shared only with MediBridgeIndia staff unless you separately authorize hospital sharing.</span></div></div>
       <form id="publicEnquiryForm" class="public-enquiry-form">
         <label><span data-i18n="nameLabel">Your name</span><input name="name" required maxlength="120" autocomplete="name" placeholder="Full name" data-i18n-placeholder="namePlaceholder"></label>
@@ -537,7 +537,7 @@
 
     <dialog id="enquiryDialog" class="dialog">
       <form id="enquiryForm" method="dialog">
-        <div class="dialog-header"><div><div class="eyebrow">PATIENT ENQUIRY</div><h2>Tell us what you need</h2></div><button class="close-button" type="button" data-close aria-label="Close">×</button></div>
+        <div class="dialog-header"><div><div class="eyebrow">PATIENT ENQUIRY</div><h2>Tell us what you need</h2></div><button class="close-button" type="button" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
         <p class="form-intro"></p>
         <div class="form-grid">
           <label>Full name<input name="patientName" required maxlength="120" placeholder="Example Patient"></label>
