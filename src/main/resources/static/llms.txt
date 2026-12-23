@@ -1,0 +1,38 @@
+# MediBridge India
+
+> MediBridge India is a Hyderabad-based medical travel coordination service for international patients. It helps coordinate hospital enquiries and estimates, medical visa guidance, travel planning and language support. Enquiry and coordination are free for patients; hospital charges are paid directly to the treating hospital. MediBridge India does not provide medical advice, diagnosis or treatment — all clinical decisions and estimates come from the treating hospital and its doctors.
+
+- Website: https://medibridgeindia.dpdns.org/
+- Contact: care@medibridgeindia.dpdns.org
+- Treatment city: Hyderabad, Telangana, India
+- Languages supported on website: 42
+- Treatment categories: 6 (54 treatment areas)
+- Patient country guides: 12
+
+## Key pages
+- [Treatment cost in Hyderabad](https://medibridgeindia.dpdns.org/treatment-cost-hyderabad)
+- [Medical visa for India](https://medibridgeindia.dpdns.org/medical-visa-india)
+- [Heart treatment in India](https://medibridgeindia.dpdns.org/heart-treatment-india)
+- [Kidney transplant in India](https://medibridgeindia.dpdns.org/kidney-transplant-india)
+- [IVF treatment in India](https://medibridgeindia.dpdns.org/ivf-treatment-india)
+- [Cancer treatment in India](https://medibridgeindia.dpdns.org/cancer-treatment-india)
+- [Knee replacement in India](https://medibridgeindia.dpdns.org/knee-replacement-india)
+
+## Country guides
+- [Bangladesh](https://medibridgeindia.dpdns.org/bangladesh)
+- [Iraq](https://medibridgeindia.dpdns.org/iraq)
+- [Uzbekistan](https://medibridgeindia.dpdns.org/uzbekistan)
+- [Somalia](https://medibridgeindia.dpdns.org/somalia)
+- [Turkmenistan](https://medibridgeindia.dpdns.org/turkmenistan)
+- [Oman](https://medibridgeindia.dpdns.org/oman)
+- [Kenya](https://medibridgeindia.dpdns.org/kenya)
+- [Uganda](https://medibridgeindia.dpdns.org/uganda)
+- [Nigeria](https://medibridgeindia.dpdns.org/nigeria)
+- [UK](https://medibridgeindia.dpdns.org/uk)
+- [USA](https://medibridgeindia.dpdns.org/usa)
+- [Canada](https://medibridgeindia.dpdns.org/canada)
+
+## Important
+- Not an emergency service. For urgent medical help, contact local emergency services.
+- Hospital names are published only with hospital permission and after verification.
+- Visa approval is decided by Government of India authorities.
