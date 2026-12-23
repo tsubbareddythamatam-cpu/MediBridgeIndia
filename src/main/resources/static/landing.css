@@ -810,3 +810,9 @@ button{margin-top:16px}
 .legal-section{margin:16px}
 .dialog-close,[aria-label="Close"]{display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;padding:0!important}
 .enquiry-dialog-close,.close-button{display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;padding:0!important}
+
+/* Similar-elements fix 23 Dec: uniform legal gaps, clean stat links */
+.legal-grid .legal-section{margin:0}
+.trust-stats a{text-decoration:none;color:inherit}
+.enquiry-dialog-close{top:12px!important;right:12px!important;display:grid!important;place-items:center!important}
+.enquiry-dialog-close svg{display:block;margin:auto}
