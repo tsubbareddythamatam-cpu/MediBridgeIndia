@@ -437,7 +437,7 @@
         <label><span data-i18n="treatmentLabel">Treatment area</span><select name="treatmentId" id="publicTreatmentSelect" required><option value="" data-i18n="selectTreatment">Select an area of care</option></select></label>
         <label><span data-i18n="cityLabel">Preferred city in India</span><select name="preferredCity" id="publicCitySelect" required><option value="" data-i18n="selectCity">Select a city or choose flexible</option><option value="Flexible / not sure yet" data-i18n="cityFlexible">I’m flexible / not sure yet</option><option>Hyderabad</option></select></label>
         <label class="form-message"><span data-i18n="messageLabel">How can we help?</span><textarea name="message" rows="4" required maxlength="1000" placeholder="Briefly describe the coordination help you need. Do not include personal medical details." data-i18n-placeholder="messagePlaceholder"></textarea></label>
-        <label class="public-consent"><input name="consentToProcess" type="checkbox" required><span><span data-i18n="consentText">I agree that MediBridgeIndia may use these details to respond to my enquiry, as explained in the</span> <a href="#privacy" data-i18n="privacyNoticeLink">Privacy Notice</a>.</span></label>
+        <label class="public-consent"><input name="consentToProcess" type="checkbox" required><span><span data-i18n="consentText">I agree that MediBridgeIndia may use these details to respond to my enquiry, as explained in the</span> <a href="#privacy" data-i18n="privacyNoticeLink" onclick="document.getElementById('enquiryFormSection').close()">Privacy Notice</a>.</span></label>
         <p class="form-legal" data-i18n="formLegal">This form is for non-urgent coordination enquiries only. By submitting, you are not requesting a diagnosis or treatment recommendation.</p>
         <label aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
             <button class="button button-primary form-submit" type="submit"><span data-i18n="submitEnquiry">Submit enquiry</span><span aria-hidden="true">→</span></button>
@@ -625,5 +625,28 @@
     </div>
   <script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element");}</script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script>
+(function(){
+  var a=document.getElementById('publicEnquiryForm'), b=document.getElementById('bottomEnquiryForm');
+  if(!a||!b) return;
+  var fields=['country','treatmentId','preferredCity'];
+  function copy(from,to){
+    fields.forEach(function(n){
+      var f=from.elements[n], t=to.elements[n];
+      if(f&&t&&f.value&&Array.prototype.some.call(t.options,function(o){return o.value===f.value;})){
+        t.value=f.value;
+      }
+    });
+  }
+  [ [a,b],[b,a] ].forEach(function(pair){
+    fields.forEach(function(n){
+      var el=pair[0].elements[n];
+      if(el) el.addEventListener('change',function(){copy(pair[0],pair[1]);});
+    });
+  });
+  var d=document.getElementById('enquiryFormSection');
+  if(d) d.addEventListener('close',function(){copy(a,b);});
+})();
+</script>
 </body>
 </html>
