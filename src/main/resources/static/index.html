@@ -187,7 +187,7 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{outline:2px solid #
 #mobileNavToggle{display:none;width:44px;height:44px;flex:none;padding:10px;border:1px solid #ffffff80;border-radius:10px;background:transparent;cursor:pointer}
 #mobileNavToggle span{display:block;width:22px;height:2px;margin:4px auto;background:#fff;border-radius:2px}
 @media(max-width:1500px){.landing-nav a{font-size:12.5px;padding:10px 2px}.site-header .landing-nav{gap:5px}}
-@media(max-width:1180px){
+@media(max-width:1500px){
   #mobileNavToggle{display:block}
   .site-header .landing-nav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px 18px 14px;background:#172554;box-shadow:0 16px 28px #17255440;max-height:calc(100dvh - 68px);overflow-y:auto}
   .site-header .landing-nav.is-open,.site-header .landing-nav.open{display:flex}
@@ -227,7 +227,7 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{outline:2px solid #
 @media(max-width:650px){
   .public-enquiry-form{grid-template-columns:1fr;padding:18px;gap:14px}
   .public-enquiry-form>label{grid-column:1}
-  .enquiry-dialog{width:calc(100vw - 16px);padding:20px 16px}
+  .enquiry-dialog{width:calc(100vw - 16px);padding:20px 16px}.enquiry-intro{padding-right:52px}
   .floating-whatsapp{bottom:76px!important;right:14px!important;z-index:900!important}
 }
 </style>
@@ -715,12 +715,6 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{outline:2px solid #
 })();
 </script>
 
-<script id="mb-ui-fix-nav">
-(function(){var t=document.getElementById('mobileNavToggle'),n=document.getElementById('landingNav');if(!t||!n)return;
-function set(open){n.classList.toggle('is-open',open);n.classList.toggle('open',open);t.setAttribute('aria-expanded',open?'true':'false');t.setAttribute('aria-label',open?'Close navigation':'Open navigation');}
-t.addEventListener('click',function(){set(!n.classList.contains('is-open'));});
-n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
-</script>
+
 </body>
 </html>
