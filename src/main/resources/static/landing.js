@@ -893,8 +893,8 @@ landing$("#publicEnquiryForm").addEventListener("submit", event =>
 landing$("#bottomEnquiryForm").addEventListener("submit", event =>
   submitPublicEnquiry(event, event.currentTarget, landing$("#bottomEnquiryStatus")));
 
-// Collapsible long legal text: show first 500 characters, More... expands
-document.querySelectorAll("#privacy p, #terms p").forEach(p => {
+// Privacy only: show first 500 characters, More... expands. Service terms always show complete text.
+document.querySelectorAll("#privacy p").forEach(p => {
   const full = p.textContent.trim();
   if (full.length <= 500) return;
   const short = full.slice(0, full.lastIndexOf(" ", 500)) + "... ";
