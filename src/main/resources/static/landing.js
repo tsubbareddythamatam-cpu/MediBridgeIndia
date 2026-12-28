@@ -5,7 +5,7 @@ const landingTranslations = {
     destinationCaption: "Whatever the treatment, your destination is India.",
     heroTitle: "Treatment in India,", heroEmphasis: "with a clearer way forward.",
     heroDescription: "For patients and families around the world. Get help coordinating hospital information, travel planning and next steps for treatment in India.",
-    startEnquiry: "Get Free Treatment Assistance", heroNote: "No obligation. Hospital estimates and clinical decisions come directly from hospitals.",
+    startEnquiry: "Make an enquiry", heroNote: "No obligation. Hospital estimates and clinical decisions come directly from hospitals.",
     heroCard: "One coordinated journey from enquiry to arrival", journeyEyebrow: "A SIMPLE, SUPPORTED PROCESS",
     journeyTitle: "How it works", stepEnquiry: "Enquiry", stepEnquiryCopy: "Tell us what kind of care you are exploring.",
     stepEstimate: "Hospital estimate", stepEstimateCopy: "We coordinate a response from a suitable hospital.",
@@ -34,35 +34,35 @@ const landingTranslations = {
     serviceLanguage: "Language support", serviceLanguageCopy: "Tell us if language assistance would help with your coordination.",
     hospitalsEyebrow: "HOSPITAL NETWORK", hospitalsTitle: "Hospital partners",
     hospitalsNote: "We share partner details only after verification. Availability depends on your enquiry and the hospital’s review.",
-    hospitalsLoading: "Verified partner listings are being updated. Submit an enquiry and our team will share relevant hospital options after case coordination.",
+    hospitalsLoading: "Loading verified partner information…",
     hospitalsEmpty: "Verified hospital partners will be listed here as they join the network. Ask us about current options.",
     hospitalSearchLabel: "Search verified hospitals by name or city", hospitalSearchPlaceholder: "e.g. Hyderabad",
     hospitalNoMatches: "No verified partner matches that search.",
     hospitalsError: "Partner information is temporarily unavailable. Please try again later.",
     verified: "Verified partner", closeEnquiry: "Close enquiry form", formEyebrow: "START A CONVERSATION", formTitle: "Tell us how we can help",
     formDescription: "Share a few details and our coordination team can follow up. Please do not include medical records or urgent health information.",
-    formAssurance: "Your enquiry is shared only with MediBridge India staff unless you separately authorize hospital sharing.",
+    formAssurance: "Your enquiry is shared only with MediBridgeIndia staff unless you separately authorize hospital sharing.",
     nameLabel: "Your name", namePlaceholder: "Full name", emailLabel: "Email address", emailPlaceholder: "you@example.com",
     emailHelp: "We’ll send your enquiry confirmation to this address.", countryLabel: "Country", selectCountry: "Select your country",
     phoneLabel: "Phone / WhatsApp number", phonePlaceholder: "Select your country first",
     phoneHelp: "We’ll add your country calling code automatically. Enter the rest of your number.", treatmentLabel: "Treatment area",
     selectTreatment: "Select an area of care", messageLabel: "How can we help?",
-    messagePlaceholder: "Briefly describe the coordination help you need. Do not share medical records, scans, or sensitive clinical details.",
-    consentText: "I agree that MediBridge India may use these details to respond to my enquiry by email and WhatsApp. This form is for non-urgent coordination enquiries only.",
+    messagePlaceholder: "Briefly describe the coordination help you need. Do not include personal medical details.",
+    consentText: "I agree that MediBridgeIndia may use these details to respond to my enquiry by email and WhatsApp, as explained in the",
     privacyNoticeLink: "Privacy Notice",
     formLegal: "This form is for non-urgent coordination enquiries only. By submitting, you are not requesting a diagnosis or treatment recommendation.",
     submitEnquiry: "Submit enquiry", submitting: "Sending…", enquirySuccess: "Thank you. Your enquiry was received. Reference: ",
     enquiryError: "We couldn’t submit your enquiry. Please check the details and try again.",
     enquiryNotificationWarning: " Your enquiry is saved, but one or more email or WhatsApp notifications could not be sent. Please keep this reference.",
     enquiryOffline: "The enquiry service is temporarily unavailable. Please try again later.",
-    emergencyTitle: "Need urgent medical help?", emergencyCopy: "Contact local emergency services or go to the nearest emergency department immediately. MediBridge India is not an emergency service.",
+    emergencyTitle: "Need urgent medical help?", emergencyCopy: "Contact your local emergency services or go to the nearest emergency department. MediBridgeIndia is not an emergency service.",
     privacyEyebrow: "YOUR INFORMATION", privacyTitle: "Privacy notice",
-    privacyCopy: "We use your name, email address, country, phone number, selected treatment area, preferred city and message only to respond to your enquiry and coordinate requested next steps. Your enquiry is stored in the MediBridge India application and visible to authorized coordination staff. It is not sent to hospitals unless you provide separate, explicit permission. Do not submit medical records or sensitive clinical details through this form. You may ask our team to correct or delete your enquiry by submitting a request through the enquiry form. Questions about your information? Email care@medibridge-india.com and our team will help.",
+    privacyCopy: "We use your name, email address, country, phone number, selected treatment area, preferred city and message only to respond to your enquiry and coordinate requested next steps. Your enquiry is stored in the MediBridgeIndia application and visible to authorized coordination staff. It is not sent to hospitals unless you provide separate, explicit permission. Do not submit medical records or sensitive clinical details through this form. You may ask our team to correct or delete your enquiry by submitting a request through the enquiry form. Questions about your information? Email care@medibridge-india.com and our team will help.",
     termsEyebrow: "IMPORTANT INFORMATION", termsTitle: "Service terms",
     termsCopy: "1. MediBridge India is a medical travel coordination facilitator based in Hyderabad, India. We help international patients connect with hospitals in Hyderabad, coordinate enquiries, hospital estimates, visa guidance, travel planning and language support. 2. We do not provide medical advice, diagnosis, treatment, surgery, prescriptions or clinical care. All clinical decisions, treatment plans, estimates, admission and medical care are provided solely by the treating hospital and its doctors. 3. Hospital estimates are given by the hospital and may change after clinical examination, tests or changes in treatment. Final charges are decided by the hospital. 4. We do not guarantee hospital admission, treatment outcomes, visa approval, travel permission, costs or timelines. Visa decisions are made only by the Government of India authorities. 5. Patient enquiry details are shared with a hospital only after the patient's explicit consent. Patients must provide true and complete information and must not submit medical records through the public enquiry form. 6. Enquiry and coordination through this website is free for patients unless a coordination fee is confirmed in writing before payment. Hospital charges are payable directly to the hospital. 7. Patients are responsible for verifying hospital credentials, doctor qualifications, travel requirements, insurance and fitness to travel, and for decisions about their treatment. 8. This service is for non-urgent coordination only and is not an emergency service. For urgent medical help, contact local emergency services or the nearest emergency department. 9. Website content is for general information only and may be updated without notice. Hospital names, logos and information are published only with hospital permission. 10. By using this website and submitting an enquiry, you agree to these terms and our Privacy Notice. These terms are governed by the laws of India, and courts at Hyderabad, Telangana shall have jurisdiction.",
     faqEyebrow: "GOOD TO KNOW", faqTitle: "Frequently asked questions",
-    faqCopy: "Clear answers about using MediBridge India to plan care in India.",
-    faqOneQuestion: "What does MediBridge India do?",
+    faqCopy: "Clear answers about using MediBridgeIndia to plan care in India.",
+    faqOneQuestion: "What does MediBridgeIndia do?",
     faqOneAnswer: "We help coordinate enquiries and communication with hospitals in India. We do not diagnose, recommend treatment or provide clinical care.",
     faqTwoQuestion: "Will I receive a hospital estimate?",
     faqTwoAnswer: "If a hospital is able to review your enquiry, it may provide its own estimate. The hospital sets the price and explains what is included; costs and availability are not guaranteed.",
@@ -73,7 +73,7 @@ const landingTranslations = {
     faqFiveQuestion: "Can I use this service for urgent medical help?",
     faqFiveAnswer: "No. Contact your local emergency services or nearest emergency department for urgent medical needs. This website is not monitored for emergencies.",
     footerContact: "Need help? Send us an enquiry and our team will follow up.", whatsappCta: "Chat on WhatsApp", privacyLink: "Privacy", termsLink: "Terms",
-    contactLink: "Contact", footerDisclaimer: "Care coordination facilitator only — we do not provide medical advice, diagnosis, or treatment. Clinical decisions, estimates, and care are provided solely by the treating hospital."
+    contactLink: "Contact", footerDisclaimer: "MediBridge India is a coordination facilitator only. We do not provide medical advice, diagnosis or treatment. All clinical decisions, estimates and care are provided solely by the hospital."
   },
   sw: {
     loginGoogle: "Ingia kwa Google", signIn: "Ingia", navJourney: "Jinsi inavyofanya kazi",
@@ -118,7 +118,7 @@ const landingTranslations = {
     hospitalsError: "Taarifa za hospitali hazipatikani kwa sasa. Tafadhali jaribu tena baadaye.",
     verified: "Mshirika aliyethibitishwa", closeEnquiry: "Funga fomu ya ombi", formEyebrow: "ANZA MAZUNGUMZO", formTitle: "Tuambie jinsi tunavyoweza kusaidia",
     formDescription: "Toa maelezo machache ili timu yetu ya uratibu iweze kuwasiliana nawe. Usitume rekodi za matibabu au taarifa za dharura.",
-    formAssurance: "Ombi lako huonekana kwa timu ya MediBridge India pekee isipokuwa utoe ruhusa tofauti ya kulishiriki na hospitali.",
+    formAssurance: "Ombi lako huonekana kwa timu ya MediBridgeIndia pekee isipokuwa utoe ruhusa tofauti ya kulishiriki na hospitali.",
     nameLabel: "Jina lako", namePlaceholder: "Majina kamili", emailLabel: "Anwani ya barua pepe",
     emailPlaceholder: "wewe@example.com", emailHelp: "Tutakutumia uthibitisho wa ombi lako kwenye anwani hii.",
     countryLabel: "Nchi", selectCountry: "Chagua nchi yako",
@@ -126,21 +126,21 @@ const landingTranslations = {
     phoneHelp: "Tutaongeza msimbo wa simu wa nchi yako kiotomatiki. Weka nambari iliyobaki.", treatmentLabel: "Eneo la matibabu",
     selectTreatment: "Chagua eneo la huduma", messageLabel: "Tunawezaje kusaidia?",
     messagePlaceholder: "Eleza kwa ufupi usaidizi wa uratibu unaohitaji. Usijumuishe maelezo binafsi ya matibabu.",
-    consentText: "Ninakubali MediBridge India itumie maelezo haya kujibu ombi langu kupitia barua pepe na WhatsApp, kama ilivyoelezwa kwenye",
+    consentText: "Ninakubali MediBridgeIndia itumie maelezo haya kujibu ombi langu kupitia barua pepe na WhatsApp, kama ilivyoelezwa kwenye",
     privacyNoticeLink: "Ilani ya Faragha",
     formLegal: "Fomu hii ni ya maombi ya uratibu yasiyo ya dharura pekee. Hii si ombi la utambuzi au pendekezo la matibabu.",
     submitEnquiry: "Tuma ombi", submitting: "Inatuma…", enquirySuccess: "Asante. Tumepokea ombi lako. Nambari ya kumbukumbu: ",
     enquiryError: "Ombi halikutumwa. Hakiki maelezo kisha ujaribu tena.",
     enquiryNotificationWarning: " Ombi lako limehifadhiwa, lakini arifa moja au zaidi za barua pepe au WhatsApp hazikutumwa. Tafadhali hifadhi nambari hii ya kumbukumbu.",
     enquiryOffline: "Huduma ya maombi haipatikani kwa sasa. Tafadhali jaribu tena baadaye.",
-    emergencyTitle: "Unahitaji msaada wa dharura wa matibabu?", emergencyCopy: "Wasiliana na huduma za dharura za eneo lako au nenda kwenye idara ya dharura iliyo karibu. MediBridge India si huduma ya dharura.",
+    emergencyTitle: "Unahitaji msaada wa dharura wa matibabu?", emergencyCopy: "Wasiliana na huduma za dharura za eneo lako au nenda kwenye idara ya dharura iliyo karibu. MediBridgeIndia si huduma ya dharura.",
     privacyEyebrow: "TAARIFA ZAKO", privacyTitle: "Ilani ya faragha",
-    privacyCopy: "Tunatumia jina lako, anwani ya barua pepe, nchi, nambari ya simu, eneo la matibabu ulilochagua, jiji unalopendelea na ujumbe kujibu ombi lako na kuratibu hatua ulizoomba pekee. Ombi lako huhifadhiwa kwenye programu ya MediBridge India na huonekana kwa wafanyakazi wa uratibu walioidhinishwa. Halitumwi hospitalini bila ruhusa yako tofauti na ya wazi. Usitume rekodi za matibabu au maelezo nyeti ya afya kupitia fomu hii. Unaweza kuomba timu yetu isahihishe au ifute ombi lako kwa kutuma ombi kupitia fomu hii. Ilani hii ya maonyesho si mbadala wa sera ya faragha iliyopitiwa kisheria katika eneo lako.",
+    privacyCopy: "Tunatumia jina lako, anwani ya barua pepe, nchi, nambari ya simu, eneo la matibabu ulilochagua, jiji unalopendelea na ujumbe kujibu ombi lako na kuratibu hatua ulizoomba pekee. Ombi lako huhifadhiwa kwenye programu ya MediBridgeIndia na huonekana kwa wafanyakazi wa uratibu walioidhinishwa. Halitumwi hospitalini bila ruhusa yako tofauti na ya wazi. Usitume rekodi za matibabu au maelezo nyeti ya afya kupitia fomu hii. Unaweza kuomba timu yetu isahihishe au ifute ombi lako kwa kutuma ombi kupitia fomu hii. Ilani hii ya maonyesho si mbadala wa sera ya faragha iliyopitiwa kisheria katika eneo lako.",
     termsEyebrow: "TAARIFA MUHIMU", termsTitle: "Masharti ya huduma",
-    termsCopy: "MediBridge India husaidia kuratibu mawasiliano na mipango ya safari. Hatupei ushauri, utambuzi au matibabu ya kitabibu, maamuzi ya visa, wala dhamana ya kulazwa hospitalini, gharama au matokeo. Tathmini ya kitabibu na makadirio hutolewa na hospitali. Unaamua ikiwa utaendelea na unapaswa kuthibitisha sifa za hospitali na masharti ya safari mwenyewe. Huduma hii si ya dharura.",
+    termsCopy: "MediBridgeIndia husaidia kuratibu mawasiliano na mipango ya safari. Hatupei ushauri, utambuzi au matibabu ya kitabibu, maamuzi ya visa, wala dhamana ya kulazwa hospitalini, gharama au matokeo. Tathmini ya kitabibu na makadirio hutolewa na hospitali. Unaamua ikiwa utaendelea na unapaswa kuthibitisha sifa za hospitali na masharti ya safari mwenyewe. Huduma hii si ya dharura.",
     faqEyebrow: "TAARIFA MUHIMU", faqTitle: "Maswali yanayoulizwa mara nyingi",
-    faqCopy: "Majibu kuhusu kutumia MediBridge India kupanga huduma nchini India.",
-    faqOneQuestion: "MediBridge India hufanya nini?",
+    faqCopy: "Majibu kuhusu kutumia MediBridgeIndia kupanga huduma nchini India.",
+    faqOneQuestion: "MediBridgeIndia hufanya nini?",
     faqOneAnswer: "Tunasaidia kuratibu maombi na mawasiliano na hospitali nchini India. Hatutambui magonjwa, kupendekeza matibabu au kutoa huduma ya kitabibu.",
     faqTwoQuestion: "Je, nitapata makadirio ya gharama kutoka hospitali?",
     faqTwoAnswer: "Ikiwa hospitali inaweza kutathmini ombi lako, inaweza kutoa makadirio yake. Hospitali huweka bei na kueleza kinachojumuishwa; gharama na upatikanaji havijahakikishwa.",
@@ -317,7 +317,7 @@ const fallbackTreatments = [
   ["treatment-mbi-spine", "Spine Surgery"], ["treatment-mbi-laparoscopic", "Laparoscopic Surgery"],
   ["treatment-mbi-hair-transplant", "Hair Transplant"], ["treatment-mbi-naturopathy", "Naturopathy"],
   ["treatment-mbi-podiatry", "Podiatry"], ["treatment-mbi-radiology", "Radiology"],
-  ["treatment-mbi-pathology", "Pathology"], ["treatment-mbi-stem-cell", "Stem Cell Therapy","US","KE","IQ","SO","OM","NG","BD","TM","CA","GB","UG","WhatsApp","MediBridge India","MediBridge India","care@medibridge-india.com","medibridge-india.com"]
+  ["treatment-mbi-pathology", "Pathology"], ["treatment-mbi-stem-cell", "Stem Cell Therapy","US","KE","IQ","SO","OM","NG","BD","TM","CA","GB","UG","WhatsApp","MediBridge India","MediBridgeIndia","care@medibridge-india.com","medibridge-india.com"]
 ].map(([id, category]) => ({ id, category }));
 const fallbackCountryCallingCodes = {
   GB: "+44", US: "+1", KE: "+254", UZ: "+998", TM: "+993", UG: "+256", NG: "+234", GH: "+233",
@@ -375,6 +375,7 @@ function translateLanding() {
 function renderPublicTreatments() {
   const select = landing$("#publicTreatmentSelect");
   if (!select) return;
+  const bottomSelect = landing$("#bottomTreatmentSelect");
   const previous = select.value;
   const translations = getLandingTranslations();
   const translatedCategory = { Cardiology: translations.heart, Oncology: translations.cancer, Orthopaedics: translations.orthopedic, IVF: translations.ivf, Nephrology: translations.kidney, Ophthalmology: translations.eye };
@@ -399,11 +400,13 @@ function renderPublicTreatments() {
   };
   const uniqueTreatments = [...new Map(treatmentOptions.map(item => [item.category, item])).values()];
   select.replaceChildren(new Option(translations.selectTreatment, ""));
+  if (bottomSelect) bottomSelect.replaceChildren(new Option(translations.selectTreatment, ""));
   const cards = landing$("#publicTreatmentCards");
   cards.replaceChildren();
   for (const treatment of uniqueTreatments) {
     const label = translatedCategory[treatment.category] || treatment.category;
     select.add(new Option(label, treatment.id));
+    if (bottomSelect) bottomSelect.add(new Option(label, treatment.id));
 
     const card = document.createElement("a");
     card.className = "treatment-card";
@@ -474,11 +477,14 @@ function renderCountryOptions() {
   const select = landing$("#publicEnquiryForm [name='country']");
   const quickSelect = landing$("#publicCountryQuickSelect");
   if (!select || !supportedCountries.length) return;
+  const bottomSelect = landing$("#bottomCountrySelect");
   const previous = select.value;
+  const bottomPrevious = bottomSelect?.value || "";
   const quickPrevious = quickSelect?.value || "";
   const translations = getLandingTranslations();
   const placeholder = new Option(translations.selectCountry, "");
   select.replaceChildren(placeholder);
+  if (bottomSelect) bottomSelect.replaceChildren(new Option(translations.selectCountry, ""));
   if (quickSelect) {
     quickSelect.replaceChildren(new Option(translations.selectCountry, ""));
   }
@@ -492,9 +498,11 @@ function renderCountryOptions() {
       try { localizedName = displayNames.of(country.code) || country.name; } catch (_) {}
     }
     select.add(new Option(localizedName, country.code));
+    if (bottomSelect) bottomSelect.add(new Option(localizedName, country.code));
     if (quickSelect) quickSelect.add(new Option(localizedName, country.code));
   }
   if (supportedCountries.some(country => country.code === previous)) select.value = previous;
+  if (bottomSelect && supportedCountries.some(country => country.code === bottomPrevious)) bottomSelect.value = bottomPrevious;
   if (quickSelect && supportedCountries.some(country => country.code === quickPrevious)) quickSelect.value = quickPrevious;
 }
 
@@ -602,7 +610,7 @@ async function loadPartnerHospitals() {
   } catch {
     const error = document.createElement("p");
     error.className = "partner-empty";
-    error.textContent = getLandingTranslations().hospitalsLoading;
+    error.textContent = getLandingTranslations().hospitalsError;
     container.replaceChildren(error);
   }
 }
@@ -617,7 +625,7 @@ function renderPartnerHospitals() {
     container.append(empty);
     return;
   }
-  const query = (landing$("#hospitalSearch")?.value || "").trim().toLocaleLowerCase();
+  const query = landing$("#hospitalSearch").value.trim().toLocaleLowerCase();
   const hospitals = verifiedPartnerHospitals.filter(hospital =>
     `${hospital.name} ${hospital.city} ${hospital.country}`.toLocaleLowerCase().includes(query)
   );
@@ -642,7 +650,7 @@ function renderPartnerHospitals() {
   }
 }
 
-landing$("#hospitalSearch")?.addEventListener("input", renderPartnerHospitals);
+landing$("#hospitalSearch").addEventListener("input", renderPartnerHospitals);
 function openEnquiryDialog() {
   const dialog = landing$("#enquiryFormSection");
   if (!dialog.open) dialog.showModal();
@@ -707,7 +715,7 @@ landing$("#publicCountryQuickSelect").addEventListener("change", event => {
   status.hidden = false;
   openEnquiryDialog();
 });
-{ const yearEl = landing$("#copyrightYear"); if (yearEl) yearEl.textContent = String(new Date().getFullYear()); }
+landing$("#copyrightYear").textContent = String(new Date().getFullYear());
 window.addEventListener("scroll", updateScrollProgress, { passive: true });
 window.addEventListener("resize", updateScrollProgress);
 updateScrollProgress();
@@ -721,7 +729,7 @@ async function translateWholePage(lang) {
     acceptNode: n => {
       const t = n.nodeValue.trim();
       if (!t || t.length < 2 || !/[A-Za-z]/.test(t)) return NodeFilter.FILTER_REJECT;
-      if (["Heart","Cancer","Orthopedic","IVF","Kidney","Eye","Neurology","Gastroenterology","Urology","Pulmonology","Dental","Dermatology","ENT","Transplant","General Surgery","Pediatrics","Hepatology","Bariatric Surgery","General Physician","Ayurveda","Homeopathy","Physiotherapy","Diabetology","Psychiatry","Cosmetic Surgery","Plastic Surgery","Hair / Trichology","Neurosurgery","Endocrinology","Infertility / Fertility","Lasik Eye Surgery","Speech Therapy","Psychology","Diet & Nutrition","Gynaecology","Rheumatology","Hematology","Vascular Surgery","Piles / Proctology","Sexology","Unani","Neonatology","Acupuncture","Andrology","Audiology / Hearing","Chiropractic","Spine Surgery","Laparoscopic Surgery","Hair Transplant","Naturopathy","Podiatry","Radiology","Pathology","Stem Cell Therapy","US","KE","IQ","SO","OM","NG","BD","TM","CA","GB","UG","WhatsApp","MediBridge India","MediBridge India","care@medibridge-india.com","medibridge-india.com"].includes(t)) return NodeFilter.FILTER_REJECT;
+      if (["Heart","Cancer","Orthopedic","IVF","Kidney","Eye","Neurology","Gastroenterology","Urology","Pulmonology","Dental","Dermatology","ENT","Transplant","General Surgery","Pediatrics","Hepatology","Bariatric Surgery","General Physician","Ayurveda","Homeopathy","Physiotherapy","Diabetology","Psychiatry","Cosmetic Surgery","Plastic Surgery","Hair / Trichology","Neurosurgery","Endocrinology","Infertility / Fertility","Lasik Eye Surgery","Speech Therapy","Psychology","Diet & Nutrition","Gynaecology","Rheumatology","Hematology","Vascular Surgery","Piles / Proctology","Sexology","Unani","Neonatology","Acupuncture","Andrology","Audiology / Hearing","Chiropractic","Spine Surgery","Laparoscopic Surgery","Hair Transplant","Naturopathy","Podiatry","Radiology","Pathology","Stem Cell Therapy","US","KE","IQ","SO","OM","NG","BD","TM","CA","GB","UG","WhatsApp","MediBridge India","MediBridgeIndia","care@medibridge-india.com","medibridge-india.com"].includes(t)) return NodeFilter.FILTER_REJECT;
       const p = n.parentElement;
       if (!p || ["SCRIPT","STYLE","SELECT","OPTION"].includes(p.tagName)) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
@@ -826,8 +834,6 @@ const enquiryFormStartedAt = Date.now();
 
 async function submitPublicEnquiry(event, form, status) {
   event.preventDefault();
-  const invalid = [...form.querySelectorAll("[required]")].find(el => !el.checkValidity());
-  if (invalid) { const fs = invalid.closest(".enquiry-step"); if (fs && window.mbShowEnquiryStep) window.mbShowEnquiryStep(Number(fs.dataset.step)); invalid.reportValidity(); return; }
   const submit = form.querySelector(".form-submit");
   status.hidden = true;
   status.classList.remove("error", "email-warning");
@@ -842,14 +848,11 @@ async function submitPublicEnquiry(event, form, status) {
       email: formData.get("email"),
       treatmentId: formData.get("treatmentId"),
       preferredCity: formData.get("preferredCity"),
-      message: `${formData.get("message")}\n[Consultation: ${formData.get("consultationMethod") || "Not specified"}] [Travel timeline: ${formData.get("travelTimeline") || "Not specified"}] [Hospital sharing consent: ${formData.get("consentToShareWithHospital") === "on" ? "Yes" : "No"}]`,
+      message: formData.get("message"),
       consentToProcess: formData.get("consentToProcess") === "on",
       website: formData.get("website") || "",
       formStartedAt: enquiryFormStartedAt,
-      consultationMethod: formData.get("consultationMethod"),
-      travelTimeline: formData.get("travelTimeline"),
-      consentToShareWithHospital: formData.get("consentToShareWithHospital") === "on",
-      clientRequestId: window.mbEnquiryRequestId || (window.mbEnquiryRequestId = crypto.randomUUID()),
+      clientRequestId: crypto.randomUUID(),
     };
     const response = await fetch("/api/v1/public-enquiries", {
       method: "POST",
@@ -865,7 +868,7 @@ async function submitPublicEnquiry(event, form, status) {
         ? getLandingTranslations().enquiryNotificationWarning : "");
     status.hidden = false;
     status.classList.toggle("email-warning", result.emailNotificationsSent === false);
-    form.reset(); window.mbEnquiryRequestId = null; if (window.mbShowEnquiryStep) window.mbShowEnquiryStep(1);
+    form.reset();
     const formCountry = form.elements.country;
     if (formCountry) formCountry.value = "";
     landing$("#destinationNotice").hidden = true;
@@ -887,9 +890,11 @@ async function submitPublicEnquiry(event, form, status) {
 
 landing$("#publicEnquiryForm").addEventListener("submit", event =>
   submitPublicEnquiry(event, event.currentTarget, landing$("#publicEnquiryStatus")));
+landing$("#bottomEnquiryForm").addEventListener("submit", event =>
+  submitPublicEnquiry(event, event.currentTarget, landing$("#bottomEnquiryStatus")));
 
-// Privacy only: show first 500 characters, More... expands. Service terms always show complete text.
-document.querySelectorAll("#privacy p").forEach(p => {
+// Collapsible long legal text: show first 500 characters, More... expands
+document.querySelectorAll(".legal-section p").forEach(p => {
   const full = p.textContent.trim();
   if (full.length <= 500) return;
   const short = full.slice(0, full.lastIndexOf(" ", 500)) + "... ";
@@ -902,40 +907,3 @@ document.querySelectorAll("#privacy p").forEach(p => {
     else { p.textContent = short; btn.textContent = "More..."; p.append(btn); }
   });
 });
-
-
-// UX audit 28 Dec: language/country filters, calling-code badge, enquiry summary
-(() => {
-  const lf=document.querySelector('#languageFilter'), lt=document.querySelector('#languageToggle');
-  if(lf&&lt){const all=[...lt.querySelectorAll('option')].map(o=>({v:o.value,t:o.textContent}));lf.addEventListener('input',()=>{const q=lf.value.trim().toLowerCase();const cur=lt.value;lt.replaceChildren(...all.filter(o=>!q||o.t.toLowerCase().includes(q)||o.v.includes(q)).map(o=>new Option(o.t,o.v)));lt.value=[...lt.options].some(o=>o.value===cur)?cur:(lt.options[0]?.value||'en');});}
-  const cf=document.querySelector('#countryGuideFilter');
-  if(cf)cf.addEventListener('input',()=>{const q=cf.value.trim().toLowerCase();document.querySelectorAll('.country-card-wrap').forEach(c=>{c.hidden=!!q&&!`${c.dataset.countryName||''} ${c.dataset.region||''}`.toLowerCase().includes(q);});});
-  document.querySelectorAll('.public-enquiry-form').forEach(form=>{
-    const update=()=>{const country=form.elements.country,phone=form.elements.phone,badge=form.querySelector('.calling-code-badge');const found=(typeof supportedCountries!=='undefined'?supportedCountries:[]).find(x=>x.code===country?.value);if(badge){badge.hidden=!found?.callingCode;badge.textContent=found?.callingCode||'';}
-      const t=form.querySelector('[data-summary-treatment]'),c=form.querySelector('[data-summary-city]'),cm=form.querySelector('[data-summary-consultation]'),tl=form.querySelector('[data-summary-timeline]');if(t)t.textContent=form.elements.treatmentId?.selectedOptions[0]?.textContent||'Select treatment';if(c)c.textContent=form.elements.preferredCity?.selectedOptions[0]?.textContent||'Select city';if(cm)cm.textContent=form.elements.consultationMethod?.value||'Select consultation method';if(tl)tl.textContent=form.elements.travelTimeline?.value||'Select travel timeline';};
-    form.addEventListener('change',update);form.addEventListener('input',update);setTimeout(update,1200);
-  });
-})();
-
-// Premium Phase 1: single 4-step enquiry controller
-(() => {
-  const form = document.querySelector('#publicEnquiryForm'); if (!form) return;
-  const steps = [...form.querySelectorAll('.enquiry-step')];
-  const dots = [...form.querySelectorAll('.enquiry-steps-progress li')];
-  const back = form.querySelector('#enquiryBack'), next = form.querySelector('#enquiryNext');
-  const submit = form.querySelector('.form-submit'); let cur = 1;
-  function show(n){ cur = Math.min(4, Math.max(1, n));
-    steps.forEach(s => s.hidden = Number(s.dataset.step) !== cur);
-    dots.forEach((d,i) => d.classList.toggle('is-active', i === cur-1));
-    back.hidden = cur === 1; next.hidden = cur === 4; submit.hidden = cur !== 4;
-    const first = steps[cur-1].querySelector('input,select,textarea'); if (first) first.focus({preventScroll:true});
-  }
-  window.mbShowEnquiryStep = show;
-  next.addEventListener('click', () => {
-    const invalid = [...steps[cur-1].querySelectorAll('[required]')].find(el => !el.checkValidity());
-    if (invalid) { invalid.reportValidity(); return; }
-    form.dispatchEvent(new Event('change', {bubbles:true})); show(cur+1);
-  });
-  back.addEventListener('click', () => show(cur-1));
-  show(1);
-})();
