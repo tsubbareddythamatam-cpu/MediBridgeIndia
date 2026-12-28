@@ -909,3 +909,17 @@ document.querySelectorAll("#privacy p").forEach(p => {
     else { p.textContent = short; btn.textContent = "More..."; p.append(btn); }
   });
 });
+
+
+// UX audit 28 Dec: language/country filters, calling-code badge, enquiry summary
+(() => {
+  const lf=document.querySelector('#languageFilter'), lt=document.querySelector('#languageToggle');
+  if(lf&&lt){const all=[...lt.querySelectorAll('option')].map(o=>({v:o.value,t:o.textContent}));lf.addEventListener('input',()=>{const q=lf.value.trim().toLowerCase();const cur=lt.value;lt.replaceChildren(...all.filter(o=>!q||o.t.toLowerCase().includes(q)||o.v.includes(q)).map(o=>new Option(o.t,o.v)));lt.value=[...lt.options].some(o=>o.value===cur)?cur:(lt.options[0]?.value||'en');});}
+  const cf=document.querySelector('#countryGuideFilter');
+  if(cf)cf.addEventListener('input',()=>{const q=cf.value.trim().toLowerCase();document.querySelectorAll('.country-card-wrap').forEach(c=>{c.hidden=!!q&&!`${c.dataset.countryName||''} ${c.dataset.region||''}`.toLowerCase().includes(q);});});
+  document.querySelectorAll('.public-enquiry-form').forEach(form=>{
+    const update=()=>{const country=form.elements.country,phone=form.elements.phone,badge=form.querySelector('.calling-code-badge');const found=(typeof supportedCountries!=='undefined'?supportedCountries:[]).find(x=>x.code===country?.value);if(badge){badge.hidden=!found?.callingCode;badge.textContent=found?.callingCode||'';}
+      const t=form.querySelector('[data-summary-treatment]'),c=form.querySelector('[data-summary-city]');if(t)t.textContent=form.elements.treatmentId?.selectedOptions[0]?.textContent||'Select treatment';if(c)c.textContent=form.elements.preferredCity?.selectedOptions[0]?.textContent||'Select city';};
+    form.addEventListener('change',update);form.addEventListener('input',update);setTimeout(update,1200);
+  });
+})();
