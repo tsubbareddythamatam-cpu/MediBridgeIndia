@@ -894,7 +894,7 @@ landing$("#bottomEnquiryForm").addEventListener("submit", event =>
   submitPublicEnquiry(event, event.currentTarget, landing$("#bottomEnquiryStatus")));
 
 // Collapsible long legal text: show first 500 characters, More... expands
-document.querySelectorAll(".legal-section p").forEach(p => {
+document.querySelectorAll("#privacy p, #terms p").forEach(p => {
   const full = p.textContent.trim();
   if (full.length <= 500) return;
   const short = full.slice(0, full.lastIndexOf(" ", 500)) + "... ";
