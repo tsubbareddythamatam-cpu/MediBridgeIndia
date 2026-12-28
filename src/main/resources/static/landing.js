@@ -721,7 +721,7 @@ window.addEventListener("resize", updateScrollProgress);
 updateScrollProgress();
 async function translateWholePage(lang) {
   if (!lang || lang === "en") return;
-  const cacheKey = "mb-tr8-" + lang;
+  const cacheKey = "mb-tr9-" + lang;
   let cache = {};
   try { cache = JSON.parse(localStorage.getItem(cacheKey) || "{}"); } catch (_) {}
   const nodes = [];
@@ -900,7 +900,7 @@ document.querySelectorAll(".legal-section p").forEach(p => {
   const short = full.slice(0, full.lastIndexOf(" ", 500)) + "... ";
   const btn = document.createElement("button");
   btn.type = "button"; btn.textContent = "More...";
-  btn.style.cssText = "background:none;border:none;color:#007a87;font-weight:700;cursor:pointer;padding:0";
+  btn.style.cssText = "background:none;border:none;color:#007a87;font-weight:700;cursor:pointer;padding:0;margin-top:0px";
   p.textContent = short; p.append(btn);
   btn.addEventListener("click", () => {
     if (btn.textContent === "More...") { p.textContent = full + " "; btn.textContent = "Less"; p.append(btn); }
