@@ -842,11 +842,14 @@ async function submitPublicEnquiry(event, form, status) {
       email: formData.get("email"),
       treatmentId: formData.get("treatmentId"),
       preferredCity: formData.get("preferredCity"),
-      message: formData.get("message"),
+      message: `${formData.get("message")}\n[Consultation: ${formData.get("consultationMethod") || "Not specified"}] [Travel timeline: ${formData.get("travelTimeline") || "Not specified"}] [Hospital sharing consent: ${formData.get("consentToShareWithHospital") === "on" ? "Yes" : "No"}]`,
       consentToProcess: formData.get("consentToProcess") === "on",
       website: formData.get("website") || "",
       formStartedAt: enquiryFormStartedAt,
-      clientRequestId: crypto.randomUUID(),
+      consultationMethod: formData.get("consultationMethod"),
+      travelTimeline: formData.get("travelTimeline"),
+      consentToShareWithHospital: formData.get("consentToShareWithHospital") === "on",
+      clientRequestId: window.mbEnquiryRequestId || (window.mbEnquiryRequestId = crypto.randomUUID()),
     };
     const response = await fetch("/api/v1/public-enquiries", {
       method: "POST",
@@ -862,7 +865,7 @@ async function submitPublicEnquiry(event, form, status) {
         ? getLandingTranslations().enquiryNotificationWarning : "");
     status.hidden = false;
     status.classList.toggle("email-warning", result.emailNotificationsSent === false);
-    form.reset(); if (window.mbShowEnquiryStep) window.mbShowEnquiryStep(1);
+    form.reset(); window.mbEnquiryRequestId = null; if (window.mbShowEnquiryStep) window.mbShowEnquiryStep(1);
     const formCountry = form.elements.country;
     if (formCountry) formCountry.value = "";
     landing$("#destinationNotice").hidden = true;
@@ -909,7 +912,7 @@ document.querySelectorAll("#privacy p").forEach(p => {
   if(cf)cf.addEventListener('input',()=>{const q=cf.value.trim().toLowerCase();document.querySelectorAll('.country-card-wrap').forEach(c=>{c.hidden=!!q&&!`${c.dataset.countryName||''} ${c.dataset.region||''}`.toLowerCase().includes(q);});});
   document.querySelectorAll('.public-enquiry-form').forEach(form=>{
     const update=()=>{const country=form.elements.country,phone=form.elements.phone,badge=form.querySelector('.calling-code-badge');const found=(typeof supportedCountries!=='undefined'?supportedCountries:[]).find(x=>x.code===country?.value);if(badge){badge.hidden=!found?.callingCode;badge.textContent=found?.callingCode||'';}
-      const t=form.querySelector('[data-summary-treatment]'),c=form.querySelector('[data-summary-city]');if(t)t.textContent=form.elements.treatmentId?.selectedOptions[0]?.textContent||'Select treatment';if(c)c.textContent=form.elements.preferredCity?.selectedOptions[0]?.textContent||'Select city';};
+      const t=form.querySelector('[data-summary-treatment]'),c=form.querySelector('[data-summary-city]'),cm=form.querySelector('[data-summary-consultation]'),tl=form.querySelector('[data-summary-timeline]');if(t)t.textContent=form.elements.treatmentId?.selectedOptions[0]?.textContent||'Select treatment';if(c)c.textContent=form.elements.preferredCity?.selectedOptions[0]?.textContent||'Select city';if(cm)cm.textContent=form.elements.consultationMethod?.value||'Select consultation method';if(tl)tl.textContent=form.elements.travelTimeline?.value||'Select travel timeline';};
     form.addEventListener('change',update);form.addEventListener('input',update);setTimeout(update,1200);
   });
 })();
