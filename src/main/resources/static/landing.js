@@ -610,7 +610,7 @@ async function loadPartnerHospitals() {
   } catch {
     const error = document.createElement("p");
     error.className = "partner-empty";
-    error.textContent = getLandingTranslations().hospitalsError;
+    error.textContent = getLandingTranslations().hospitalsLoading;
     container.replaceChildren(error);
   }
 }
@@ -625,7 +625,7 @@ function renderPartnerHospitals() {
     container.append(empty);
     return;
   }
-  const query = landing$("#hospitalSearch").value.trim().toLocaleLowerCase();
+  const query = (landing$("#hospitalSearch")?.value || "").trim().toLocaleLowerCase();
   const hospitals = verifiedPartnerHospitals.filter(hospital =>
     `${hospital.name} ${hospital.city} ${hospital.country}`.toLocaleLowerCase().includes(query)
   );
@@ -650,7 +650,7 @@ function renderPartnerHospitals() {
   }
 }
 
-landing$("#hospitalSearch").addEventListener("input", renderPartnerHospitals);
+landing$("#hospitalSearch")?.addEventListener("input", renderPartnerHospitals);
 function openEnquiryDialog() {
   const dialog = landing$("#enquiryFormSection");
   if (!dialog.open) dialog.showModal();
@@ -717,7 +717,7 @@ landing$("#publicCountryQuickSelect").addEventListener("change", event => {
   status.hidden = false;
   openEnquiryDialog();
 });
-landing$("#copyrightYear").textContent = String(new Date().getFullYear());
+{ const yearEl = landing$("#copyrightYear"); if (yearEl) yearEl.textContent = String(new Date().getFullYear()); }
 window.addEventListener("scroll", updateScrollProgress, { passive: true });
 window.addEventListener("resize", updateScrollProgress);
 updateScrollProgress();
