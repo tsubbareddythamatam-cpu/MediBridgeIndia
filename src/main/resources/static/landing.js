@@ -672,6 +672,8 @@ document.addEventListener("click", event => {
   if (treatmentId) {
     const select = landing$("#publicTreatmentSelect");
     select.value = treatmentId;
+    const bottomSelect = landing$("#bottomTreatmentSelect");
+    if (bottomSelect) bottomSelect.value = treatmentId;
     landing$("#publicTreatmentCards").querySelectorAll(".treatment-card").forEach(card => {
       const selected = card === enquiryLink;
       card.classList.toggle("is-selected", selected);
