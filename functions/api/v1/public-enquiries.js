@@ -70,22 +70,6 @@ function validate(input) {
   return { data, errors };
 }
 
-function formatSubmittedIst(isoUtc) {
-  // Display-only conversion for enquiry mails. The stored created_at stays
-  // UTC ISO in D1 (rate limits compare against UTC), only the mail shows IST.
-  const formatted = new Intl.DateTimeFormat("en-IN", {
-    timeZone: "Asia/Kolkata",
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: true,
-  }).format(new Date(isoUtc)).replace(/\b(am|pm)\b/i, (s) => s.toUpperCase());
-  return `${formatted} IST`;
-}
-
 function makeReference() {
   const alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
   const bytes = new Uint8Array(6);
@@ -317,7 +301,7 @@ export async function onRequestPost(context) {
       ["Treatment area", data.treatmentId],
       ["Preferred city", data.preferredCity],
       ["Message", data.message],
-      ["Submitted (IST)", formatSubmittedIst(createdAt)],
+      ["Submitted (UTC)", createdAt],
     ];
     const teamText = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
     const teamHtml = `<h2>New MediBridge India enquiry ${escapeHtml(referenceNumber)}</h2>`
