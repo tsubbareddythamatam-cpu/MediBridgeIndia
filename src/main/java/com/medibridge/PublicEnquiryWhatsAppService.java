@@ -1,4 +1,3 @@
-/*
 package com.medibridge;
 
 import com.google.i18n.phonenumbers.NumberParseException;
@@ -117,5 +116,3 @@ public class PublicEnquiryWhatsAppService {
         }
     }
 }
-
-*/

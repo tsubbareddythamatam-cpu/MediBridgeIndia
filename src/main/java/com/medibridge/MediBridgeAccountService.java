@@ -150,14 +150,17 @@ public class MediBridgeAccountService {
     public Account provisionStaff(Map<String, Object> body) {
         String email = normalizeEmail(required(body, "email", 254));
         String role = required(body, "role", 20).toUpperCase();
-        if (!List.of("ADMIN", "HOSPITAL", "COORDINATOR").contains(role)) {
-            throw new ApiException(400, "VALIDATION_ERROR", "Staff role must be ADMIN, HOSPITAL, or COORDINATOR.");
+        if (!List.of("ADMIN", "HOSPITAL", "COORDINATOR", "CONTENT_MANAGER").contains(role)) {
+            throw new ApiException(400, "VALIDATION_ERROR",
+                    "Staff role must be ADMIN, HOSPITAL, COORDINATOR, or CONTENT_MANAGER.");
         }
         String hospitalId = null;
         if ("HOSPITAL".equals(role)) {
             hospitalId = required(body, "hospitalId", 50);
-            if (jdbc.queryForList("SELECT id FROM hospitals WHERE id=?", hospitalId).isEmpty()) {
-                throw new ApiException(400, "VALIDATION_ERROR", "Select an existing hospital.");
+            if (jdbc.queryForList("""
+                    SELECT id FROM hospitals WHERE id=? AND verification_status='VERIFIED' AND partnership_status='ACTIVE'
+                    """, hospitalId).isEmpty()) {
+                throw new ApiException(400, "VALIDATION_ERROR", "Select an active verified hospital.");
             }
         }
         Account existing = findByEmail(email);

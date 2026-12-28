@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#123B65">
+  <title>Patient portal | MediBridge India</title>
+  <link rel="stylesheet" href="/portal.css">
+  <script src="/portal.js?v=20261228b" defer></script>
+</head>
+<body>
+  <header class="portal-header">
+    <a href="/" class="portal-brand">MediBridge India <span>Patient portal</span></a>
+    <a href="/" class="portal-home">Public website</a>
+  </header>
+  <main class="portal-shell">
+    <section id="authView" class="panel">
+      <p class="eyebrow">SECURE PATIENT ACCESS</p>
+      <h1>Your care coordination</h1>
+      <p>Sign in or create a patient account to review your enquiries and coordination updates. This portal is not for emergencies.</p>
+      <div id="authNotice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div class="auth-grid">
+        <form id="loginForm" class="form-card">
+          <h2>Sign in</h2>
+          <label>Email <input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+          <label>Password <input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label>
+          <button class="primary" type="submit">Sign in</button>
+          <a href="/oauth2/authorization/google">Continue with Google</a>
+        </form>
+        <form id="registerRequestForm" class="form-card">
+          <h2>Create a patient account</h2>
+          <label>Email <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+          <button class="primary" type="submit">Email me a verification code</button>
+          <small>We’ll only create the account after you verify your email.</small>
+        </form>
+        <form id="registerVerifyForm" class="form-card" hidden>
+          <h2>Verify your email</h2>
+          <label>Email <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+          <label>Verification code <input name="code" inputmode="numeric" autocomplete="one-time-code" required maxlength="8"></label>
+          <label>Create password <input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label>
+          <button class="primary" type="submit">Verify and create account</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="workspaceView" hidden>
+      <div class="welcome panel">
+        <div><p class="eyebrow">PATIENT WORKSPACE</p><h1>Your enquiries</h1><p id="accountLabel"></p></div>
+        <button id="logoutButton" class="quiet" type="button">Sign out</button>
+      </div>
+      <div id="workspaceNotice" class="notice" role="status" aria-live="polite" hidden></div>
+      <section class="panel">
+        <h2>Start an enquiry</h2>
+        <p>Share coordination details only. Do not upload or enter medical records here.</p>
+        <form id="newEnquiryForm" class="form-grid">
+          <label>Your name <input name="patientName" required maxlength="120" autocomplete="name"></label>
+          <label>Country <select name="country" required><option value="">Select country</option></select></label>
+          <label>Language <input name="language" required maxlength="80" value="English"></label>
+          <label>Treatment area <select name="treatmentId" required><option value="">Select treatment</option></select></label>
+          <label>Preferred city <input name="preferredCity" maxlength="100" placeholder="Hyderabad or flexible"></label>
+          <label class="wide">How can we help? <textarea name="message" required maxlength="2000" rows="3"></textarea></label>
+          <label class="check wide"><input name="consentToProcess" type="checkbox" required> I agree that MediBridge India may process this enquiry to respond and coordinate next steps. Hospital sharing requires separate, hospital-specific consent.</label>
+          <button class="primary wide" type="submit">Submit enquiry</button>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Request home healthcare</h2>
+        <p>Submit a coordination request. This is not a confirmed booking; service availability is verified by the team.</p>
+        <form id="healthcareRequestForm" class="form-grid">
+          <label>Service <select name="serviceType" required>
+            <option value="">Select a service</option>
+            <option value="NURSE">Nurse booking</option>
+            <option value="DOCTOR_HOME_VISIT">Doctor home visit</option>
+            <option value="PHYSIOTHERAPY">Physiotherapy</option>
+            <option value="SAMPLE_COLLECTION">Home sample collection</option>
+            <option value="ELDERLY_CARE">Elderly care</option>
+            <option value="POST_SURGERY_FOLLOW_UP">Post-surgery follow-up</option>
+          </select></label>
+          <label>City <input name="city" required maxlength="100" autocomplete="address-level2"></label>
+          <label>Preferred date <input name="preferredDate" type="date"></label>
+          <label class="wide">Additional coordination details <textarea name="message" maxlength="1000" rows="3"></textarea></label>
+          <label class="check wide"><input name="consentToProcess" type="checkbox" required> I agree that MediBridge India may process this request to check availability and coordinate a response.</label>
+          <button class="primary wide" type="submit">Request availability</button>
+        </form>
+      </section>
+      <section class="panel"><h2>Home healthcare requests</h2><div id="healthcareRequests" class="case-list" aria-live="polite"></div></section>
+      <section id="enquiries" class="case-list" aria-live="polite"></section>
+      <section class="panel">
+        <h2>Privacy and account deletion</h2>
+        <p>You may request account and patient-data deletion. An administrator reviews the request; approval permanently deletes your account, enquiries, documents, public enquiries, and home healthcare requests.</p>
+        <button id="deletionRequestButton" class="quiet" type="button">Request account and data deletion</button>
+      </section>
+    </section>
+  </main>
+  <footer class="portal-footer">MediBridge India coordinates communication only; hospitals make clinical decisions. <a href="/privacy">Privacy notice</a>.</footer>
+</body>
+</html>

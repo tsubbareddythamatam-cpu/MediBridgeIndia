@@ -842,7 +842,7 @@ async function submitPublicEnquiry(event, form, status) {
       email: formData.get("email"),
       treatmentId: formData.get("treatmentId"),
       preferredCity: formData.get("preferredCity"),
-      message: `${formData.get("message")}\n[Consultation: ${formData.get("consultationMethod") || "Not specified"}] [Travel timeline: ${formData.get("travelTimeline") || "Not specified"}] [Hospital sharing consent: ${formData.get("consentToShareWithHospital") === "on" ? "Yes" : "No"}]`,
+      message: formData.get("message"),
       consentToProcess: formData.get("consentToProcess") === "on",
       website: formData.get("website") || "",
       formStartedAt: enquiryFormStartedAt,
@@ -926,7 +926,11 @@ document.querySelectorAll("#privacy p").forEach(p => {
   const submit = form.querySelector('.form-submit'); let cur = 1;
   function show(n){ cur = Math.min(4, Math.max(1, n));
     steps.forEach(s => s.hidden = Number(s.dataset.step) !== cur);
-    dots.forEach((d,i) => d.classList.toggle('is-active', i === cur-1));
+    dots.forEach((d,i) => {
+      d.classList.toggle('is-active', i === cur-1);
+      if (i === cur-1) d.setAttribute('aria-current', 'step');
+      else d.removeAttribute('aria-current');
+    });
     back.hidden = cur === 1; next.hidden = cur === 4; submit.hidden = cur !== 4;
     const first = steps[cur-1].querySelector('input,select,textarea'); if (first) first.focus({preventScroll:true});
   }

@@ -23,7 +23,9 @@ import org.springframework.mail.javamail.JavaMailSender;
 class PublicEnquiryEmailServiceTest {
     private static final PublicEnquiryRequest REQUEST = new PublicEnquiryRequest(
             "Example Patient", "patient@example.test", "KE", "+254 700 000 000",
-            "treatment-mbi-heart", "Hyderabad", "Please contact me.", true);
+            "treatment-mbi-heart", "Hyderabad", "Please contact me.", true,
+            "123e4567-e89b-42d3-a456-426614174000", "WHATSAPP", "WITHIN_1_MONTH",
+            false, "", System.currentTimeMillis() - 3000);
 
     @Test
     void sendsTeamNotificationAndSubmitterConfirmation() throws Exception {
@@ -37,7 +39,9 @@ class PublicEnquiryEmailServiceTest {
         List<SimpleMailMessage> sent = messages.getAllValues();
         assertThat(sent.get(0).getTo()).containsExactly("team@example.test");
         assertThat(sent.get(0).getReplyTo()).isEqualTo("patient@example.test");
-        assertThat(sent.get(0).getText()).contains("patient@example.test", "MB-2026-ABC123", "Heart care");
+        assertThat(sent.get(0).getText()).contains(
+                "patient@example.test", "MB-2026-ABC123", "Heart care",
+                "Consultation method: WHATSAPP", "Expected travel timeline: WITHIN_1_MONTH");
         var confirmation = org.mockito.ArgumentCaptor.forClass(MimeMessage.class);
         verify(mailSender).send(confirmation.capture());
         assertThat(confirmation.getValue().getAllRecipients()[0].toString()).isEqualTo("patient@example.test");

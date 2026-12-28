@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Staff workspace | MediBridge India</title>
+  <link rel="stylesheet" href="/portal.css">
+  <script src="/staff.js?v=20261228b" defer></script>
+</head>
+<body>
+  <header class="portal-header">
+    <a href="/" class="portal-brand">MediBridge India <span>Staff workspace</span></a>
+    <div><span id="staffAccount"></span> <button id="staffLogout" class="quiet" type="button">Sign out</button></div>
+  </header>
+  <main class="portal-shell">
+    <section class="panel"><p class="eyebrow">AUTHORIZED WORKSPACE</p><h1>Coordination dashboard</h1>
+      <div id="staffNotice" class="notice" role="status" aria-live="polite" hidden></div>
+      <p id="staffAccessDenied" hidden>This workspace is limited to authorized administrators, coordinators, and assigned hospital staff.</p>
+      <div class="auth-grid">
+        <article class="form-card"><h2>Active cases</h2><strong id="activeCount">—</strong></article>
+        <article class="form-card"><h2>Hospital records</h2><strong id="hospitalCount">—</strong></article>
+      </div>
+      <section id="referralReport" class="case-block" hidden>
+        <h2>Referral status summary</h2><div id="referralSummary" class="auth-grid"></div>
+      </section>
+    </section>
+    <section id="staffCases" class="case-list" aria-live="polite"></section>
+    <section id="auditSection" class="panel" hidden>
+      <h2>Audit log</h2><div id="auditEvents" class="case-list"></div>
+    </section>
+    <section id="publicLeadSection" class="panel" hidden>
+      <h2>Public enquiries</h2><div id="publicLeads" class="case-list"></div>
+    </section>
+    <section id="healthcareManagement" class="panel" hidden>
+      <h2>Home healthcare requests</h2>
+      <div id="healthcareManagementList" class="case-list" aria-live="polite"></div>
+    </section>
+    <section id="providerManagement" class="panel" hidden>
+      <h2>Home healthcare providers</h2>
+      <form id="providerForm" class="form-grid">
+        <label>Provider name <input name="name" required maxlength="180"></label>
+        <label>Service <select name="serviceType" required>
+          <option value="NURSE">Nurse</option><option value="DOCTOR_HOME_VISIT">Doctor home visit</option>
+          <option value="PHYSIOTHERAPY">Physiotherapy</option><option value="SAMPLE_COLLECTION">Sample collection</option>
+          <option value="ELDERLY_CARE">Elderly care</option><option value="POST_SURGERY_FOLLOW_UP">Post-surgery follow-up</option>
+        </select></label>
+        <label>City <input name="city" required maxlength="100"></label>
+        <label>Contact email <input name="contactEmail" type="email" required maxlength="254"></label>
+        <button class="primary wide" type="submit">Add provider for verification</button>
+      </form>
+      <div id="providers" class="case-list"></div>
+    </section>
+    <section id="hospitalManagement" class="panel" hidden>
+      <h2>Hospital directory management</h2>
+      <form id="hospitalCreateForm" class="form-grid">
+        <label>Name <input name="name" required maxlength="180"></label>
+        <label>City <input name="city" required maxlength="100"></label>
+        <label>Country <input name="country" required maxlength="80"></label>
+        <label>Address <input name="address" maxlength="500"></label>
+        <label class="wide">Specialties, comma separated <input name="specialties" required maxlength="3000"></label>
+        <label class="wide">Facilities, comma separated <input name="facilities" maxlength="4000"></label>
+        <label class="wide">Accreditations, comma separated <input name="accreditations" maxlength="3600"></label>
+        <button class="primary wide" type="submit">Add hospital pending verification</button>
+      </form>
+      <div id="managedHospitals" class="case-list"></div>
+    </section>
+    <section id="treatmentManagement" class="panel" hidden>
+      <h2>Treatment catalogue</h2>
+      <form id="treatmentCreateForm" class="form-grid">
+        <label>Name <input name="name" required maxlength="160"></label>
+        <label>Category <input name="category" required maxlength="100"></label>
+        <label class="wide">Description <textarea name="description" maxlength="2000" rows="3"></textarea></label>
+        <button class="primary wide" type="submit">Add treatment as draft</button>
+      </form>
+      <div id="managedTreatments" class="case-list"></div>
+    </section>
+    <section id="contentManagement" class="panel" hidden>
+      <h2>Content management</h2>
+      <form id="contentForm" class="form-grid">
+        <input name="id" type="hidden">
+        <label>Slug <input name="slug" required maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*"></label>
+        <label>Content type <select name="contentType"><option value="PAGE">Page</option><option value="COUNTRY_GUIDE">Country guide</option></select></label>
+        <label>Title <input name="title" required maxlength="180"></label>
+        <label>Publication status <select name="publicationStatus"><option>DRAFT</option><option>PUBLISHED</option><option>ARCHIVED</option></select></label>
+        <label class="wide">Summary <textarea name="summary" required maxlength="500" rows="2"></textarea></label>
+        <label class="wide">Plain text content <textarea name="body" required maxlength="20000" rows="8"></textarea></label>
+        <label>SEO title <input name="seoTitle" maxlength="180"></label>
+        <label>SEO description <input name="seoDescription" maxlength="320"></label>
+        <button class="primary" type="submit">Save content</button>
+        <button id="contentNewButton" class="quiet" type="button">New draft</button>
+      </form>
+      <div id="managedContent" class="case-list"></div>
+    </section>
+    <section id="adminUsersPanel" class="panel" hidden>
+      <h2>Staff user management</h2><div id="managedUsers" class="case-list"></div>
+    </section>
+    <section id="patientManagement" class="panel" hidden>
+      <h2>Patients</h2><div id="managedPatients" class="case-list"></div>
+    </section>
+    <section id="privacyManagement" class="panel" hidden>
+      <h2>Privacy deletion requests</h2><div id="deletionRequests" class="case-list"></div>
+    </section>
+    <section id="retentionManagement" class="panel" hidden>
+      <h2>Data retention policy</h2>
+      <p>No retention period is enabled until an administrator configures and enables one after policy review. The nightly job deletes only closed, terminal records older than the configured period.</p>
+      <form id="retentionForm" class="form-grid">
+        <label>Retention days (30–3650) <input name="retentionDays" type="number" min="30" max="3650" required></label>
+        <label class="check"><input name="enabled" type="checkbox"> Enable scheduled deletion</label>
+        <button class="primary wide" type="submit">Save retention policy</button>
+      </form>
+      <p id="retentionState"></p>
+      <h3>Recent retention runs</h3><div id="retentionRuns" class="case-list"></div>
+    </section>
+    <section id="doctorManagement" class="panel" hidden>
+      <h2>Doctor profiles</h2>
+      <p>Only publish profiles after independently verifying credentials and recording the doctor's publication permission.</p>
+      <form id="doctorForm" class="form-grid">
+        <label>Doctor name <input name="name" required maxlength="180"></label>
+        <label>Qualifications <input name="qualifications" required maxlength="500"></label>
+        <label>Specialty <input name="specialty" required maxlength="120"></label>
+        <label>Years of experience <input name="experienceYears" type="number" min="0" max="80" required></label>
+        <label>Hospital association <select name="hospitalId" required></select></label>
+        <label>Languages, up to 12 comma-separated values <input name="languages" required maxlength="720"></label>
+        <label class="wide">Consultation availability <input name="consultationAvailability" maxlength="500"></label>
+        <label class="check wide"><input name="publicationConsent" type="checkbox"> Explicit publication permission received</label>
+        <button class="primary wide" type="submit">Add profile for verification</button>
+      </form>
+      <div id="doctorRecords" class="case-list"></div>
+    </section>
+    <section id="adminAccounts" class="panel" hidden>
+      <h2>Provision staff account</h2>
+      <form id="accountForm" class="form-grid">
+        <label>Email <input name="email" type="email" required maxlength="254"></label>
+        <label>Role <select name="role" required><option value="COORDINATOR">Coordinator</option><option value="CONTENT_MANAGER">Content manager</option><option value="HOSPITAL">Hospital</option><option value="ADMIN">Administrator</option></select></label>
+        <label id="accountHospitalField" hidden>Hospital <select name="hospitalId"></select></label>
+        <button class="primary wide" type="submit">Provision account</button>
+      </form>
+    </section>
+  </main>
+  <footer class="portal-footer">Patient information may only be accessed for authorized coordination purposes. <a href="/privacy">Privacy notice</a>.</footer>
+</body>
+</html>

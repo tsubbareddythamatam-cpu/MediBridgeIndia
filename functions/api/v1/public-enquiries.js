@@ -21,6 +21,8 @@ const ALLOWED_CITIES = new Set([
 ]);
 const RATE_LIMIT_PER_IP_PER_HOUR = 5;
 const RATE_LIMIT_PER_EMAIL_PER_DAY = 3;
+const CONSULTATION_METHODS = new Set(["WHATSAPP", "PHONE", "EMAIL", "VIDEO_CALL"]);
+const TRAVEL_TIMELINES = new Set(["ASAP", "WITHIN_1_MONTH", "1_TO_3_MONTHS", "OVER_3_MONTHS", "UNSURE"]);
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -55,6 +57,9 @@ function validate(input) {
     message: clean(input.message, 1000),
     consentToProcess: input.consentToProcess === true,
     clientRequestId: clean(input.clientRequestId, 64),
+    consultationMethod: clean(input.consultationMethod, 40),
+    travelTimeline: clean(input.travelTimeline, 40),
+    consentToShareWithHospital: input.consentToShareWithHospital === true,
   };
   if (data.name.length < 2) errors.push("name");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) errors.push("email");
@@ -64,8 +69,11 @@ function validate(input) {
   if (!ALLOWED_CITIES.has(data.preferredCity)) errors.push("preferredCity");
   if (data.message.length < 5) errors.push("message");
   if (!data.consentToProcess) errors.push("consentToProcess");
-  if (data.clientRequestId && !/^[A-Za-z0-9_-]{8,64}$/.test(data.clientRequestId)) {
-    data.clientRequestId = "";
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(data.clientRequestId)) errors.push("clientRequestId");
+  if (!CONSULTATION_METHODS.has(data.consultationMethod)) errors.push("consultationMethod");
+  if (!TRAVEL_TIMELINES.has(data.travelTimeline)) errors.push("travelTimeline");
+  if (input.consentToShareWithHospital !== undefined && typeof input.consentToShareWithHospital !== "boolean") {
+    errors.push("consentToShareWithHospital");
   }
   return { data, errors };
 }
@@ -206,6 +214,9 @@ export async function onRequestPost(context) {
   } catch {
     return json({ error: { message: "Invalid JSON." } }, 400);
   }
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    return json({ error: { message: "Expected an enquiry object." } }, 400);
+  }
 
   // Honeypot: real users never fill the hidden "website" field.
   // Silently drop bot submissions without saving or mailing.
@@ -232,18 +243,16 @@ export async function onRequestPost(context) {
 
   // Idempotency: a double-click / retry with the same clientRequestId
   // returns the original reference instead of creating a duplicate row.
-  if (data.clientRequestId) {
-    const existing = await env.DB.prepare(
-      "SELECT reference_number, email_notifications_sent FROM public_enquiries WHERE client_request_id = ?",
-    ).bind(data.clientRequestId).first();
-    if (existing) {
-      return json({
-        referenceNumber: existing.reference_number,
-        emailNotificationsSent: existing.email_notifications_sent === 1,
-        saved: true,
-        duplicate: true,
-      }, 201);
-    }
+  const existing = await env.DB.prepare(
+    "SELECT reference_number, email_notifications_sent FROM public_enquiries WHERE client_request_id = ?",
+  ).bind(data.clientRequestId).first();
+  if (existing) {
+    return json({
+      referenceNumber: existing.reference_number,
+      emailNotificationsSent: existing.email_notifications_sent === 1,
+      saved: true,
+      duplicate: true,
+    }, 201);
   }
 
   // Basic rate limits (D1 counts; no raw IP is stored).
@@ -273,8 +282,11 @@ export async function onRequestPost(context) {
         `INSERT INTO public_enquiries
            (reference_number, client_request_id, name, email, country, phone,
             treatment_id, preferred_city, message, consent_to_process,
+            consultation_method, travel_timeline, sharing_consent,
+            sharing_consent_notice_version, sharing_consent_at,
             status, mail_status, ip_hash, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'SUBMITTED', 'PENDING', ?, ?)`,
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, 'public-enquiry-v1',
+                 CASE WHEN ? = 1 THEN ? ELSE NULL END, 'SUBMITTED', 'PENDING', ?, ?)`,
       ).bind(
         referenceNumber,
         data.clientRequestId || null,
@@ -285,11 +297,29 @@ export async function onRequestPost(context) {
         data.treatmentId,
         data.preferredCity,
         data.message,
+        data.consultationMethod,
+        data.travelTimeline,
+        data.consentToShareWithHospital ? 1 : 0,
+        data.consentToShareWithHospital ? 1 : 0,
+        createdAt,
         ipHash,
         createdAt,
       ).run();
       saved = true;
     } catch (error) {
+      if (data.clientRequestId && String(error?.message || error).includes("public_enquiries.client_request_id")) {
+        const duplicate = await env.DB.prepare(
+          "SELECT reference_number, email_notifications_sent FROM public_enquiries WHERE client_request_id = ?",
+        ).bind(data.clientRequestId).first();
+        if (duplicate) {
+          return json({
+            referenceNumber: duplicate.reference_number,
+            emailNotificationsSent: duplicate.email_notifications_sent === 1,
+            saved: true,
+            duplicate: true,
+          }, 201);
+        }
+      }
       // Retry only on reference-number collision; anything else is a real failure.
       if (!String(error?.message || error).includes("reference_number")) throw error;
     }
@@ -316,6 +346,9 @@ export async function onRequestPost(context) {
       ["Phone / WhatsApp", data.phone],
       ["Treatment area", data.treatmentId],
       ["Preferred city", data.preferredCity],
+      ["Preferred consultation method", data.consultationMethod],
+      ["Expected travel timeline", data.travelTimeline],
+      ["Permission for hospital sharing", data.consentToShareWithHospital ? "Granted" : "Not granted"],
       ["Message", data.message],
       ["Submitted (IST)", formatSubmittedIst(createdAt)],
     ];

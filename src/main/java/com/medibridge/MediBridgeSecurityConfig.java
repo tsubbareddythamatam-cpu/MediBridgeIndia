@@ -39,18 +39,32 @@ public class MediBridgeSecurityConfig {
                 .csrf(csrf -> csrf.csrfTokenRepository(csrfRepository).csrfTokenRequestHandler(csrfHandler)
                         .ignoringRequestMatchers(request -> {
                             String authorization = request.getHeader("Authorization");
-                            return authorization != null && authorization.startsWith("Bearer ");
+                            return (authorization != null && authorization.startsWith("Bearer "))
+                                    || ("POST".equals(request.getMethod())
+                                            && "/api/v1/public-enquiries".equals(request.getRequestURI()));
                         }))
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/", "/index.html", "/styles.css", "/app.js", "/landing.css", "/landing.js", "/favicon.ico", "/logo.png",
+                                "/subpage.css", "/subpage.js",
+                                "/about", "/about.html", "/treatments", "/treatments.html",
+                                "/hospitals", "/hospitals.html", "/doctors", "/doctors.html",
+                                "/hospital/**", "/doctor/**", "/country-guide/**",
+                                "/country-guides", "/country-guides.html", "/patient-services", "/patient-services.html",
+                                "/home-healthcare", "/home-healthcare.html", "/contact", "/contact.html",
+                                "/portal.html", "/portal.css", "/portal.js", "/hospital-detail.html", "/doctor-detail.html",
+                                "/provider-detail.js", "/content-page.html", "/content-page.js", "/staff-login.html", "/staff-login.js",
                                 "/oauth2/**", "/login/**", "/api/v1/auth/csrf", "/api/v1/auth/otp/request",
                                 "/api/v1/auth/otp/verify", "/api/v1/auth/otp/mfa/verify",
                                 "/api/v1/auth/register/otp/request", "/api/v1/auth/register/otp/verify",
                                 "/api/v1/auth/password/login", "/api/v1/auth/password/reset/request",
                                 "/api/v1/auth/password/reset/verify",
                                 "/api/v1/auth/config",
-                                "/api/v1/hospitals", "/api/v1/treatments", "/api/v1/countries",
+                                "/api/v1/hospitals", "/api/v1/hospitals/**", "/api/v1/treatments", "/api/v1/doctors", "/api/v1/doctors/**",
+                                "/api/v1/content/pages", "/api/v1/content/pages/**",
+                                "/api/v1/countries",
                                 "/api/v1/sample-document").permitAll()
+                        .requestMatchers("/staff.html", "/staff.js")
+                        .hasAnyRole("ADMIN", "COORDINATOR", "HOSPITAL", "CONTENT_MANAGER")
                         .requestMatchers(HttpMethod.POST, "/api/v1/public-enquiries").permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(errors -> errors

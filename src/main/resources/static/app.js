@@ -218,11 +218,18 @@ function renderPublicLeadInbox() {
     const heading = document.createElement("strong");
     heading.textContent = `${enquiry.name} · ${enquiry.country}`;
     const summary = document.createElement("span");
-    summary.textContent = `${enquiry.referenceNumber} · ${enquiry.treatment}${enquiry.preferredCity ? ` · Preferred city: ${enquiry.preferredCity}` : ""} · ${fmtDate(enquiry.createdAt)}`;
+    summary.textContent = [
+      enquiry.referenceNumber,
+      enquiry.treatment,
+      enquiry.preferredCity ? `Preferred city: ${enquiry.preferredCity}` : "",
+      enquiry.consultationMethod ? `Consultation: ${enquiry.consultationMethod}` : "",
+      enquiry.travelTimeline ? `Travel: ${enquiry.travelTimeline}` : "",
+      fmtDate(enquiry.createdAt)
+    ].filter(Boolean).join(" · ");
     const message = document.createElement("p");
     message.textContent = enquiry.message;
     const consent = document.createElement("small");
-    consent.textContent = `Processing consent: ${enquiry.consentNoticeVersion}`;
+    consent.textContent = `Processing consent: ${enquiry.consentNoticeVersion} · Hospital-sharing preference: ${enquiry.sharingConsentGranted ? "recorded; named-hospital consent still required" : "not granted"}`;
     details.append(heading, summary, message, consent);
     const contactEmail = document.createElement("a");
     contactEmail.className = "button button-quiet";

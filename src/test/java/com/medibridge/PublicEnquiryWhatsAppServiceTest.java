@@ -17,7 +17,9 @@ import org.springframework.web.client.RestClient;
 class PublicEnquiryWhatsAppServiceTest {
     private static final PublicEnquiryRequest REQUEST = new PublicEnquiryRequest(
             "Example Patient", "patient@example.test", "KE", "+254 700 000 000",
-            "treatment-mbi-heart", "Hyderabad", "Please contact me.", true);
+            "treatment-mbi-heart", "Hyderabad", "Please contact me.", true,
+            "123e4567-e89b-42d3-a456-426614174000", "WHATSAPP", "WITHIN_1_MONTH",
+            false, "", System.currentTimeMillis() - 3000);
 
     @Test
     void sendsApprovedTemplateNotificationsToPatientAndTeam() {

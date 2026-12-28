@@ -5,7 +5,7 @@ services:
     plan: free
     envVars:
       - key: MEDIBRIDGE_JWT_SECRET
-        generateValue: true
+        sync: false
       - key: MEDIBRIDGE_DATABASE_URL
         sync: false
       - key: MEDIBRIDGE_DATABASE_USERNAME

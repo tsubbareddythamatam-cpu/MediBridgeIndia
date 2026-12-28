@@ -160,7 +160,7 @@
     <meta name="geo.placename" content="Hyderabad">
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/landing.css?v=20261228d">
-    <script src="/landing.js?v=20261228n" defer></script>
+    <script src="/landing.js?v=20261228o" defer></script>
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "370906614c2941be892ea8cd02773881"}'></script>
 
 <style id="mb-ui-fix-25dec">
@@ -302,6 +302,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <div id="google_translate_element" style="display:none"></div>
         </div>
         <a class="button button-primary header-cta" href="#enquiryFormSection">Get Free Treatment Assistance</a>
+          <a class="button button-primary" href="/portal.html" aria-label="Patient portal sign in">Patient portal</a>
         <button id="mobileNavToggle" class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </header>
@@ -453,7 +454,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         </div>
         <div class="footer-col footer-col-links">
           <h3>Quick Links</h3>
-          <nav aria-label="Legal links"><a href="#privacy" data-i18n="privacyLink">Privacy</a><a href="#terms" data-i18n="termsLink">Terms</a><a href="#enquiryFormSection" data-i18n="contactLink">Contact</a></nav>
+          <nav aria-label="Legal links"><a href="/privacy" data-i18n="privacyLink">Privacy</a><a href="/terms" data-i18n="termsLink">Terms</a><a href="#enquiryFormSection" data-i18n="contactLink">Contact</a><a href="/portal.html">Patient portal</a></nav>
           <nav aria-label="Treatment pages"><a href="/heart-treatment-india">Heart Treatment</a><a href="/kidney-transplant-india">Kidney Transplant</a><a href="/ivf-treatment-india">IVF Treatment</a><a href="/cancer-treatment-india">Cancer Treatment</a><a href="/knee-replacement-india">Knee Replacement</a><a href="/treatment-cost-hyderabad">Treatment Cost</a><a href="/medical-visa-india">Medical Visa</a></nav>
           <nav aria-label="Country pages"><a href="/uk">UK Patients</a><a href="/usa">USA Patients</a><a href="/kenya">Kenya Patients</a><a href="/uganda">Uganda Patients</a><a href="/nigeria">Nigeria Patients</a> <a href="/bangladesh">Bangladesh Patients</a> <a href="/iraq">Iraq Patients</a> <a href="/uzbekistan">Uzbekistan Patients</a> <a href="/somalia">Somalia Patients</a> <a href="/turkmenistan">Turkmenistan Patients</a> <a href="/oman">Oman Patients</a> <a href="/canada">Canada Patients</a></nav>
         </div>
@@ -469,7 +470,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <button class="enquiry-dialog-close" type="button" aria-label="Close enquiry form" data-i18n-aria-label="closeEnquiry"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="enquiry-intro"><div class="enquiry-dialog-heading"><div><p class="landing-eyebrow" data-i18n="formEyebrow">START A CONVERSATION</p><h2 id="enquiryDialogTitle" data-i18n="formTitle">Tell us how we can help</h2></div></div><p data-i18n="formDescription">Share a few details and our coordination team can follow up. Please do not include medical records or urgent health information.</p><div class="enquiry-assurance"><span>✓</span><span data-i18n="formAssurance">Your enquiry is shared only with MediBridge India staff unless you separately authorize hospital sharing.</span></div></div>
       <form id="publicEnquiryForm" class="public-enquiry-form" novalidate>
-        <ol class="enquiry-steps-progress" aria-label="Enquiry progress"><li class="is-active">1 Patient details</li><li>2 Treatment</li><li>3 Consultation &amp; travel</li><li>4 Consent</li></ol>
+        <ol class="enquiry-steps-progress" aria-label="Enquiry progress" aria-live="polite"><li class="is-active" aria-current="step">1 Patient details</li><li>2 Treatment</li><li>3 Consultation &amp; travel</li><li>4 Consent</li></ol>
         <fieldset class="enquiry-step" data-step="1"><legend>Step 1 — Patient details</legend>
         <label><span data-i18n="nameLabel">Your name</span><input name="name" required maxlength="120" autocomplete="name" placeholder="Full name" data-i18n-placeholder="namePlaceholder"></label>
         <label><span data-i18n="countryLabel">Country</span><select name="country" required><option value="" data-i18n="selectCountry">Select your country</option></select></label>
@@ -482,13 +483,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <label class="form-message"><span data-i18n="messageLabel">How can we help?</span><textarea name="message" rows="4" required maxlength="1000" placeholder="Briefly describe the coordination help you need. Do not share medical records, scans, or sensitive clinical details." data-i18n-placeholder="messagePlaceholder"></textarea><small>Briefly describe the coordination help you need. Do not share medical records, scans, or sensitive clinical details.</small></label>
         </fieldset>
         <fieldset class="enquiry-step" data-step="3" hidden><legend>Step 3 — Consultation &amp; travel preferences</legend>
-        <label><span>Preferred consultation method</span><select name="consultationMethod" required><option value="">Select how we should contact you</option><option>WhatsApp</option><option>Phone call</option><option>Email</option><option>Video call (request)</option></select><small>Coordination contact only — medical advice and clinical decisions come from the treating hospital.</small></label>
-        <label><span>Expected travel timeline</span><select name="travelTimeline" required><option value="">Select a timeline</option><option>As soon as possible</option><option>Within 1 month</option><option>1–3 months</option><option>More than 3 months</option><option>Not sure yet</option></select></label>
+        <label><span>Preferred consultation method</span><select name="consultationMethod" required><option value="">Select how we should contact you</option><option value="WHATSAPP">WhatsApp</option><option value="PHONE">Phone call</option><option value="EMAIL">Email</option><option value="VIDEO_CALL">Video call (request)</option></select><small>Coordination contact only — medical advice and clinical decisions come from the treating hospital.</small></label>
+        <label><span>Expected travel timeline</span><select name="travelTimeline" required><option value="">Select a timeline</option><option value="ASAP">As soon as possible</option><option value="WITHIN_1_MONTH">Within 1 month</option><option value="1_TO_3_MONTHS">1–3 months</option><option value="OVER_3_MONTHS">More than 3 months</option><option value="UNSURE">Not sure yet</option></select></label>
         </fieldset>
         <fieldset class="enquiry-step" data-step="4" hidden><legend>Step 4 — Consent &amp; submission</legend>
         <div class="enquiry-summary" aria-live="polite">Selected: <span data-summary-treatment>Select treatment</span> · <span data-summary-city>Select city</span> · <span data-summary-consultation>Select consultation method</span> · <span data-summary-timeline>Select travel timeline</span><br><small>No medical records in this form. Your details are visible to authorized MediBridge India coordination staff and are shared with a hospital only with your separate permission below.</small></div>
         <label class="public-consent"><input name="consentToProcess" type="checkbox" required><span><span data-i18n="consentText">I agree that MediBridge India may use these details to respond to my enquiry by email and WhatsApp. This form is for non-urgent coordination enquiries only.</span> <a href="/privacy" target="_blank" rel="noopener" data-i18n="privacyNoticeLink">Privacy Notice</a></span></label>
-        <label class="public-consent"><input name="consentToShareWithHospital" type="checkbox"><span>Optional: I give permission for MediBridge India to share my enquiry details with a relevant hospital for an estimate. I can withdraw this permission by emailing care@medibridge-india.com.</span></label>
+        <label class="public-consent"><input name="consentToShareWithHospital" type="checkbox"><span>Optional: I agree that MediBridge India may prepare my enquiry for a hospital referral. No hospital receives my information until the specific hospital is identified and I give separate consent for that referral.</span></label>
         <p class="form-legal" data-i18n="formLegal">This form is for non-urgent coordination enquiries only. By submitting, you are not requesting a diagnosis or treatment recommendation.</p>
         <label class="honeypot-field" aria-hidden="true" hidden>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
         </fieldset>

@@ -49,13 +49,13 @@ public class MediBridgeOAuthSuccessHandler implements AuthenticationSuccessHandl
             MediBridgeAccountService.Account account = accounts.resolveGoogleUser(oidcUser);
             if ("PATIENT".equals(account.role())) {
                 jwtService.issueCookie(account, response);
-                destination = "/";
+                destination = "/portal.html";
             } else {
                 String challengeId = otpService.issueStaffMfa(account);
                 response.addHeader(HttpHeaders.SET_COOKIE, ResponseCookie.from(MFA_COOKIE, challengeId)
                         .httpOnly(true).secure(secureCookie).sameSite("Strict").path("/")
                         .maxAge(10 * 60).build().toString());
-                destination = "/?mfa=required";
+                destination = "/staff-login.html?mfa=required";
             }
         } catch (RuntimeException exception) {
             log.error("Google OAuth account setup failed, publicCode={}",

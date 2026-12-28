@@ -60,7 +60,10 @@ public class PublicEnquiryEmailService {
                         + "\nPhone: " + request.phone().trim()
                         + "\nTreatment area: " + treatmentName
                         + "\nPreferred city: " + (request.preferredCity() == null || request.preferredCity().isBlank()
-                                ? "Flexible / not sure" : request.preferredCity().trim()),
+                                ? "Flexible / not sure" : request.preferredCity().trim())
+                        + "\nConsultation method: " + request.consultationMethod()
+                        + "\nExpected travel timeline: " + request.travelTimeline()
+                        + "\nPermission for hospital sharing: " + request.consentToShareWithHospital(),
                 request.email().trim());
         String confirmationText = "Dear " + request.name().trim() + ",\n\n"
                 + "Thank you for getting in touch with MediBridgeIndia. Your enquiry has been received, and our coordination team will review it and follow up with you.\n\n"
