@@ -7,7 +7,7 @@
 //   CF_EMAIL_TOKEN  (secret)  Cloudflare API token with Email Sending permission
 //   CF_ACCOUNT_ID   (var)     Cloudflare account id
 //   RESEND_API_KEY  (secret)  Resend API key with "Sending access"
-//   MAIL_FROM       (var)     e.g. MediBridge India <care@medibridgeindia.dpdns.org>
+//   MAIL_FROM       (var)     e.g. MediBridge India <care@medibridge-india.com>
 //   TEAM_EMAIL      (var)     default: care.medibridgeindia@gmail.com
 
 const MAX_BODY_BYTES = 16 * 1024;
@@ -336,7 +336,7 @@ export async function onRequestPost(context) {
       "contact your local emergency services.",
       "",
       "— MediBridge India",
-      "https://medibridgeindia.dpdns.org",
+      "https://medibridge-india.com",
     ].join("\n");
     const patientHtml = `<p>Hello ${escapeHtml(data.name)},</p>`
       + "<p>Thank you for contacting <strong>MediBridge India</strong>. We have received your enquiry.</p>"
@@ -346,7 +346,7 @@ export async function onRequestPost(context) {
       + "MediBridge India helps coordinate communication and travel planning; we do not provide "
       + "medical advice, diagnosis, or treatment recommendations. For urgent medical help, "
       + "contact your local emergency services.</p>"
-      + "<p>— MediBridge India<br>https://medibridgeindia.dpdns.org</p>";
+      + "<p>— MediBridge India<br>https://medibridge-india.com</p>";
 
     try {
       if (!canAppsScriptMail && !canResendMail) throw new Error("Patient confirmation mail not configured yet.");
