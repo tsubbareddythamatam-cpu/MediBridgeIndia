@@ -14,7 +14,15 @@ h1{font-size:30px;margin:18px 0 8px}
 a.btn{display:inline-block;background:#007a87;color:#fff;padding:14px 24px;border-radius:10px;text-decoration:none;font-weight:bold;margin:10px 6px 0}
 a.plain{color:#007a87;font-weight:700}
 </style>
-</head>
+<style>.floating-whatsapp{position:fixed;z-index:1001;right:18px;bottom:24px;display:inline-flex;width:58px;min-height:58px;align-items:center;gap:0;padding:7px;border:1px solid #dce7df;border-radius:999px;background:#fff;color:#172554;box-shadow:0 8px 26px #17255424;font-size:14px;font-weight:750;text-decoration:none;overflow:hidden;transition:width .25s ease,transform .2s,box-shadow .2s,border-color .2s;max-width:calc(100vw - 36px);box-sizing:border-box;font-family:inherit}
+.floating-whatsapp:hover{transform:translateY(-3px);border-color:#25a85a;box-shadow:0 13px 32px #17255430}
+.floating-whatsapp:hover,.floating-whatsapp:focus-visible{width:205px;gap:11px;padding-right:16px}
+.floating-whatsapp:focus-visible{outline:3px solid #d8ad55;outline-offset:3px}
+.floating-whatsapp svg{width:42px;height:42px;flex:none;padding:9px;border-radius:50%;background:#20b85a;fill:#fff;box-sizing:border-box}
+.floating-whatsapp>span{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .25s ease,opacity .18s ease}
+.floating-whatsapp:hover>span,.floating-whatsapp:focus-visible>span{max-width:140px;opacity:1}
+@media(max-width:650px){.floating-whatsapp{right:14px!important;bottom:76px!important;z-index:900!important;width:52px;min-height:52px;padding:5px}.floating-whatsapp:hover,.floating-whatsapp:focus-visible{width:190px;padding-right:14px;font-size:13px}.floating-whatsapp svg{width:40px;height:40px;padding:8px}}
+@media(prefers-reduced-motion:reduce){.floating-whatsapp,.floating-whatsapp:hover{transform:none;transition:none}}</style><style>@media(max-width:650px){.floating-whatsapp{bottom:76px!important;right:14px!important;z-index:900!important}}</style></head>
 <body>
 <main>
 <img src="/logo.png" alt="MediBridge India" width="64" height="64">
@@ -24,5 +32,8 @@ a.plain{color:#007a87;font-weight:700}
 <p>Questions? Email <a class="plain" href="mailto:care@medibridge-india.com">care@medibridge-india.com</a></p>
 <p><small>MediBridge India is a coordination facilitator only. Hospitals make all clinical decisions. Not for emergencies.</small></p>
 </main>
-</body>
+<a class="floating-whatsapp" href="https://wa.me/919948079661?text=Hello%20MediBridge%20India%2C%20I%20need%20help%20with%20treatment%20in%20India.%0AMy%20country%3A%20%0ATreatment%20area%3A%20%0APreferred%20city%3A%20%0APlease%20guide%20me%20with%20the%20next%20steps." target="_blank" rel="noopener noreferrer" aria-label="Chat with MediBridgeIndia on WhatsApp">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.1-4.4a8.2 8.2 0 1 1 15.6-3.9Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M8.2 7.2c-.3 0-.7.2-.9.5-.4.4-1 1.2-1 2.3 0 1.4 1 2.9 1.2 3.1.2.2 2.1 3.3 5.1 4.5 2.5 1 3.1.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.6.2-1.2.1-1.4-.1-.2-.3-.3-.6-.4l-2-.9c-.3-.1-.5-.2-.7.2-.2.3-.7 1-1 1.2-.2.2-.4.2-.7 0-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.7l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2c-.2-.5-.4-.5-.7-.5h-.6Z" fill="currentColor"/></svg>
+        <span data-i18n="whatsappCta">Chat on WhatsApp</span>
+      </a></body>
 </html>
