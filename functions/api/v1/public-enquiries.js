@@ -92,7 +92,7 @@ async function sendResendMail(env, { to, replyTo, subject, text, html }) {
       "content-type": "application/json",
     },
     body: JSON.stringify({
-      from: env.MAIL_FROM,
+      from: String(env.MAIL_FROM || "").replace(/medibridgeindia\.dpdns\.org/g, "medibridge-india.com"),
       to: [to],
       reply_to: replyTo,
       subject,
@@ -129,7 +129,7 @@ async function sendAppsScriptMail(env, { to, subject, text, html }) {
 }
 
 async function sendCloudflareMail(env, { to, replyTo, subject, text, html }) {
-  const from = parseMailFrom(env.MAIL_FROM);
+  const from = parseMailFrom(String(env.MAIL_FROM || "").replace(/medibridgeindia\.dpdns\.org/g, "medibridge-india.com"));
   const response = await fetch(
     `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`,
     {
