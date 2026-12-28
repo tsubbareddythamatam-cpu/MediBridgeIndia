@@ -153,7 +153,7 @@
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/landing.css?v=20261228d">
     <script src="/app.js" defer></script>
-    <script src="/landing.js?v=20261228e-main" defer></script>
+    <script src="/landing.js?v=20261228f-main" defer></script>
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "370906614c2941be892ea8cd02773881"}'></script>
 
 <style id="mb-ui-fix-25dec">
@@ -473,15 +473,17 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{outline:2px solid #
 
             <details class="faq-item"><summary data-i18n="faqOneQuestion">What does MediBridgeIndia do?</summary><p data-i18n="faqOneAnswer">We help coordinate enquiries and communication with hospitals in India. We do not diagnose, recommend treatment or provide clinical care.</p></details>
             <details class="faq-item"><summary data-i18n="faqTwoQuestion">Will I receive a hospital estimate?</summary><p data-i18n="faqTwoAnswer">If a hospital is able to review your enquiry, it may provide its own estimate. The hospital sets the price and explains what is included; costs and availability are not guaranteed.</p></details>
-            <details class="faq-item"><summary data-i18n="faqThreeQuestion">Do you book my visa, flights or accommodation?</summary><p data-i18n="faqThreeAnswer">The team can discuss coordination options where available. You remain responsible for confirming visa requirements and making travel or accommodation arrangements unless a specific service is agreed in writing.</p></details>
-            <details class="faq-item"><summary data-i18n="faqFourQuestion">Will you send my information to a hospital?</summary><p data-i18n="faqFourAnswer">No. Your public enquiry is visible to authorized coordination staff only. Hospital sharing requires separate, explicit permission before information is routed to a hospital.</p></details>
-            <details class="faq-item"><summary data-i18n="faqFiveQuestion">Can I use this service for urgent medical help?</summary><p data-i18n="faqFiveAnswer">No. Contact your local emergency services or nearest emergency department for urgent medical needs. This website is not monitored for emergencies.</p></details>
-            <details class="faq-item"><summary>Why choose Hyderabad for treatment?</summary><p>Hyderabad has major multi-specialty hospitals, experienced doctors and good value treatment, with an international airport and patient support services.</p></details>
-            <details class="faq-item"><summary>Is the enquiry really free?</summary><p>Yes. Sending an enquiry and our coordination is free for patients. Hospital charges are payable directly to the hospital.</p></details>
+            <details class="faq-item faq-extra" hidden><summary data-i18n="faqThreeQuestion">Do you book my visa, flights or accommodation?</summary><p data-i18n="faqThreeAnswer">The team can discuss coordination options where available. You remain responsible for confirming visa requirements and making travel or accommodation arrangements unless a specific service is agreed in writing.</p></details>
+            <details class="faq-item faq-extra" hidden><summary data-i18n="faqFourQuestion">Will you send my information to a hospital?</summary><p data-i18n="faqFourAnswer">No. Your public enquiry is visible to authorized coordination staff only. Hospital sharing requires separate, explicit permission before information is routed to a hospital.</p></details>
+            <details class="faq-item faq-extra" hidden><summary data-i18n="faqFiveQuestion">Can I use this service for urgent medical help?</summary><p data-i18n="faqFiveAnswer">No. Contact your local emergency services or nearest emergency department for urgent medical needs. This website is not monitored for emergencies.</p></details>
+            <details class="faq-item faq-extra" hidden><summary>Why choose Hyderabad for treatment?</summary><p>Hyderabad has major multi-specialty hospitals, experienced doctors and good value treatment, with an international airport and patient support services.</p></details>
+            <details class="faq-item faq-extra" hidden><summary>Is the enquiry really free?</summary><p>Yes. Sending an enquiry and our coordination is free for patients. Hospital charges are payable directly to the hospital.</p></details>
             
-            <details class="faq-item"><summary>Can a family member travel with me?</summary><p>Yes, usually one attendant can apply for a medical attendant visa along with the patient, subject to visa rules.</p></details>
-            <details class="faq-item"><summary>Do you provide language support?</summary><p>Yes, tell us your language in the enquiry and we will coordinate language assistance where available. This website offers 42 language options; tell us if you need interpreter support.</p></details>
+            <details class="faq-item faq-extra" hidden><summary>Can a family member travel with me?</summary><p>Yes, usually one attendant can apply for a medical attendant visa along with the patient, subject to visa rules.</p></details>
+            <details class="faq-item faq-extra" hidden><summary>Do you provide language support?</summary><p>Yes, tell us your language in the enquiry and we will coordinate language assistance where available. This website offers 42 language options; tell us if you need interpreter support.</p></details>
           </div>
+          <div style="text-align:center;margin-top:18px"><button type="button" id="faqMoreBtn" aria-expanded="false" style="min-height:44px;padding:10px 22px;border:0.5px solid #0b6b64;border-radius:999px;background:#fff;color:#0b6b64;font-weight:700;cursor:pointer">More questions</button></div>
+          <style>#faqs .faq-item.faq-extra[hidden]{display:none!important}</style>
         </section>
       </main>
       <footer class="landing-footer">

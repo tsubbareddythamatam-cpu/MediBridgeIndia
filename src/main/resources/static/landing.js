@@ -907,3 +907,13 @@ document.querySelectorAll("#privacy p, #terms p").forEach(p => {
     else { p.textContent = short; btn.textContent = "More..."; p.append(btn); }
   });
 });
+
+// FAQ: show first 5, More questions expands the rest
+document.querySelector("#faqMoreBtn")?.addEventListener("click", event => {
+  const btn = event.currentTarget;
+  const extras = document.querySelectorAll("#faqs .faq-extra");
+  const expand = btn.getAttribute("aria-expanded") !== "true";
+  extras.forEach(item => { item.hidden = !expand; });
+  btn.setAttribute("aria-expanded", String(expand));
+  btn.textContent = expand ? "Fewer questions" : "More questions";
+});
