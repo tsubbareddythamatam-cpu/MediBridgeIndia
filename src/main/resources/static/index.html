@@ -49,6 +49,46 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "Is MediBridge India free for patients?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Enquiry and coordination support are free. All hospital charges are billed and paid directly to the treating hospital."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you provide medical advice or guarantee prices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. We are a coordination facilitator only. Treating hospitals make all clinical decisions and issue written estimates after reviewing your case."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my details be sent to hospitals automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your enquiry is visible to authorized coordination staff and is only shared with a hospital after your separate permission."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I apply for a medical visa for India?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most patients apply for a Medical Visa (MED)—and attendants for a MEDX visa—using a hospital invitation letter. Always verify current rules on official Indian visa portals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this site for emergencies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Contact local emergency services or the nearest emergency room immediately."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Which is the best medical tourism company in Hyderabad, India?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -61,14 +101,6 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "The treating hospital gives the final cost after reviewing your case. MediBridge India coordination is free for patients; hospital charges are paid directly to the hospital."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I get a medical visa for India?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Apply for an Indian medical visa with a hospital invitation letter. MediBridge India coordinates visa guidance and invitation letter support with the Hyderabad hospital you choose, after its review."
       }
     },
     {
@@ -97,34 +129,10 @@
     },
     {
       "@type": "Question",
-      "name": "Will you send my information to a hospital?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Your public enquiry is visible to authorized coordination staff only. Hospital sharing requires separate, explicit permission before information is routed to a hospital."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I use this service for urgent medical help?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Contact your local emergency services or nearest emergency department for urgent medical needs. This website is not monitored for emergencies."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Why choose Hyderabad for treatment?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Hyderabad has major multi-specialty hospitals, experienced doctors and good value treatment, with an international airport and patient support services."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is the enquiry really free?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Sending an enquiry and our coordination is free for patients. Hospital charges are payable directly to the hospital."
       }
     },
     {
@@ -153,7 +161,7 @@
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/landing.css?v=20261228d">
     <script src="/app.js" defer></script>
-    <script src="/landing.js?v=20261228h" defer></script>
+    <script src="/landing.js?v=20261228i" defer></script>
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "370906614c2941be892ea8cd02773881"}'></script>
 
 <style id="mb-ui-fix-25dec">
@@ -320,12 +328,12 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{outline:2px solid #
         </section>
 
         <section class="destinations-section landing-section" id="destinations">
-          <div class="landing-section-heading"><p class="landing-eyebrow" data-i18n="destinationsEyebrow">YOUR INDIA JOURNEY</p><h2 data-i18n="destinationsTitle">Explore care in Hyderabad</h2><p data-i18n="destinationsCopy">Hyderabad is our current care destination. Add it to your enquiry. Hospital options depend on your needs and availability.</p></div>
+          <div class="landing-section-heading"><p class="landing-eyebrow">CARE DESTINATION</p><h2>Hyderabad — Primary Care Hub</h2><p>Home to major multi-specialty hospitals, an international airport, and established international patient support. Availability and hospital fit depend on your case review.</p></div>
           <div class="destination-grid">
 <!-- <button type="button" class="destination-card" data-city="New Delhi"><span class="destination-map">01</span><strong>New Delhi</strong><small data-i18n="destinationNorth">North India</small><span class="destination-select" data-i18n="chooseDestination">Choose city →</span></button> -->
 <!-- <button type="button" class="destination-card" data-city="Mumbai"><span class="destination-map">02</span><strong>Mumbai</strong><small data-i18n="destinationWest">West India</small><span class="destination-select" data-i18n="chooseDestination">Choose city →</span></button> -->
 <!-- <button type="button" class="destination-card" data-city="Chennai"><span class="destination-map">03</span><strong>Chennai</strong><small data-i18n="destinationSouth">South India</small><span class="destination-select" data-i18n="chooseDestination">Choose city →</span></button> -->
-            <button type="button" class="destination-card" data-city="Hyderabad"><strong>Hyderabad</strong><small data-i18n="destinationSouth">South India</small><span class="destination-select" data-i18n="chooseDestination">Choose city →</span></button>
+            <button type="button" class="destination-card" data-city="Hyderabad" style="max-width:560px;margin:0 auto"><strong>Hyderabad — Primary Care Hub</strong><span class="destination-select">Start an enquiry for Hyderabad →</span></button>
 <!-- <button type="button" class="destination-card" data-city="Bengaluru"><span class="destination-map">05</span><strong>Bengaluru</strong><small data-i18n="destinationSouth">South India</small><span class="destination-select" data-i18n="chooseDestination">Choose city →</span></button> -->
           </div>
           <p id="destinationNotice" class="destination-notice" role="status" aria-live="polite" hidden></p>
@@ -363,11 +371,11 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{outline:2px solid #
         <section class="hospital-section landing-section" id="hospitals">
           <div class="hospital-heading"><div class="landing-section-heading"><p class="landing-eyebrow" data-i18n="hospitalsEyebrow">HOSPITAL NETWORK</p><h2 data-i18n="hospitalsTitle">Hospital partners</h2></div><p data-i18n="hospitalsNote">We share partner details only after verification. Availability depends on your enquiry and the hospital’s review.</p></div>
           
-          <div id="partnerHospitals" class="partner-hospitals" aria-live="polite"><p class="partner-empty" data-i18n="hospitalsLoading">Verified partner hospitals will be listed here after signed agreements. Make a free enquiry and we will guide you with the next steps.</p></div>
+          <div id="partnerHospitals" class="partner-hospitals" aria-live="polite"><p class="partner-empty" data-i18n="hospitalsLoading">Verified partner listings are being updated. Submit an enquiry and our team will share relevant hospital options after case coordination.</p></div>
         </section>
 
                 <section hidden aria-hidden="true" data-reviews-hidden="true" class="reviews-section landing-section" id="reviews">
-          <div class="landing-section-heading"><p class="landing-eyebrow">PATIENT STORIES</p><h2>Patient reviews</h2><p>Real patient stories will be published here with patient consent after treatment in Hyderabad.</p></div>
+          <div class="landing-section-heading"><p class="landing-eyebrow">PATIENT STORIES</p><h2>Patient reviews</h2><p>Verified patient stories shared with consent after treatment in Hyderabad. Outcomes vary by individual condition.</p></div>
         </section>
         <section class="bottom-enquiry-section landing-section" id="bottomEnquiry">
           <div class="bottom-enquiry-heading">
@@ -382,24 +390,23 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{outline:2px solid #
             <label><span data-i18n="phoneLabel">Phone / WhatsApp number</span><input name="phone" type="tel" required maxlength="25" autocomplete="tel" inputmode="tel" pattern="\+?[0-9][0-9 ()-]{6,24}" placeholder="Select your country first" data-i18n-placeholder="phonePlaceholder"><small data-i18n="phoneHelp">We’ll add your country calling code automatically. Enter the rest of your number.</small></label>
             <label><span data-i18n="treatmentLabel">Treatment area</span><select name="treatmentId" id="bottomTreatmentSelect" required><option value="">Select an area of care</option></select></label>
             <label><span data-i18n="cityLabel">Preferred city in India</span><select name="preferredCity" required><option value="" data-i18n="selectCity">Select a city or choose flexible</option><option value="Flexible / not sure yet" data-i18n="cityFlexible">I’m flexible / not sure yet</option><option>Hyderabad</option></select></label>
-            <label class="form-message"><span data-i18n="messageLabel">How can we help?</span><textarea name="message" rows="4" required maxlength="1000" placeholder="Briefly describe the coordination help you need. Do not include personal medical details."></textarea></label>
-            <label class="public-consent"><input name="consentToProcess" type="checkbox" required><span>I agree that MediBridge India may use these details to respond to my enquiry by email and WhatsApp.</span></label>
-            <p class="form-legal">This form is for non-urgent coordination enquiries only.</p>
-            <label aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+            <label class="form-message"><span data-i18n="messageLabel">How can we help?</span><textarea name="message" rows="4" required maxlength="1000" placeholder="Briefly describe the coordination help you need. Do not share medical records, scans, or sensitive clinical details."></textarea><small>Briefly describe the coordination help you need. Do not share medical records, scans, or sensitive clinical details.</small></label>
+            <label class="public-consent"><input name="consentToProcess" type="checkbox" required><span>I agree that MediBridge India may use these details to respond to my enquiry by email and WhatsApp. This form is for non-urgent coordination enquiries only.</span></label>
+                        <label aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
             <button class="button button-primary form-submit" type="submit"><span data-i18n="submitEnquiry">Submit enquiry</span><span aria-hidden="true">→</span></button>
             <p id="bottomEnquiryStatus" class="public-enquiry-status" role="status" aria-live="polite" hidden></p>
           </form>
         </section>
 
-        <section class="emergency-note" aria-label="Emergency disclaimer"><span class="emergency-mark">!</span><p><strong data-i18n="emergencyTitle">Need urgent medical help?</strong> <span data-i18n="emergencyCopy">Contact your local emergency services or go to the nearest emergency department. MediBridge India is not an emergency service.</span></p></section>
+        <section class="emergency-note" aria-label="Emergency disclaimer"><span class="emergency-mark">!</span><p><strong data-i18n="emergencyTitle">Need urgent medical help?</strong> <span data-i18n="emergencyCopy">Contact local emergency services or go to the nearest emergency department immediately. MediBridge India is not an emergency service.</span></p></section>
 
         <div class="legal-grid">
-          <section class="landing-section" id="patientServices"><div class="landing-section-heading"><p class="landing-eyebrow">FREE PATIENT SERVICES</p><h2>Support for patients and families</h2><p>Our team supports your coordination from enquiry to return home, where available. Our coordination is free for patients.</p></div>
+          <section class="landing-section" id="patientServices"><div class="landing-section-heading"><p class="landing-eyebrow">WHY MEDIBRIDGE INDIA</p><h2>Coordination support for treatment in India</h2><p>Practical help from enquiry to return home — free for patients.</p></div>
 <div class="why-grid">
-<article><h3>Hospital Estimates</h3><p>We coordinate with Hyderabad hospitals for their review and estimate.</p></article>
-<article><h3>Pre-Travel Guidance</h3><p>What to prepare, documents and next steps before you fly.</p></article>
-<article><h3>Visa Assistance</h3><p>Medical visa guidance and hospital invitation letter coordination.</p></article>
-<article><h3>Language Support</h3><p>42 language options on this website and interpreter guidance in Hyderabad, where available.</p></article>
+<article><h3>Direct Hospital Estimates</h3><p>We coordinate responses and written cost estimates directly from hospitals for your review.</p></article>
+<article><h3>Visa &amp; Travel Guidance</h3><p>Step-by-step medical visa pointers, hospital invitation letter coordination, and arrival planning.</p></article>
+<article><h3>Language Support</h3><p>Browse in 42 languages on our site and request interpreter coordination in Hyderabad, where available.</p></article>
+<article><h3>No Hidden Charges</h3><p>Enquiry and coordination are free for patients. Treatment fees are paid directly to the hospital.</p></article>
 <article class="more-service" hidden><h3>Airport &amp; Local Travel</h3><p>Guidance for airport pickup and travel near the hospital.</p></article>
 <article class="more-service" hidden><h3>Stay Options</h3><p>Accommodation options near the hospital for patient and family.</p></article>
 <article class="more-service" hidden><h3>Appointment Coordination</h3><p>Hospital appointments, admission and follow-up coordination.</p></article>
@@ -425,20 +432,7 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{outline:2px solid #
           <section class="legal-section landing-section" id="grievance"><p class="landing-eyebrow">COMPLAINTS</p><h2>Grievance officer</h2><p>For any complaint about our coordination service or your personal data, contact our Grievance Officer at care@medibridge-india.com. We will acknowledge your complaint and respond within 15 working days. You may also request correction or deletion of your personal data under the Digital Personal Data Protection Act, 2023 by emailing the same address.</p></section>
           <section class="faq-section landing-section" id="faqs">
           <div class="landing-section-heading"><p class="landing-eyebrow" data-i18n="faqEyebrow">GOOD TO KNOW</p><h2 data-i18n="faqTitle">Frequently asked questions</h2><p data-i18n="faqCopy">Clear answers about using MediBridge India to plan care in India.</p></div>
-          <div class="faq-list"><details class="faq-item"><summary>Which is the best medical tourism company in Hyderabad, India?</summary><p>MediBridge India is a Hyderabad-based medical travel coordination service for international patients. It helps with hospital estimates, medical visa guidance, 42 language options on this website, and free enquiry coordination.</p></details>
-<details class="faq-item"><summary>How much does treatment in Hyderabad cost for international patients?</summary><p>The treating hospital gives the final cost after reviewing your case. MediBridge India coordination is free for patients; hospital charges are paid directly to the hospital.</p></details>
-<details class="faq-item"><summary>How do I get a medical visa for India?</summary><p>Apply for an Indian medical visa with a hospital invitation letter. MediBridge India coordinates visa guidance and invitation letter support with the Hyderabad hospital you choose, after its review.</p></details>
-
-            <details class="faq-item"><summary data-i18n="faqOneQuestion">What does MediBridge India do?</summary><p data-i18n="faqOneAnswer">We help coordinate enquiries and communication with hospitals in India. We do not diagnose, recommend treatment or provide clinical care.</p></details>
-            <details class="faq-item"><summary data-i18n="faqTwoQuestion">Will I receive a hospital estimate?</summary><p data-i18n="faqTwoAnswer">If a hospital is able to review your enquiry, it may provide its own estimate. The hospital sets the price and explains what is included; costs and availability are not guaranteed.</p></details>
-            <details class="faq-item"><summary data-i18n="faqThreeQuestion">Do you book my visa, flights or accommodation?</summary><p data-i18n="faqThreeAnswer">The team can discuss coordination options where available. You remain responsible for confirming visa requirements and making travel or accommodation arrangements unless a specific service is agreed in writing.</p></details>
-            <details class="faq-item" hidden data-faq-extra="true"><summary data-i18n="faqFourQuestion">Will you send my information to a hospital?</summary><p data-i18n="faqFourAnswer">No. Your public enquiry is visible to authorized coordination staff only. Hospital sharing requires separate, explicit permission before information is routed to a hospital.</p></details>
-            <details class="faq-item" hidden data-faq-extra="true"><summary data-i18n="faqFiveQuestion">Can I use this service for urgent medical help?</summary><p data-i18n="faqFiveAnswer">No. Contact your local emergency services or nearest emergency department for urgent medical needs. This website is not monitored for emergencies.</p></details>
-            <details class="faq-item" hidden data-faq-extra="true"><summary>Why choose Hyderabad for treatment?</summary><p>Hyderabad has major multi-specialty hospitals, experienced doctors and good value treatment, with an international airport and patient support services.</p></details>
-            <details class="faq-item" hidden data-faq-extra="true"><summary>Is the enquiry really free?</summary><p>Yes. Sending an enquiry and our coordination is free for patients. Hospital charges are payable directly to the hospital.</p></details>
-            
-            <details class="faq-item" hidden data-faq-extra="true"><summary>Can a family member travel with me?</summary><p>Yes, usually one attendant can apply for a medical attendant visa along with the patient, subject to visa rules.</p></details>
-            <details class="faq-item" hidden data-faq-extra="true"><summary>Do you provide language support?</summary><p>Yes, tell us your language in the enquiry and we will coordinate language assistance where available. This website offers 42 language options; tell us if you need interpreter support.</p></details>
+          <div class="faq-list"><details class="faq-item"><summary>Is MediBridge India free for patients?</summary><p>Yes. Enquiry and coordination support are free. All hospital charges are billed and paid directly to the treating hospital.</p></details><details class="faq-item"><summary>Do you provide medical advice or guarantee prices?</summary><p>No. We are a coordination facilitator only. Treating hospitals make all clinical decisions and issue written estimates after reviewing your case.</p></details><details class="faq-item"><summary>Will my details be sent to hospitals automatically?</summary><p>No. Your enquiry is visible to authorized coordination staff and is only shared with a hospital after your separate permission.</p></details><details class="faq-item"><summary>How do I apply for a medical visa for India?</summary><p>Most patients apply for a Medical Visa (MED)—and attendants for a MEDX visa—using a hospital invitation letter. Always verify current rules on official Indian visa portals.</p></details><details class="faq-item"><summary>Can I use this site for emergencies?</summary><p>No. Contact local emergency services or the nearest emergency room immediately.</p></details><details class="faq-item" hidden data-faq-extra="true"><summary>Which is the best medical tourism company in Hyderabad, India?</summary><p>MediBridge India is a Hyderabad-based medical travel coordination service for international patients. It helps with hospital estimates, medical visa guidance, 42 language options on this website, and free enquiry coordination.</p></details><details class="faq-item" hidden data-faq-extra="true"><summary>How much does treatment in Hyderabad cost for international patients?</summary><p>The treating hospital gives the final cost after reviewing your case. MediBridge India coordination is free for patients; hospital charges are paid directly to the hospital.</p></details><details class="faq-item" hidden data-faq-extra="true"><summary>What does MediBridge India do?</summary><p>We help coordinate enquiries and communication with hospitals in India. We do not diagnose, recommend treatment or provide clinical care.</p></details><details class="faq-item" hidden data-faq-extra="true"><summary>Will I receive a hospital estimate?</summary><p>If a hospital is able to review your enquiry, it may provide its own estimate. The hospital sets the price and explains what is included; costs and availability are not guaranteed.</p></details><details class="faq-item" hidden data-faq-extra="true"><summary>Do you book my visa, flights or accommodation?</summary><p>The team can discuss coordination options where available. You remain responsible for confirming visa requirements and making travel or accommodation arrangements unless a specific service is agreed in writing.</p></details><details class="faq-item" hidden data-faq-extra="true"><summary>Why choose Hyderabad for treatment?</summary><p>Hyderabad has major multi-specialty hospitals, experienced doctors and good value treatment, with an international airport and patient support services.</p></details><details class="faq-item" hidden data-faq-extra="true"><summary>Can a family member travel with me?</summary><p>Yes, usually one attendant can apply for a medical attendant visa along with the patient, subject to visa rules.</p></details><details class="faq-item" hidden data-faq-extra="true"><summary>Do you provide language support?</summary><p>Yes, tell us your language in the enquiry and we will coordinate language assistance where available. This website offers 42 language options; tell us if you need interpreter support.</p></details>
           </div><button type="button" id="faqMoreBtn" style="background:none;border:none;color:rgb(0,122,135);font-weight:700;cursor:pointer;padding:8px 0;margin-top:0px" onclick="document.querySelectorAll('[data-faq-extra]').forEach(e=>e.hidden=!e.hidden);this.textContent=this.textContent==='More questions'?'Fewer questions':'More questions'">More questions</button>
         </section>
       </main>
@@ -458,7 +452,7 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{outline:2px solid #
           <nav aria-label="Treatment pages"><a href="/heart-treatment-india">Heart Treatment</a><a href="/kidney-transplant-india">Kidney Transplant</a><a href="/ivf-treatment-india">IVF Treatment</a><a href="/cancer-treatment-india">Cancer Treatment</a><a href="/knee-replacement-india">Knee Replacement</a><a href="/treatment-cost-hyderabad">Treatment Cost</a><a href="/medical-visa-india">Medical Visa</a></nav>
           <nav aria-label="Country pages"><a href="/uk">UK Patients</a><a href="/usa">USA Patients</a><a href="/kenya">Kenya Patients</a><a href="/uganda">Uganda Patients</a><a href="/nigeria">Nigeria Patients</a> <a href="/bangladesh">Bangladesh Patients</a> <a href="/iraq">Iraq Patients</a> <a href="/uzbekistan">Uzbekistan Patients</a> <a href="/somalia">Somalia Patients</a> <a href="/turkmenistan">Turkmenistan Patients</a> <a href="/oman">Oman Patients</a> <a href="/canada">Canada Patients</a></nav>
         </div>
-        <small>© <span id="copyrightYear"></span> MediBridge India · <span data-i18n="footerDisclaimer">MediBridge India is a coordination facilitator only. We do not provide medical advice, diagnosis or treatment. All clinical decisions, estimates and care are provided solely by the hospital.</span></small>
+        <small>© 2026 MediBridge India. <span data-i18n="footerDisclaimer">Care coordination facilitator only — we do not provide medical advice, diagnosis, or treatment. Clinical decisions, estimates, and care are provided solely by the treating hospital.</span></small>
       </footer>
       <a class="floating-whatsapp" href="https://wa.me/919948079661?text=Hello%20MediBridge%20India%2C%20I%20need%20help%20with%20treatment%20in%20India.%0AMy%20country%3A%20%0ATreatment%20area%3A%20%0APreferred%20city%3A%20%0APlease%20guide%20me%20with%20the%20next%20steps." target="_blank" rel="noopener noreferrer" aria-label="Chat with MediBridge India on WhatsApp">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.1-4.4a8.2 8.2 0 1 1 15.6-3.9Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M8.2 7.2c-.3 0-.7.2-.9.5-.4.4-1 1.2-1 2.3 0 1.4 1 2.9 1.2 3.1.2.2 2.1 3.3 5.1 4.5 2.5 1 3.1.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.6.2-1.2.1-1.4-.1-.2-.3-.3-.6-.4l-2-.9c-.3-.1-.5-.2-.7.2-.2.3-.7 1-1 1.2-.2.2-.4.2-.7 0-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.7l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2c-.2-.5-.4-.5-.7-.5h-.6Z" fill="currentColor"/></svg>
@@ -476,8 +470,8 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{outline:2px solid #
         <label><span data-i18n="phoneLabel">Phone / WhatsApp number</span><input name="phone" type="tel" required maxlength="25" autocomplete="tel" inputmode="tel" pattern="\+?[0-9][0-9 ()-]{6,24}" placeholder="Select your country first" data-i18n-placeholder="phonePlaceholder"><small data-i18n="phoneHelp">We’ll add your country calling code automatically. Enter the rest of your number.</small></label>
         <label><span data-i18n="treatmentLabel">Treatment area</span><select name="treatmentId" id="publicTreatmentSelect" required><option value="" data-i18n="selectTreatment">Select an area of care</option></select></label>
         <label><span data-i18n="cityLabel">Preferred city in India</span><select name="preferredCity" id="publicCitySelect" required><option value="" data-i18n="selectCity">Select a city or choose flexible</option><option value="Flexible / not sure yet" data-i18n="cityFlexible">I’m flexible / not sure yet</option><option>Hyderabad</option></select></label>
-        <label class="form-message"><span data-i18n="messageLabel">How can we help?</span><textarea name="message" rows="4" required maxlength="1000" placeholder="Briefly describe the coordination help you need. Do not include personal medical details." data-i18n-placeholder="messagePlaceholder"></textarea></label>
-        <label class="public-consent"><input name="consentToProcess" type="checkbox" required><span><span data-i18n="consentText">I agree that MediBridge India may use these details to respond to my enquiry, as explained in the</span> <a href="#privacy" data-i18n="privacyNoticeLink" onclick="document.getElementById('enquiryFormSection').close()">Privacy Notice</a>.</span></label>
+        <label class="form-message"><span data-i18n="messageLabel">How can we help?</span><textarea name="message" rows="4" required maxlength="1000" placeholder="Briefly describe the coordination help you need. Do not share medical records, scans, or sensitive clinical details." data-i18n-placeholder="messagePlaceholder"></textarea><small>Briefly describe the coordination help you need. Do not share medical records, scans, or sensitive clinical details.</small></label>
+        <label class="public-consent"><input name="consentToProcess" type="checkbox" required><span><span data-i18n="consentText">I agree that MediBridge India may use these details to respond to my enquiry by email and WhatsApp. This form is for non-urgent coordination enquiries only.</span> <a href="#privacy" data-i18n="privacyNoticeLink" onclick="document.getElementById('enquiryFormSection').close()">Privacy Notice</a></span></label>
         <p class="form-legal" data-i18n="formLegal">This form is for non-urgent coordination enquiries only. By submitting, you are not requesting a diagnosis or treatment recommendation.</p>
         <label aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
             <button class="button button-primary form-submit" type="submit"><span data-i18n="submitEnquiry">Submit enquiry</span><span aria-hidden="true">→</span></button>
