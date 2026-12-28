@@ -5,7 +5,7 @@ const landingTranslations = {
     destinationCaption: "Whatever the treatment, your destination is India.",
     heroTitle: "Treatment in India,", heroEmphasis: "with a clearer way forward.",
     heroDescription: "For patients and families around the world. Get help coordinating hospital information, travel planning and next steps for treatment in India.",
-    startEnquiry: "Make an enquiry", heroNote: "No obligation. Hospital estimates and clinical decisions come directly from hospitals.",
+    startEnquiry: "Get Free Treatment Assistance", heroNote: "No obligation. Hospital estimates and clinical decisions come directly from hospitals.",
     heroCard: "One coordinated journey from enquiry to arrival", journeyEyebrow: "A SIMPLE, SUPPORTED PROCESS",
     journeyTitle: "How it works", stepEnquiry: "Enquiry", stepEnquiryCopy: "Tell us what kind of care you are exploring.",
     stepEstimate: "Hospital estimate", stepEstimateCopy: "We coordinate a response from a suitable hospital.",
@@ -375,7 +375,6 @@ function translateLanding() {
 function renderPublicTreatments() {
   const select = landing$("#publicTreatmentSelect");
   if (!select) return;
-  const bottomSelect = landing$("#bottomTreatmentSelect");
   const previous = select.value;
   const translations = getLandingTranslations();
   const translatedCategory = { Cardiology: translations.heart, Oncology: translations.cancer, Orthopaedics: translations.orthopedic, IVF: translations.ivf, Nephrology: translations.kidney, Ophthalmology: translations.eye };
@@ -400,13 +399,11 @@ function renderPublicTreatments() {
   };
   const uniqueTreatments = [...new Map(treatmentOptions.map(item => [item.category, item])).values()];
   select.replaceChildren(new Option(translations.selectTreatment, ""));
-  if (bottomSelect) bottomSelect.replaceChildren(new Option(translations.selectTreatment, ""));
   const cards = landing$("#publicTreatmentCards");
   cards.replaceChildren();
   for (const treatment of uniqueTreatments) {
     const label = translatedCategory[treatment.category] || treatment.category;
     select.add(new Option(label, treatment.id));
-    if (bottomSelect) bottomSelect.add(new Option(label, treatment.id));
 
     const card = document.createElement("a");
     card.className = "treatment-card";
@@ -477,14 +474,11 @@ function renderCountryOptions() {
   const select = landing$("#publicEnquiryForm [name='country']");
   const quickSelect = landing$("#publicCountryQuickSelect");
   if (!select || !supportedCountries.length) return;
-  const bottomSelect = landing$("#bottomCountrySelect");
   const previous = select.value;
-  const bottomPrevious = bottomSelect?.value || "";
   const quickPrevious = quickSelect?.value || "";
   const translations = getLandingTranslations();
   const placeholder = new Option(translations.selectCountry, "");
   select.replaceChildren(placeholder);
-  if (bottomSelect) bottomSelect.replaceChildren(new Option(translations.selectCountry, ""));
   if (quickSelect) {
     quickSelect.replaceChildren(new Option(translations.selectCountry, ""));
   }
@@ -498,11 +492,9 @@ function renderCountryOptions() {
       try { localizedName = displayNames.of(country.code) || country.name; } catch (_) {}
     }
     select.add(new Option(localizedName, country.code));
-    if (bottomSelect) bottomSelect.add(new Option(localizedName, country.code));
     if (quickSelect) quickSelect.add(new Option(localizedName, country.code));
   }
   if (supportedCountries.some(country => country.code === previous)) select.value = previous;
-  if (bottomSelect && supportedCountries.some(country => country.code === bottomPrevious)) bottomSelect.value = bottomPrevious;
   if (quickSelect && supportedCountries.some(country => country.code === quickPrevious)) quickSelect.value = quickPrevious;
 }
 
@@ -672,8 +664,6 @@ document.addEventListener("click", event => {
   if (treatmentId) {
     const select = landing$("#publicTreatmentSelect");
     select.value = treatmentId;
-    const bottomSelect = landing$("#bottomTreatmentSelect");
-    if (bottomSelect) bottomSelect.value = treatmentId;
     landing$("#publicTreatmentCards").querySelectorAll(".treatment-card").forEach(card => {
       const selected = card === enquiryLink;
       card.classList.toggle("is-selected", selected);
@@ -836,6 +826,8 @@ const enquiryFormStartedAt = Date.now();
 
 async function submitPublicEnquiry(event, form, status) {
   event.preventDefault();
+  const invalid = [...form.querySelectorAll("[required]")].find(el => !el.checkValidity());
+  if (invalid) { const fs = invalid.closest(".enquiry-step"); if (fs && window.mbShowEnquiryStep) window.mbShowEnquiryStep(Number(fs.dataset.step)); invalid.reportValidity(); return; }
   const submit = form.querySelector(".form-submit");
   status.hidden = true;
   status.classList.remove("error", "email-warning");
@@ -870,7 +862,7 @@ async function submitPublicEnquiry(event, form, status) {
         ? getLandingTranslations().enquiryNotificationWarning : "");
     status.hidden = false;
     status.classList.toggle("email-warning", result.emailNotificationsSent === false);
-    form.reset();
+    form.reset(); if (window.mbShowEnquiryStep) window.mbShowEnquiryStep(1);
     const formCountry = form.elements.country;
     if (formCountry) formCountry.value = "";
     landing$("#destinationNotice").hidden = true;
@@ -892,8 +884,6 @@ async function submitPublicEnquiry(event, form, status) {
 
 landing$("#publicEnquiryForm").addEventListener("submit", event =>
   submitPublicEnquiry(event, event.currentTarget, landing$("#publicEnquiryStatus")));
-landing$("#bottomEnquiryForm").addEventListener("submit", event =>
-  submitPublicEnquiry(event, event.currentTarget, landing$("#bottomEnquiryStatus")));
 
 // Privacy only: show first 500 characters, More... expands. Service terms always show complete text.
 document.querySelectorAll("#privacy p").forEach(p => {
@@ -922,4 +912,27 @@ document.querySelectorAll("#privacy p").forEach(p => {
       const t=form.querySelector('[data-summary-treatment]'),c=form.querySelector('[data-summary-city]');if(t)t.textContent=form.elements.treatmentId?.selectedOptions[0]?.textContent||'Select treatment';if(c)c.textContent=form.elements.preferredCity?.selectedOptions[0]?.textContent||'Select city';};
     form.addEventListener('change',update);form.addEventListener('input',update);setTimeout(update,1200);
   });
+})();
+
+// Premium Phase 1: single 4-step enquiry controller
+(() => {
+  const form = document.querySelector('#publicEnquiryForm'); if (!form) return;
+  const steps = [...form.querySelectorAll('.enquiry-step')];
+  const dots = [...form.querySelectorAll('.enquiry-steps-progress li')];
+  const back = form.querySelector('#enquiryBack'), next = form.querySelector('#enquiryNext');
+  const submit = form.querySelector('.form-submit'); let cur = 1;
+  function show(n){ cur = Math.min(4, Math.max(1, n));
+    steps.forEach(s => s.hidden = Number(s.dataset.step) !== cur);
+    dots.forEach((d,i) => d.classList.toggle('is-active', i === cur-1));
+    back.hidden = cur === 1; next.hidden = cur === 4; submit.hidden = cur !== 4;
+    const first = steps[cur-1].querySelector('input,select,textarea'); if (first) first.focus({preventScroll:true});
+  }
+  window.mbShowEnquiryStep = show;
+  next.addEventListener('click', () => {
+    const invalid = [...steps[cur-1].querySelectorAll('[required]')].find(el => !el.checkValidity());
+    if (invalid) { invalid.reportValidity(); return; }
+    form.dispatchEvent(new Event('change', {bubbles:true})); show(cur+1);
+  });
+  back.addEventListener('click', () => show(cur-1));
+  show(1);
 })();
