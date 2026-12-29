@@ -49,6 +49,7 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 .landing-section-heading .landing-eyebrow{margin-bottom:10px}
 .landing-section h2{margin:0;color:#1b4038;font:700 clamp(27px,3vw,36px)/1.2 Arial,sans-serif;letter-spacing:-.045em}
 .landing-section-heading>p:last-child{margin:12px 0 0;color:#78877f;font-size:13px;line-height:1.7}
+#whyIndia .landing-section-heading>p:last-child{max-width:520px}
 .journey-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:35px 0 0;padding:0;list-style:none}
 .journey-steps li{position:relative;min-height:170px;padding:23px 23px 20px;border:1px solid #e4ebe5;background:#fff}
 .journey-steps li:first-child{border-radius:12px 0 0 12px}
