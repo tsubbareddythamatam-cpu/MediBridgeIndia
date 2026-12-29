@@ -871,7 +871,7 @@ body{font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--mb-body);backgrou
 .destination-panel .destination-card{width:100%;max-width:440px;min-height:190px;align-items:center;gap:18px;border:0;border-radius:16px;background:#123b5d;color:#fff;box-shadow:0 16px 30px #123b5d25;text-align:center}
 .destination-panel .destination-card strong{color:#fff;font-size:22px}
 .destination-panel .destination-map{width:52px;height:52px;border-radius:16px;background:#16a6a0;color:#fff;font-size:15px}
-.destination-panel .destination-select{color:#c7f5ef}
+.destination-panel .destination-select{color:#f2ca78}
 .destination-panel .destination-guide-link{border:0}
 .hospital-search{width:min(520px,100%);margin:18px 0 0;color:#40566c}
 .hospital-search span{display:block;margin-bottom:7px;font-size:13px;font-weight:700}
@@ -975,6 +975,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .treatments-section .treatment-grid article div a:hover,
 .treatments-section .treatment-grid article div a:focus-visible{
   background:#f5faf9;
+}
+.treatment-list-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+}
+.treatment-list-actions .view-all-treatments{
+  margin:0;
+  cursor:pointer;
+  background:#fff;
 }
 
 /* Compact four-step enquiry layout */
