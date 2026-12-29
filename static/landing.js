@@ -906,8 +906,6 @@ document.querySelectorAll("#privacy p").forEach(p => {
 
 // UX audit 28 Dec: language/country filters, calling-code badge, enquiry summary
 (() => {
-  const lf=document.querySelector('#languageFilter'), lt=document.querySelector('#languageToggle');
-  if(lf&&lt){const all=[...lt.querySelectorAll('option')].map(o=>({v:o.value,t:o.textContent}));lf.addEventListener('input',()=>{const q=lf.value.trim().toLowerCase();const cur=lt.value;lt.replaceChildren(...all.filter(o=>!q||o.t.toLowerCase().includes(q)||o.v.includes(q)).map(o=>new Option(o.t,o.v)));lt.value=[...lt.options].some(o=>o.value===cur)?cur:(lt.options[0]?.value||'en');});}
   const cf=document.querySelector('#countryGuideFilter');
   if(cf)cf.addEventListener('input',()=>{const q=cf.value.trim().toLowerCase();document.querySelectorAll('.country-card-wrap').forEach(c=>{c.hidden=!!q&&!`${c.dataset.countryName||''} ${c.dataset.region||''}`.toLowerCase().includes(q);});});
   document.querySelectorAll('.public-enquiry-form').forEach(form=>{
