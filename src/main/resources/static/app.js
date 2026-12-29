@@ -131,7 +131,7 @@ function showAuthentication(message = "") {
   const authMessages = {
     mbi_012: "Google rejected the OAuth client. Verify the Web client ID and secret in server environment settings, and register http://localhost:3000/login/oauth2/code/google as an authorized redirect URI. Do not share the client secret.",
     mbi_013: "Google sign-in could not be completed. Check the OAuth client configuration and try again.",
-    mbi_014: "Google sign-in succeeded, but MediBridgeIndia could not finish setting up the account. Contact the administrator."
+    mbi_014: "Google sign-in succeeded, but MediBridge India could not finish setting up the account. Contact the administrator."
   };
   const authMessage = message || authMessages[params.get("authError")];
   if (mfaRequired) $("#staffMfaForm").elements.code.focus();

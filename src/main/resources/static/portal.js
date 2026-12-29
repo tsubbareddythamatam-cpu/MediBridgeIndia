@@ -309,3 +309,11 @@
   });
   init();
 })();
+
+// Show-password toggles (login + create account)
+document.querySelectorAll("[data-show-password]").forEach((box) => {
+  box.addEventListener("change", () => {
+    const input = box.closest("form")?.querySelector('input[name="password"]');
+    if (input) input.type = box.checked ? "text" : "password";
+  });
+});

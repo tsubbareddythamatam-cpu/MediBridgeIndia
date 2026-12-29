@@ -25,6 +25,8 @@
           <h2>Sign in</h2>
           <label>Email <input name="email" type="email" autocomplete="username" required maxlength="254"></label>
           <label>Password <input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label>
+          <label class="check"><input type="checkbox" data-show-password> Show password</label>
+          <a href="mailto:care@medibridge-india.com?subject=Patient%20portal%20password%20help">Forgot password?</a>
           <button class="primary" type="submit">Sign in</button>
           <a href="/oauth2/authorization/google">Continue with Google</a>
         </form>
@@ -39,6 +41,7 @@
           <label>Email <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
           <label>Verification code <input name="code" inputmode="numeric" autocomplete="one-time-code" required maxlength="8"></label>
           <label>Create password <input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label>
+          <label class="check"><input type="checkbox" data-show-password> Show password</label>
           <button class="primary" type="submit">Verify and create account</button>
         </form>
       </div>

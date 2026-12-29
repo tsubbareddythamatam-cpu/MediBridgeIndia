@@ -1287,3 +1287,7 @@ body>footer:not(.landing-footer) a{color:#fff!important}
   body>header:not(.site-header) nav a{min-height:38px;padding:6px 8px!important;font-size:12px!important}
   body>main:not(.landing-main){width:calc(100% - 20px)!important;margin:16px auto 32px!important;padding:22px 18px!important;border-radius:16px}
 }
+
+/* Mobile menu: Get Assistance + Patient portal (desktop header has them) */
+.landing-nav .mobile-menu-cta{display:none}
+@media(max-width:1180px){.landing-nav .mobile-menu-cta{display:block;font-weight:700}}

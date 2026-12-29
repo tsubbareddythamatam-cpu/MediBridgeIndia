@@ -467,6 +467,7 @@ function renderPublicTreatments() {
     card.append(symbol, name, arrow);
     cards.append(card);
   }
+  select.add(new Option("Other / Not sure", "OTHER_NOT_SURE"));
   if ([...select.options].some(option => option.value === previous)) select.value = previous;
 }
 
@@ -494,8 +495,10 @@ function renderCountryOptions() {
     select.add(new Option(localizedName, country.code));
     if (quickSelect) quickSelect.add(new Option(localizedName, country.code));
   }
-  if (supportedCountries.some(country => country.code === previous)) select.value = previous;
-  if (quickSelect && supportedCountries.some(country => country.code === quickPrevious)) quickSelect.value = quickPrevious;
+  select.add(new Option("Other", "ZZ"));
+  if (quickSelect) quickSelect.add(new Option("Other", "ZZ"));
+  if (previous === "ZZ" || supportedCountries.some(country => country.code === previous)) select.value = previous;
+  if (quickSelect && (quickPrevious === "ZZ" || supportedCountries.some(country => country.code === quickPrevious))) quickSelect.value = quickPrevious;
 }
 
 function updatePhonePrefix(form) {
@@ -928,7 +931,7 @@ document.querySelectorAll("#privacy p").forEach(p => {
   if(cf)cf.addEventListener('input',()=>{const q=cf.value.trim().toLowerCase();document.querySelectorAll('.country-card-wrap').forEach(c=>{c.hidden=!!q&&!`${c.dataset.countryName||''} ${c.dataset.region||''}`.toLowerCase().includes(q);});});
   document.querySelectorAll('.public-enquiry-form').forEach(form=>{
     const update=()=>{
-      const t=form.querySelector('[data-summary-treatment]'),c=form.querySelector('[data-summary-city]'),cm=form.querySelector('[data-summary-consultation]'),tl=form.querySelector('[data-summary-timeline]');if(t)t.textContent=form.elements.treatmentId?.selectedOptions[0]?.textContent||'Select treatment';if(c)c.textContent=form.elements.preferredCity?.selectedOptions[0]?.textContent||'Select city';if(cm)cm.textContent=form.elements.consultationMethod?.value||'Select consultation method';if(tl)tl.textContent=form.elements.travelTimeline?.value||'Select travel timeline';};
+      const t=form.querySelector('[data-summary-treatment]'),c=form.querySelector('[data-summary-city]'),cm=form.querySelector('[data-summary-consultation]'),tl=form.querySelector('[data-summary-timeline]');if(t)t.textContent=form.elements.treatmentId?.selectedOptions[0]?.textContent||'Select treatment';if(c)c.textContent=form.elements.preferredCity?.selectedOptions[0]?.textContent||'Select city';if(cm)cm.textContent=form.elements.consultationMethod?.selectedOptions[0]?.textContent||'Select consultation method';if(tl)tl.textContent=form.elements.travelTimeline?.selectedOptions[0]?.textContent||'Select travel timeline';};
     form.addEventListener('change',update);form.addEventListener('input',update);setTimeout(update,1200);
   });
 })();
