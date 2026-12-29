@@ -15,7 +15,11 @@
   const safe = value => String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   main.innerHTML = `<section class="sub-hero"><p class="eyebrow">MEDIBRIDGE INDIA · CARE COORDINATION</p><h1>${safe(title)}</h1><p>${safe(intro)}</p><a class="button" href="/#enquiryFormSection">Get Free Treatment Assistance</a></section><section><h2>${safe(section)}</h2><div id="catalog" class="grid"></div>${extra ? `<p class="empty">${safe(extra)}</p>` : ""}</section>`;
   const catalog = document.querySelector("#catalog");
+  catalog.setAttribute("aria-live", "polite");
+  catalog.setAttribute("aria-busy", "true");
+  catalog.innerHTML = '<p class="catalog-state catalog-loading" role="status">Loading directory information…</p>';
   function card(titleText, detail, href) {
+    if (catalog.querySelector(".catalog-loading")) catalog.replaceChildren();
     const node = document.createElement("article");
     node.className = "card";
     const heading = document.createElement("h3");
@@ -34,7 +38,11 @@
   async function load() {
     if (page === "treatments") {
       const result = await (await fetch("/api/v1/treatments")).json();
-      result.treatments.forEach(treatment => card(treatment.name, treatment.category, `/#enquiryFormSection`));
+      if (result.treatments.length) {
+        result.treatments.forEach(treatment => card(treatment.name, treatment.category, `/#enquiryFormSection`));
+      } else {
+        catalog.innerHTML = '<p class="empty">Treatment categories are not available right now.</p>';
+      }
     } else if (page === "hospitals") {
       const result = await (await fetch("/api/v1/hospitals")).json();
       result.hospitals.forEach(hospital => card(hospital.name, `${hospital.city}, ${hospital.country} · Verified listing`, `/hospital/${encodeURIComponent(hospital.id)}`));
@@ -61,5 +69,11 @@
       card("Coordination, not clinical care","We facilitate communication. Treating providers decide diagnosis, treatment, admission, and costs.");
     }
   }
-  load().catch(() => { catalog.innerHTML = '<p class="empty">Directory information is temporarily unavailable. Please try again later.</p>'; });
+  load().then(() => {
+    catalog.setAttribute("aria-busy", "false");
+  }).catch(error => {
+    console.error("Could not load directory data", error);
+    catalog.setAttribute("aria-busy", "false");
+    catalog.innerHTML = '<p class="empty catalog-state" role="status">Directory information is temporarily unavailable. Please try again later.</p>';
+  });
 })();

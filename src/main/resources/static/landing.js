@@ -593,6 +593,7 @@ async function loadLandingDirectory() {
 
 async function loadPartnerHospitals() {
   const container = landing$("#partnerHospitals");
+  container.setAttribute("aria-busy", "true");
   try {
     const response = await fetch("/api/v1/hospitals", { credentials: "same-origin" });
     if (!response.ok) throw new Error("Hospital directory request failed.");
@@ -601,15 +602,18 @@ async function loadPartnerHospitals() {
     renderPartnerHospitals();
   } catch {
     const error = document.createElement("p");
-    error.className = "partner-empty";
-    error.textContent = getLandingTranslations().hospitalsLoading;
+    error.className = "partner-empty partner-error";
+    error.setAttribute("role", "status");
+    error.textContent = getLandingTranslations().hospitalsError;
     container.replaceChildren(error);
+    container.setAttribute("aria-busy", "false");
   }
 }
 
 function renderPartnerHospitals() {
   const container = landing$("#partnerHospitals");
   container.replaceChildren();
+  container.setAttribute("aria-busy", "false");
   if (!verifiedPartnerHospitals.length) {
     const empty = document.createElement("p");
     empty.className = "partner-empty";
@@ -631,13 +635,37 @@ function renderPartnerHospitals() {
   for (const hospital of hospitals) {
     const card = document.createElement("article");
     card.className = "partner-card";
+    const icon = document.createElement("span");
+    icon.className = "partner-card-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = "✚";
+    const details = document.createElement("div");
+    details.className = "partner-card-details";
     const name = document.createElement("strong");
     name.textContent = hospital.name;
+    if (hospital.id) {
+      const nameLink = document.createElement("a");
+      nameLink.className = "partner-card-name";
+      nameLink.href = `/hospital/${encodeURIComponent(hospital.id)}`;
+      nameLink.append(name);
+      details.append(nameLink);
+    } else {
+      details.append(name);
+    }
     const location = document.createElement("span");
     location.textContent = `${hospital.city}, ${hospital.country}`;
     const status = document.createElement("span");
+    status.className = "partner-card-status";
     status.textContent = getLandingTranslations().verified;
-    card.append(name, location, status);
+    details.append(location, status);
+    if (hospital.id) {
+      const link = document.createElement("a");
+      link.className = "partner-card-link";
+      link.href = `/hospital/${encodeURIComponent(hospital.id)}`;
+      link.textContent = "View hospital details →";
+      details.append(link);
+    }
+    card.append(icon, details);
     container.append(card);
   }
 }
@@ -772,6 +800,7 @@ landing$("#mobileNavToggle").addEventListener("click", event => {
 });
 landing$("#landingNav").addEventListener("click", event => {
   if (!event.target.closest("a")) return;
+  event.target.closest(".nav-dropdown")?.removeAttribute("open");
   landing$("#landingNav").classList.remove("is-open");
   landing$("#mobileNavToggle").setAttribute("aria-expanded", "false");
   landing$("#mobileNavToggle").setAttribute("aria-label", "Open navigation");
@@ -790,17 +819,13 @@ document.querySelectorAll(".destination-card").forEach(card => {
     openEnquiryDialog();
   });
 });
-document.querySelectorAll(".country-card").forEach(card => {
-  card.addEventListener("click", () => {
-    const countrySelect = landing$("#publicEnquiryForm").elements.country;
-    countrySelect.value = card.dataset.country;
-    countrySelect.dispatchEvent(new Event("change", { bubbles: true }));
-    const status = landing$("#destinationNotice");
-    const countryName = countrySelect.selectedOptions[0]?.textContent || card.dataset.country;
-    status.textContent = getLandingTranslations().countrySelected.replace("{country}", countryName);
-    status.hidden = false;
-    openEnquiryDialog();
-    countrySelect.focus({ preventScroll: true });
+document.querySelectorAll(".country-enquiry").forEach(button => {
+  button.addEventListener("click", () => {
+    const card = button.closest(".country-card-wrap");
+    document.querySelectorAll(".country-card-wrap").forEach(option => {
+      const selected = option === card;
+      option.classList.toggle("is-selected", selected);
+    });
   });
 });
 translateLanding();

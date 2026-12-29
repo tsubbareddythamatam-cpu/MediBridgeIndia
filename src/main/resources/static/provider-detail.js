@@ -6,9 +6,11 @@
   const title = document.querySelector("#profileTitle");
   const intro = document.querySelector("#profileIntro");
   const details = document.querySelector("#profileDetails");
+  const profileSection = document.querySelector(".sub-hero");
   function showError(message) {
     title.textContent = "Profile unavailable";
     intro.textContent = message;
+    profileSection.setAttribute("aria-busy", "false");
   }
   function addDetail(label, value) {
     if (!value || (Array.isArray(value) && !value.length)) return;
@@ -48,6 +50,7 @@
       addDetail("Verified contact email", profile.verifiedContactEmail);
       addDetail("Verified contact phone", profile.verifiedContactPhone);
     }
+    profileSection.setAttribute("aria-busy", "false");
     document.querySelector('meta[name="robots"]').content = "index,follow";
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
@@ -58,5 +61,8 @@
     canonical.href = `${location.origin}${location.pathname}`;
     document.title = `${profile.name} | MediBridge India`;
   }
-  load().catch(() => showError("Profile information is temporarily unavailable. Please try again later."));
+  load().catch(error => {
+    console.error("Could not load provider profile", error);
+    showError("Profile information is temporarily unavailable. Please try again later.");
+  });
 })();

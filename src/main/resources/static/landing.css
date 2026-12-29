@@ -827,3 +827,155 @@ button{margin-top:16px}
 .country-card-wrap{display:flex;min-height:145px;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:18px;border:.5px solid #e4e9ec;border-radius:13px;background:#fff;color:#152d47;text-align:left}
 .country-card-wrap>span:first-child{display:grid;width:36px;height:36px;place-items:center;border-radius:50%;background:#eef3f6;color:#1e3a8a;font-size:11px;font-weight:800}
 .country-card-wrap strong{font-size:15px}
+
+/* Shared landing-page design system and responsive refinements */
+:root{--mb-primary:#123b5d;--mb-secondary:#16a6a0;--mb-page:#f4f8fb;--mb-body:#243447;--mb-subtle:#64748b;--mb-edge:#dbe5ed}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--mb-body);background:var(--mb-page)}
+#landingPage{font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--mb-body)}
+#landingPage button,#landingPage input,#landingPage select,#landingPage textarea{font:inherit}
+.site-header{position:sticky;top:0;z-index:1000;min-height:72px;box-shadow:0 6px 22px #123b5d22}
+.site-header .brand-logo{width:42px;height:42px;border-radius:10px;object-fit:contain}
+.site-header .header-portal{min-height:40px;padding:8px 12px;border:1px solid #ffffff70;background:#ffffff12;color:#fff;text-decoration:none}
+.nav-dropdown{position:relative;color:#fff}
+.nav-dropdown>summary{position:relative;padding:10px 0;color:#fff;font-size:14px;font-weight:700;letter-spacing:.045em;list-style:none;cursor:pointer}
+.nav-dropdown>summary::-webkit-details-marker{display:none}
+.nav-dropdown>summary:after{display:inline-block;margin-left:7px;content:"⌄";transition:transform .18s}
+.nav-dropdown[open]>summary:after{transform:rotate(180deg)}
+.nav-dropdown-menu{position:absolute;z-index:5;top:calc(100% + 8px);left:-16px;display:grid;min-width:220px;padding:8px;border:1px solid #dce6ec;border-radius:12px;background:#fff;box-shadow:0 16px 35px #0f2e4a2e}
+.nav-dropdown-menu a{display:block;padding:11px 12px;border-radius:8px;color:#243447!important;font-size:14px!important;text-decoration:none}
+.nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible{background:#edf7f6;color:#0b6b64!important}
+.nav-dropdown-menu a:after{display:none}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.hero-actions .hero-cta{margin-top:27px}
+.hero-cta-secondary{min-height:50px;margin-top:27px;padding:0 20px;border:1px solid #123b5d;color:#123b5d;background:#fff;text-decoration:none}
+.hero-cta-secondary:hover{background:#edf7f6;border-color:#0b6b64}
+.journey-steps li{height:100%;border:1px solid var(--mb-edge);border-radius:14px!important;background:#fff;box-shadow:0 8px 22px #123b5d0b}
+.journey-icon{width:44px;height:44px;border-radius:13px;background:#e8f6f5;color:#0b6b64}
+.journey-steps li:hover .journey-icon{background:#d7f0ed;color:#075e59}
+.treatments-section .treatment-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px}
+.treatments-section .treatment-grid>article{min-width:0;min-height:140px!important;padding:22px;border:1px solid var(--mb-edge);border-radius:16px;background:#fff;box-shadow:0 8px 24px #123b5d0b;transition:transform .2s,box-shadow .2s,border-color .2s}
+.treatments-section .treatment-grid>article:hover{transform:translateY(-3px);border-color:#9bd4ce;box-shadow:0 14px 30px #123b5d17}
+.treatments-section .treatment-grid>article h3{margin:0 0 10px;color:var(--mb-primary)}
+.treatment-category-toggle{width:100%;min-height:44px;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:750;text-align:left;cursor:pointer}
+.treatment-category-toggle:after{float:right;margin-left:8px;color:var(--mb-secondary);content:"+"}
+.treatment-category-toggle[aria-expanded=true]:after{content:"−"}
+.treatments-section .treatment-grid>article p{color:var(--mb-subtle);font-size:14px}
+.view-all-treatments,.destination-guide-link{display:inline-flex;align-items:center;min-height:44px;margin:14px 0 0;padding:0 16px;border:1px solid #b8dcd8;border-radius:999px;color:#0b6b64;font-weight:700;text-decoration:none}
+.view-all-treatments:hover,.destination-guide-link:hover{background:#e8f6f5}
+.destination-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);align-items:center;gap:32px;margin-top:24px}
+.destination-layout .landing-section-heading{max-width:680px}
+.destination-facts{display:grid;gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.destination-facts li{display:flex;align-items:flex-start;gap:12px;color:#42566b;line-height:1.55}
+.destination-facts li>span:first-child{display:grid;width:34px;height:34px;flex:none;place-items:center;border-radius:10px;background:#e8f6f5;color:#0b6b64;font-weight:800}
+.destination-panel{display:grid;justify-items:center;gap:8px;padding:28px;border:1px solid var(--mb-edge);border-radius:20px;background:linear-gradient(145deg,#fff,#edf7f8)}
+.destination-panel .destination-card{width:100%;max-width:440px;min-height:190px;align-items:center;gap:18px;border:0;border-radius:16px;background:#123b5d;color:#fff;box-shadow:0 16px 30px #123b5d25;text-align:center}
+.destination-panel .destination-card strong{color:#fff;font-size:22px}
+.destination-panel .destination-map{width:52px;height:52px;border-radius:16px;background:#16a6a0;color:#fff;font-size:15px}
+.destination-panel .destination-select{color:#c7f5ef}
+.destination-panel .destination-guide-link{border:0}
+.hospital-search{width:min(520px,100%);margin:18px 0 0;color:#40566c}
+.hospital-search span{display:block;margin-bottom:7px;font-size:13px;font-weight:700}
+.hospital-search input{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--mb-edge);border-radius:11px;background:#fff;font:inherit}
+.partner-hospitals{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.partner-card{display:flex;align-items:flex-start;gap:14px;min-width:0;padding:20px;border:1px solid var(--mb-edge);border-radius:16px;background:#fff;box-shadow:0 8px 22px #123b5d0b}
+.partner-card-icon{display:grid;width:44px;height:44px;flex:none;place-items:center;border-radius:13px;background:#e8f6f5;color:#0b6b64;font-size:20px}
+.partner-card-details{display:grid;gap:7px;min-width:0}
+.partner-card-name{color:#123b5d;text-decoration:none}
+.partner-card-name:hover{text-decoration:underline}
+.partner-card-details>span{color:#64748b}
+.partner-card-status{color:#0b6b64!important;font-size:12px;font-weight:750}
+.partner-card-link{display:inline-flex;align-items:center;min-height:40px;color:#0b6b64;font-weight:700}
+.partner-empty{grid-column:1/-1;padding:24px;border:1px dashed #b7cbd8;border-radius:16px;background:#fff;color:#526879}
+.partner-hospitals[aria-busy=true] .partner-empty{background:linear-gradient(90deg,#f3f7fa 25%,#fff 50%,#f3f7fa 75%);background-size:200% 100%;animation:catalog-shimmer 1.4s ease-in-out infinite}
+.partner-error{border-color:#e4b7aa;background:#fff6f3!important;color:#812f24}
+.why-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.why-grid article{min-width:0;padding:22px;border:1px solid var(--mb-edge);border-radius:16px;background:#fff;box-shadow:0 8px 22px #123b5d0b;transition:transform .2s,box-shadow .2s}
+.why-grid article:hover{transform:translateY(-3px);box-shadow:0 14px 30px #123b5d17}
+.why-grid article:before{display:grid;width:42px;height:42px;margin-bottom:16px;place-items:center;border-radius:12px;background:#e8f6f5;color:#0b6b64;font-size:21px}
+.why-grid article:nth-child(1):before{content:"✓"}
+.why-grid article:nth-child(2):before{content:"✈"}
+.why-grid article:nth-child(3):before{content:"文"}
+.why-grid article:nth-child(4):before{content:"₹"}
+.why-grid article:nth-child(5):before{content:"⌖"}
+.why-grid article:nth-child(6):before{content:"⌂"}
+.why-grid article:nth-child(7):before{content:"＋"}
+.why-grid article:nth-child(8):before{content:"↻"}
+.why-grid article h3{color:var(--mb-primary)}
+.why-grid article p{color:#53677a}
+#patientServices>.services-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+#patientServices>.services-actions a{display:inline-flex;min-height:44px;align-items:center;padding:0 16px;border:1px solid #b8dcd8;border-radius:999px;color:#0b6b64;font-weight:700;text-decoration:none}
+#patientServices>.services-actions a:hover{background:#e8f6f5}
+.legal-extra-grid{max-width:none!important}
+.legal-extra-grid .legal-section{height:100%;padding:clamp(20px,3vw,30px);border-color:var(--mb-edge);border-radius:16px;box-shadow:0 8px 22px #123b5d0b}
+.country-section .country-card-wrap>span:first-child{background:#edf5f7;color:#123b5d;font-size:22px}
+.country-section .country-card-wrap.is-selected{border-color:#16a6a0;background:#effaf8;box-shadow:0 0 0 3px #16a6a01c}
+.country-section .country-card-wrap.is-selected>span:first-child{background:#d9f2ee}
+.landing-footer{grid-template-columns:1.15fr 1fr 1fr 1.15fr;align-items:start;gap:28px;padding-top:36px;padding-bottom:34px}
+.landing-footer .footer-col{min-width:0}
+.landing-footer .footer-col h3{margin:0 0 12px;color:#fff;font-size:14px}
+.landing-footer .footer-col nav{display:grid;justify-items:start;gap:8px}
+.landing-footer .footer-col nav a{min-height:32px;font-size:13px}
+.footer-countries{margin-top:12px;color:#e4edf4}
+.footer-countries summary{min-height:40px;padding:8px 0;font-weight:700;cursor:pointer}
+.footer-countries nav{padding:0 0 8px}
+.landing-footer>small{padding-top:18px;border-top:1px solid #ffffff24;font-size:12px;line-height:1.6}
+.landing-footer>small a{color:#fff}
+.enquiry-dialog{border:1px solid var(--mb-edge);border-radius:22px;background:#fff;box-shadow:0 25px 90px #0c2e4d45}
+.enquiry-dialog::backdrop{background:#0d2f4d80;backdrop-filter:blur(4px)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #16a6a0!important;outline-offset:3px!important}
+@keyframes catalog-shimmer{to{background-position:-200% 0}}
+@media(max-width:900px){
+  .treatments-section .treatment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .destination-layout{grid-template-columns:1fr}
+  .destination-panel{justify-self:stretch}
+  .landing-footer{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1180px){
+  .nav-dropdown{width:100%}
+  .nav-dropdown>summary{padding:14px 6px;border-bottom:1px solid #ffffff2b;font-size:16px}
+  .nav-dropdown-menu{position:static;min-width:0;margin:6px 0 10px;padding:5px;border-color:#ffffff30;background:#ffffff0d;box-shadow:none}
+  .nav-dropdown-menu a{color:#fff!important}
+  .nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible{background:#ffffff1a;color:#fff!important}
+  .nav-dropdown-menu a:after{display:none}
+}
+@media(max-width:650px){
+  .hero-actions{align-items:stretch;flex-direction:column}
+  .hero-actions .hero-cta,.hero-cta-secondary{width:100%;margin-top:12px}
+  .site-header .header-portal{display:none!important}
+  .treatments-section .treatment-grid{grid-template-columns:1fr!important}
+  .destination-panel{padding:18px}
+  .partner-hospitals,.why-grid{grid-template-columns:1fr}
+  .landing-footer{grid-template-columns:1fr}
+  .landing-footer>small{grid-column:1}
+  .enquiry-dialog{width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:92dvh}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav-dropdown>summary:after,.treatments-section .treatment-grid>article,.why-grid article,.partner-hospitals[aria-busy=true] .partner-empty{animation:none;transition:none}
+  .treatments-section .treatment-grid>article:hover,.why-grid article:hover{transform:none}
+}
+
+/* Shared presentation for the country and treatment guide pages. */
+body>header:not(.site-header){position:sticky!important;top:0!important;z-index:1000!important;display:flex!important;flex-wrap:wrap!important;justify-content:space-between!important;gap:12px!important;padding:10px clamp(16px,4vw,48px)!important;border:0!important;background:#123b5d!important;box-shadow:0 8px 22px #123b5d24!important}
+body>header:not(.site-header)>a{color:#fff!important}
+body>header:not(.site-header) nav{display:flex!important;flex-wrap:wrap!important;justify-content:flex-end!important;gap:8px!important;margin-left:auto!important}
+body>header:not(.site-header) nav a{display:inline-flex!important;min-height:40px;align-items:center;padding:8px 12px!important;border-radius:9px;color:#fff!important;font-size:14px!important;text-decoration:none!important}
+body>header:not(.site-header) nav a:hover{background:#ffffff20}
+body>main:not(.landing-main){width:min(1120px,calc(100% - 32px))!important;max-width:1120px!important;margin:32px auto 56px!important;padding:clamp(22px,5vw,56px)!important;border:1px solid #dbe5ed;border-radius:22px;background:#fff;box-shadow:0 12px 40px #123b5d0d;color:#243447!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
+body>main:not(.landing-main) h1{max-width:820px;margin:12px 0 20px;color:#123b5d!important;font-family:Poppins,Inter,"Segoe UI",sans-serif;font-size:clamp(32px,5vw,48px)!important;line-height:1.14!important}
+body>main:not(.landing-main) h2{margin:34px 0 14px;color:#123b5d!important;font-size:clamp(22px,3vw,30px)!important}
+body>main:not(.landing-main) p,body>main:not(.landing-main) li{color:#42566b!important;line-height:1.75!important}
+body>main:not(.landing-main) ul,body>main:not(.landing-main) ol{padding-left:24px}
+body>main:not(.landing-main) li{padding:4px 0}
+body>main:not(.landing-main) details{margin:12px 0!important;padding:16px!important;border:1px solid #dbe5ed!important;border-radius:13px!important;background:#f8fbfd!important}
+body>main:not(.landing-main) details summary{color:#123b5d;font-weight:700}
+body>main:not(.landing-main) a:not(.button){color:#087b73}
+body>footer:not(.landing-footer){padding:28px clamp(16px,4vw,48px)!important;background:#123b5d!important;color:#e4edf4!important;text-align:center}
+body>footer:not(.landing-footer) p{color:inherit!important}
+body>footer:not(.landing-footer) a{color:#fff!important}
+@media(max-width:700px){
+  body>header:not(.site-header){align-items:flex-start!important}
+  body>header:not(.site-header) nav{justify-content:flex-start!important;gap:4px!important}
+  body>header:not(.site-header) nav a{min-height:38px;padding:6px 8px!important;font-size:12px!important}
+  body>main:not(.landing-main){width:calc(100% - 20px)!important;margin:16px auto 32px!important;padding:22px 18px!important;border-radius:16px}
+}
