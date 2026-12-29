@@ -352,7 +352,7 @@ export async function onRequestPost(context) {
       "contact your local emergency services.",
       "",
       "— MediBridge India",
-      "https://medibridge-india.com",
+      `https://${env.SITE_DOMAIN || "medibridgeindia.dpdns.org"}`,
     ].join("\n");
     const patientHtml = `<p>Hello ${escapeHtml(data.name)},</p>`
       + "<p>Thank you for contacting <strong>MediBridge India</strong>. We have received your enquiry.</p>"
@@ -362,7 +362,7 @@ export async function onRequestPost(context) {
       + "MediBridge India helps coordinate communication and travel planning; we do not provide "
       + "medical advice, diagnosis, or treatment recommendations. For urgent medical help, "
       + "contact your local emergency services.</p>"
-      + "<p>— MediBridge India<br>https://medibridge-india.com</p>";
+      + `<p>— MediBridge India<br>https://${env.SITE_DOMAIN || "medibridgeindia.dpdns.org"}</p>`;
 
     try {
       if (!canAppsScriptMail && !canResendMail) throw new Error("Patient confirmation mail not configured yet.");
