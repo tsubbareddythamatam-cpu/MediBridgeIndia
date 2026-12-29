@@ -1,0 +1,38 @@
+# MediBridge India
+
+> MediBridge India is a Hyderabad-based medical travel coordination service for international patients. It helps coordinate hospital enquiries and estimates, medical visa guidance, travel planning and language support. Enquiry and coordination are free for patients; hospital charges are paid directly to the treating hospital. MediBridge India does not provide medical advice, diagnosis or treatment — all clinical decisions and estimates come from the treating hospital and its doctors.
+
+- Website: https://__MEDIBRIDGE_DOMAIN__/
+- Contact: care@medibridge-india.com
+- Treatment city: Hyderabad, Telangana, India
+- Languages supported on website: 42
+- Treatment categories: 6 (54 treatment areas)
+- Patient country guides: 12
+
+## Key pages
+- [Treatment cost in Hyderabad](https://__MEDIBRIDGE_DOMAIN__/treatment-cost-hyderabad)
+- [Medical visa for India](https://__MEDIBRIDGE_DOMAIN__/medical-visa-india)
+- [Heart treatment in India](https://__MEDIBRIDGE_DOMAIN__/heart-treatment-india)
+- [Kidney transplant in India](https://__MEDIBRIDGE_DOMAIN__/kidney-transplant-india)
+- [IVF treatment in India](https://__MEDIBRIDGE_DOMAIN__/ivf-treatment-india)
+- [Cancer treatment in India](https://__MEDIBRIDGE_DOMAIN__/cancer-treatment-india)
+- [Knee replacement in India](https://__MEDIBRIDGE_DOMAIN__/knee-replacement-india)
+
+## Country guides
+- [Bangladesh](https://__MEDIBRIDGE_DOMAIN__/bangladesh)
+- [Iraq](https://__MEDIBRIDGE_DOMAIN__/iraq)
+- [Uzbekistan](https://__MEDIBRIDGE_DOMAIN__/uzbekistan)
+- [Somalia](https://__MEDIBRIDGE_DOMAIN__/somalia)
+- [Turkmenistan](https://__MEDIBRIDGE_DOMAIN__/turkmenistan)
+- [Oman](https://__MEDIBRIDGE_DOMAIN__/oman)
+- [Kenya](https://__MEDIBRIDGE_DOMAIN__/kenya)
+- [Uganda](https://__MEDIBRIDGE_DOMAIN__/uganda)
+- [Nigeria](https://__MEDIBRIDGE_DOMAIN__/nigeria)
+- [UK](https://__MEDIBRIDGE_DOMAIN__/uk)
+- [USA](https://__MEDIBRIDGE_DOMAIN__/usa)
+- [Canada](https://__MEDIBRIDGE_DOMAIN__/canada)
+
+## Important
+- Not an emergency service. For urgent medical help, contact local emergency services.
+- Hospital names are published only with hospital permission and after verification.
+- Visa approval is decided by Government of India authorities.
