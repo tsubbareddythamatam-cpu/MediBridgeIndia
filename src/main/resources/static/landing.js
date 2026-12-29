@@ -655,14 +655,7 @@ function openEnquiryDialog() {
   const dialog = landing$("#enquiryFormSection");
   if (!dialog.open) dialog.showModal();
 }
-window.setTimeout(() => {
-  try {
-    if (!document.hidden && !sessionStorage.getItem("mbEnquiryShown")) {
-      sessionStorage.setItem("mbEnquiryShown", "1");
-      openEnquiryDialog();
-    }
-  } catch (e) { /* enquiry dialog stays manual */ }
-}, 45000);
+/* Enquiry opens only when user clicks (no auto-open). */
 
 document.addEventListener("click", event => {
   const enquiryLink = event.target.closest("a[href='#enquiryFormSection']");
