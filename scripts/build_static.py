@@ -36,4 +36,7 @@ for p in src.rglob("*"):
     t=re.sub(r"(?<!care@)(?<!@)https://(?:www\.)?medibridge-india\.com",f"https://{domain}",t)
     t=re.sub(r"https://(?:www\.)?medibridgeindia\.dpdns\.org",f"https://{domain}",t)
     out.write_text(t,encoding="utf-8")
+if env != "prod":
+    # Dev/staging must never be indexed (SEO is main domain only)
+    (dist/"robots.txt").write_text("User-agent: *\nDisallow: /\n",encoding="utf-8")
 print(f"Built dist/ for environment={env} domain={domain}")
