@@ -951,6 +951,32 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .enquiry-dialog{width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:92dvh}
 }
 
+/* Spacious treatment option lists */
+.treatments-section .treatment-grid article div{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding-top:4px;
+}
+.treatments-section .treatment-grid article div br{
+  display:none;
+}
+.treatments-section .treatment-grid article div a{
+  display:flex!important;
+  min-height:38px;
+  align-items:center;
+  margin:0;
+  padding:8px 10px!important;
+  border-radius:8px;
+  color:var(--mb-primary)!important;
+  line-height:1.35;
+  text-decoration:none;
+}
+.treatments-section .treatment-grid article div a:hover,
+.treatments-section .treatment-grid article div a:focus-visible{
+  background:#f5faf9;
+}
+
 /* Compact four-step enquiry layout */
 .enquiry-dialog{
   width:min(880px,calc(100vw - 32px));
@@ -958,6 +984,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   max-height:min(86dvh,780px);
   padding:22px;
   gap:24px;
+}
+.enquiry-dialog[open]{
+  grid-template-columns:minmax(220px,.55fr) minmax(0,1.45fr);
 }
 .enquiry-dialog .enquiry-intro h2{
   font-size:30px;
